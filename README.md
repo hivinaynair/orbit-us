@@ -1,6 +1,6 @@
 # OrbitUs
 
-Astrology for couples. Turborepo + pnpm monorepo.
+Astrology for couples. Turborepo + Bun monorepo.
 
 ## Apps
 
@@ -16,12 +16,12 @@ Planned: `packages/engine` (kundli + astro math), `packages/ai`, `packages/db`.
 
 ## Commands
 
-Uses pnpm 11 (`corepack enable` picks the pinned version).
+Uses Bun 1.4 with the hoisted linker (`bunfig.toml`), so the Expo app gets one copy of each native module.
 
 ```bash
-pnpm install
-pnpm dev            # all apps
-pnpm --filter web dev
-pnpm --filter mobile start
-pnpm build && pnpm lint && pnpm check-types
+bun install
+bun dev             # all apps
+bun run --filter web dev
+cd apps/mobile && bunx expo start
+bun run build && bun run lint && bun run check-types
 ```

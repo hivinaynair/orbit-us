@@ -1,0 +1,3 @@
+[install]
+# Hoisted layout: avoids duplicate native modules in the Expo app
+linker = "hoisted"
