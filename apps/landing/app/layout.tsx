@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Anek_Devanagari, Anek_Latin, Fraunces, Tiro_Devanagari_Hindi } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css";
+import { MotionProvider } from "@/components/motion-provider";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -43,7 +45,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   const fonts = [fraunces, anekLatin, anekDevanagari, tiroHindi].map((f) => f.variable).join(" ");
   return (
     <html lang="en" data-theme="day" className={fonts}>
-      <body>{children}</body>
+      <body>
+        <MotionProvider />
+        {children}
+      </body>
     </html>
   );
 }

@@ -149,9 +149,6 @@
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
   body {
     margin: 0;
     background: var(--background);
@@ -171,11 +168,6 @@
   [data-theme="night"] ::selection {
     background: #f5ae4b;
     color: #0d0f14;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
   }
 }
 
@@ -467,23 +459,21 @@
     grid-template-rows: 1fr;
     opacity: 1;
   }
-  /* scroll reveal, progressive: starts visible enough to read if the timeline never runs */
-  @supports (animation-timeline: view()) {
-    @keyframes rv {
-      from {
-        opacity: 0.35;
-        transform: translateY(24px);
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
-    .rv {
-      animation: rv linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
+  /*
+   * Scroll reveal: blocks fade in and rise once as they enter. Only hidden after JS
+   * adds .js-reveal to <html>, so the page is fully readable without JS.
+   */
+  .js-reveal .rv {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity 700ms var(--ease-out),
+      transform 800ms var(--ease-out);
+    transition-delay: var(--rv-d, 0ms);
+  }
+  .js-reveal .rv.is-in {
+    opacity: 1;
+    transform: none;
   }
   /* FAQ */
   .faq-q {
