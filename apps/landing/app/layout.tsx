@@ -36,23 +36,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-    { media: "(prefers-color-scheme: dark)", color: "#0D0F14" },
-  ],
+  themeColor: "#FFFFFF",
 };
-
-/** Follows the system theme, or a saved choice, before first paint so night never flashes white. */
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="day"&&t!=="night"){t=matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const fonts = [fraunces, anekLatin, anekDevanagari, tiroHindi].map((f) => f.variable).join(" ");
   return (
-    <html lang="en" data-theme="day" className={fonts} suppressHydrationWarning>
-      <head>
-        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static theme script, no user input */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html lang="en" data-theme="day" className={fonts}>
       <body>{children}</body>
     </html>
   );

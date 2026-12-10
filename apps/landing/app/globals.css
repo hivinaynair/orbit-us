@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /*
- * OrbitUs design tokens (direction J, Surya Chandra). Day is the default;
- * night ("Quiet ink") applies when <html data-theme="night">.
+ * OrbitUs design tokens (direction J, Surya Chandra). The site is light (day) only for now;
+ * the night ("Quiet ink") tokens stay below, unused, for when dark mode comes back.
  * Token names follow shadcn/ui plus hero, saffron, sindoor, chandra, rose and success.
  */
 @custom-variant night (&:where([data-theme="night"], [data-theme="night"] *));
