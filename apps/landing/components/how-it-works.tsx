@@ -8,7 +8,7 @@ const STEPS = [
   ["See your match, three ways", "Tradition and science side by side, explained in plain words."],
   [
     "Grow a little every day",
-    "A short daily orbit you finish together, and Guru when you need it.",
+    "A short daily orbit, on your own or together, and Guru when you need it.",
   ],
 ] as const;
 

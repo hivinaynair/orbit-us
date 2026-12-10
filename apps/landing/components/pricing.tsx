@@ -36,7 +36,7 @@ export function Pricing() {
                 >
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
-                All three lenses and full Kundli match
+                Full match report, no sign-up needed
               </li>
               <li className="flex gap-2.5">
                 <svg

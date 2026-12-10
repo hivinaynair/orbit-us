@@ -8,6 +8,10 @@ const FAQ = [
     "No. Astrology here is tradition and reflection: a warm way to talk about yourselves. Our advice leans on research about real couples, and we never predict whether a relationship will last.",
   ],
   [
+    "Do I need an account to check our match?",
+    "No. Enter two birth dates and your full match report opens right away, free. Make an account only if you want to save it or come back daily.",
+  ],
+  [
     "Our Guna score is low. Should we worry?",
     "A score is a starting point, not a verdict. We explain each koota, apply the cancellations your tradition accepts, and show what research says matters more: how you treat each other every day.",
   ],
@@ -17,7 +21,7 @@ const FAQ = [
   ],
   [
     "Does my partner need to sign up?",
-    "It works best together, but you can start alone. Add your partner's details yourself, with their permission, and they can claim their profile later.",
+    "No. You can use OrbitUs every day on your own. Your partner can be just a name and birth details that you add, with their permission. If they join later, they claim that profile and you share one orbit.",
   ],
   [
     "Which traditions do you follow?",

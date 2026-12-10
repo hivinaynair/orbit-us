@@ -31,7 +31,7 @@ const tiroHindi = Tiro_Devanagari_Hindi({
 export const metadata: Metadata = {
   title: "OrbitUs · Astrology for couples, with relationship science",
   description:
-    "OrbitUs matches your Kundli, then gives you two a short daily ritual: a reading, a check-in, one small habit. Vedic, Western and relationship science, explained in plain words.",
+    "Check your compatibility in 30 seconds, free and with no sign-up: Kundli, zodiac and relationship science in plain words. Then make it a five-minute daily ritual, on your own or together.",
   icons: { icon: "/brand/app-icon.svg" },
 };
 

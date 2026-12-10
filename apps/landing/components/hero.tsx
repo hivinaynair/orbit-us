@@ -51,15 +51,15 @@ export function Hero() {
             <span className="whitespace-nowrap">only the beginning.</span>
           </h1>
           <p className="en m-0 text-[20px] leading-[31px] text-(color:--hb-sub) max-w-[480px] [--d:90ms]">
-            OrbitUs matches your Kundli, then gives you two a short daily ritual: a reading, a
-            check-in, one small habit. It takes five minutes and it adds up.
+            Check your compatibility in 30 seconds, free and with no sign-up. Then, if you like,
+            make OrbitUs a five-minute daily ritual, on your own or together.
           </p>
           <div className="en flex gap-3 flex-wrap [--d:160ms]">
             <a
               className="btn btn-p bg-primary text-primary-foreground h-13 py-0 px-6 rounded-full inline-flex items-center gap-2.5 text-[17px] font-semibold no-underline"
               href="#start"
             >
-              Match our charts
+              Check our match
               <svg
                 className="arr"
                 aria-hidden="true"
@@ -78,13 +78,13 @@ export function Hero() {
             </a>
             <a
               className="btn btn-g text-(color:--hb-fg) border border-(color:--hb-line) h-13 py-0 px-6 rounded-full inline-flex items-center text-[17px] font-semibold no-underline"
-              href="#how"
+              href="#ways"
             >
               Take the tour
             </a>
           </div>
           <span className="en text-[14px] leading-[20px] text-(color:--hb-sub) [--d:220ms]">
-            Free on the web · iPhone and Android coming soon
+            Free match report · No sign-up · iPhone and Android coming soon
           </span>
         </div>
         <div className="en-art flex-[1.2_1_560px] min-w-0 relative [--d:120ms]">
