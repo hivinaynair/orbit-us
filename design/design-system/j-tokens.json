@@ -1,0 +1,657 @@
+{
+  "name": "OrbitUs",
+  "version": 1,
+  "color": {
+    "themes": [
+      {
+        "id": "day",
+        "name": "Day (light)"
+      },
+      {
+        "id": "night",
+        "name": "Night (dark)"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "background",
+        "value": {
+          "day": "#FFFFFF",
+          "night": "#0D0F14"
+        },
+        "usage": "Page background (`canvas`). Day is warm paper; night is deep Raat indigo. shadcn: --background."
+      },
+      {
+        "name": "foreground",
+        "value": {
+          "day": "#1D1C31",
+          "night": "#ECEAE6"
+        },
+        "usage": "Primary text and icons on `background`, `card`, `muted` and every tint (day 14:1+, night 9.8:1+). shadcn: --foreground."
+      },
+      {
+        "name": "card",
+        "value": {
+          "day": "#FFFFFF",
+          "night": "#151820"
+        },
+        "usage": "Cards, sheets, list groups. Always with a 1px `border` edge. shadcn: --card."
+      },
+      {
+        "name": "card-foreground",
+        "value": {
+          "day": "#1D1C31",
+          "night": "#ECEAE6"
+        },
+        "usage": "Text on `card` (day 16.6:1, night 14.4:1)."
+      },
+      {
+        "name": "popover",
+        "value": {
+          "day": "#FFFFFF",
+          "night": "#1C2029"
+        },
+        "usage": "Menus, popovers, select lists, tooltips. Night sits one step above `card`."
+      },
+      {
+        "name": "popover-foreground",
+        "value": {
+          "day": "#1D1C31",
+          "night": "#ECEAE6"
+        },
+        "usage": "Text on `popover`."
+      },
+      {
+        "name": "primary",
+        "value": {
+          "day": "#26245E",
+          "night": "#F5AE4B"
+        },
+        "usage": "THE tap colour (Raat by day, saffron by night): primary buttons, links, selected tab, active segment. One primary action per view. Day 12.9:1 on background; night 8.8:1 on card."
+      },
+      {
+        "name": "primary-foreground",
+        "value": {
+          "day": "#FFFFFF",
+          "night": "#0D0F14"
+        },
+        "usage": "Text and icons on a `primary` fill (day 14:1, night 9.8:1)."
+      },
+      {
+        "name": "primary-hover",
+        "value": {
+          "day": "#343375",
+          "night": "#F5B75B"
+        },
+        "usage": "Hover and pressed fill for `primary` buttons."
+      },
+      {
+        "name": "secondary",
+        "value": {
+          "day": "#F4F3F8",
+          "night": "#1C2029"
+        },
+        "usage": "Secondary button fill, segmented-control track, input wells inside cards."
+      },
+      {
+        "name": "secondary-foreground",
+        "value": {
+          "day": "#1D1C31",
+          "night": "#ECEAE6"
+        },
+        "usage": "Text on `secondary` (day 14.2:1, night 12.4:1)."
+      },
+      {
+        "name": "muted",
+        "value": {
+          "day": "#F4F3F8",
+          "night": "#1C2029"
+        },
+        "usage": "Quiet fills: skeletons, disabled wells, table stripes."
+      },
+      {
+        "name": "muted-foreground",
+        "value": {
+          "day": "#56566B",
+          "night": "#A3A7B3"
+        },
+        "usage": "Secondary text: meta, helper text, timestamps, placeholders. On background, card, muted and tints (day 6.1:1+, night 6:1+)."
+      },
+      {
+        "name": "accent",
+        "value": {
+          "day": "#EFEFFB",
+          "night": "#232733"
+        },
+        "usage": "Hover / highlighted row in menus, ghost and outline buttons (shadcn's meaning). Also the Chandra tint for Guru bubbles."
+      },
+      {
+        "name": "accent-foreground",
+        "value": {
+          "day": "#1D1C31",
+          "night": "#ECEAE6"
+        },
+        "usage": "Text on `accent` (day 14.6:1, night 9.8:1)."
+      },
+      {
+        "name": "destructive",
+        "value": {
+          "day": "#AC312A",
+          "night": "#E47D70"
+        },
+        "usage": "Errors, delete, low koota, Manglik caution. Always with an icon or word (day 6.5:1 on card, night 5.9:1)."
+      },
+      {
+        "name": "destructive-foreground",
+        "value": {
+          "day": "#FFFFFF",
+          "night": "#0D0F14"
+        },
+        "usage": "Text on a `destructive` fill."
+      },
+      {
+        "name": "border",
+        "value": {
+          "day": "#E8E6EF",
+          "night": "#232733"
+        },
+        "usage": "Hairline around cards, dividers. Decorative: never the only edge of a control."
+      },
+      {
+        "name": "input",
+        "value": {
+          "day": "#8A8796",
+          "night": "#646A7A"
+        },
+        "usage": "Edge of inputs, checkboxes, switches and outline buttons. 3.6:1+ on background and card in both themes (WCAG 1.4.11)."
+      },
+      {
+        "name": "ring",
+        "value": {
+          "day": "#26245E",
+          "night": "#F5AE4B"
+        },
+        "usage": "Focus ring: 2px solid, 2px offset, on every focusable control (14:1 day, 8.8:1 night)."
+      },
+      {
+        "name": "chart-1",
+        "value": {
+          "day": "#B5700F",
+          "night": "#F5AE4B"
+        },
+        "usage": "Charts: series 1 (you / Surya). Deep saffron by day so marks pass 3:1 on card."
+      },
+      {
+        "name": "chart-2",
+        "value": {
+          "day": "#017272",
+          "night": "#30B4AD"
+        },
+        "usage": "Charts: series 2 (research / healthy)."
+      },
+      {
+        "name": "chart-3",
+        "value": {
+          "day": "#26245E",
+          "night": "#CDCEEE"
+        },
+        "usage": "Charts: series 3 (partner / Chandra)."
+      },
+      {
+        "name": "chart-4",
+        "value": {
+          "day": "#DB6143",
+          "night": "#E47D70"
+        },
+        "usage": "Charts: series 4."
+      },
+      {
+        "name": "chart-5",
+        "value": {
+          "day": "#6E6FB0",
+          "night": "#9B9DDB"
+        },
+        "usage": "Charts: series 5."
+      },
+      {
+        "name": "sidebar",
+        "value": {
+          "day": "#FFFFFF",
+          "night": "#111318"
+        },
+        "usage": "Web app sidebar ground (same as `card`)."
+      },
+      {
+        "name": "sidebar-foreground",
+        "value": {
+          "day": "#1D1C31",
+          "night": "#ECEAE6"
+        },
+        "usage": "Text in the sidebar."
+      },
+      {
+        "name": "sidebar-primary",
+        "value": {
+          "day": "#26245E",
+          "night": "#F5AE4B"
+        },
+        "usage": "Active item fill in the sidebar."
+      },
+      {
+        "name": "sidebar-primary-foreground",
+        "value": {
+          "day": "#FFFFFF",
+          "night": "#0D0F14"
+        },
+        "usage": "Text on `sidebar-primary`."
+      },
+      {
+        "name": "sidebar-accent",
+        "value": {
+          "day": "#EFEFFB",
+          "night": "#232733"
+        },
+        "usage": "Hovered item in the sidebar."
+      },
+      {
+        "name": "sidebar-accent-foreground",
+        "value": {
+          "day": "#1D1C31",
+          "night": "#ECEAE6"
+        },
+        "usage": "Text on `sidebar-accent`."
+      },
+      {
+        "name": "sidebar-border",
+        "value": {
+          "day": "#E8E6EF",
+          "night": "#232733"
+        },
+        "usage": "Sidebar edge and dividers."
+      },
+      {
+        "name": "sidebar-ring",
+        "value": {
+          "day": "#26245E",
+          "night": "#F5AE4B"
+        },
+        "usage": "Focus ring in the sidebar."
+      },
+      {
+        "name": "hero",
+        "value": {
+          "day": "#F4A437",
+          "night": "#151820"
+        },
+        "usage": "Once per screen: today's reading or the match score. Day: saffron horizon with a sunrise glow. Night: flat ink card (same as `card`) with the star horizon; no gradient, no glow.Once per screen: today's reading or the match score. Day: saffron horizon with a sunrise glow. Night: flat ink card (same as `card`) with the star horizon; no gradient, no glow."
+      },
+      {
+        "name": "hero-foreground",
+        "value": {
+          "day": "#1D1C31",
+          "night": "#ECEAE6"
+        },
+        "usage": "Text on `hero` (day 8.1:1, night 12.4:1)."
+      },
+      {
+        "name": "saffron",
+        "value": {
+          "day": "#F4A437",
+          "night": "#F5AE4B"
+        },
+        "usage": "Surya. Brand hue for the hero, score rings, the sun in illustrations. Not a text colour on light grounds."
+      },
+      {
+        "name": "saffron-tint",
+        "value": {
+          "day": "#FBEBCF",
+          "night": "#2A2419"
+        },
+        "usage": "Vedic-lens tiles and highlights. Text on it is `foreground`."
+      },
+      {
+        "name": "sindoor",
+        "value": {
+          "day": "#DB6143",
+          "night": "#DB6143"
+        },
+        "usage": "The sun's body in illustrations and the app icon. Small accents only, never a UI state."
+      },
+      {
+        "name": "sindoor-tint",
+        "value": {
+          "day": "#FEE5DC",
+          "night": "#2A1D1B"
+        },
+        "usage": "Journal and feelings content; also the ground of destructive notices. Text on it is `foreground`."
+      },
+      {
+        "name": "chandra",
+        "value": {
+          "day": "#CDCEEE",
+          "night": "#CDCEEE"
+        },
+        "usage": "Chandra (moon). Illustrations and night accents. Not a text colour by day."
+      },
+      {
+        "name": "chandra-tint",
+        "value": {
+          "day": "#EFEFFB",
+          "night": "#1F2230"
+        },
+        "usage": "Western-lens tiles and badges. Text on it is `foreground`. Info notices now use `secondary`, so lavender means Western."
+      },
+      {
+        "name": "rose",
+        "value": {
+          "day": "#C2577A",
+          "night": "#E58AA8"
+        },
+        "usage": "Relationship health lens: lens edge, glyph and chart accents. Not a text colour on light grounds below 18px; never a state."
+      },
+      {
+        "name": "rose-tint",
+        "value": {
+          "day": "#FBE8EF",
+          "night": "#2A1C24"
+        },
+        "usage": "Relationship health lens tiles and badges. Text on it is `foreground`. Pinker than `sindoor-tint`, which stays for warnings."
+      },
+      {
+        "name": "success",
+        "value": {
+          "day": "#017272",
+          "night": "#30B4AD"
+        },
+        "usage": "Peacock. Success, strong koota, 'research-backed' marks. Text-safe on card (day 5.8:1, night 6.6:1)."
+      },
+      {
+        "name": "success-foreground",
+        "value": {
+          "day": "#FFFFFF",
+          "night": "#0D0F14"
+        },
+        "usage": "Text on a `success` fill."
+      },
+      {
+        "name": "success-tint",
+        "value": {
+          "day": "#DBF3F0",
+          "night": "#142624"
+        },
+        "usage": "Ground for success notices and Relationship-health tiles. Text on it is `foreground`; marks are `success`. Success states only; no longer a lens colour."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "sans": "\"Anek Latin\", \"Anek Devanagari\", system-ui, sans-serif",
+      "display": "\"Fraunces\", \"Tiro Devanagari Hindi\", Georgia, serif",
+      "hindi": "\"Anek Devanagari\", \"Anek Latin\", system-ui, sans-serif",
+      "hindi-display": "\"Tiro Devanagari Hindi\", \"Fraunces\", Georgia, serif"
+    },
+    "groups": [
+      {
+        "name": "Display",
+        "family": "display",
+        "styles": [
+          {
+            "name": "hero-numeral",
+            "fontSize": "64px",
+            "lineHeight": "64px",
+            "fontWeight": 600,
+            "letterSpacing": "-0.02em",
+            "sample": "26",
+            "usage": "One big number per screen: the guna score, the streak count, the day's date. Fraunces at a high optical size."
+          },
+          {
+            "name": "display",
+            "fontSize": "44px",
+            "lineHeight": "48px",
+            "fontWeight": 600,
+            "letterSpacing": "-0.01em",
+            "sample": "Two charts, one orbit",
+            "usage": "Web hero headline only. Fraunces with font-variation-settings 'SOFT' 50, 'WONK' 0."
+          },
+          {
+            "name": "title-1",
+            "fontSize": "32px",
+            "lineHeight": "38px",
+            "fontWeight": 600,
+            "sample": "Suprabhat, Meera",
+            "usage": "Screen titles and greetings."
+          },
+          {
+            "name": "title-2",
+            "fontSize": "24px",
+            "lineHeight": "30px",
+            "fontWeight": 600,
+            "sample": "26 of 36 gunas",
+            "usage": "Hero headings, scores, section titles."
+          },
+          {
+            "name": "title-3",
+            "fontSize": "20px",
+            "lineHeight": "26px",
+            "fontWeight": 600,
+            "sample": "Bhakoot koota",
+            "usage": "Card titles."
+          }
+        ]
+      },
+      {
+        "name": "Text",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "body-lg",
+            "fontSize": "17px",
+            "lineHeight": "26px",
+            "fontWeight": 400,
+            "sample": "Your Moon sits in Rohini today, steady and warm.",
+            "usage": "Readings, Guru replies, long-form copy."
+          },
+          {
+            "name": "body",
+            "fontSize": "15px",
+            "lineHeight": "22px",
+            "fontWeight": 400,
+            "sample": "Talk about money before Friday.",
+            "usage": "Default UI text."
+          },
+          {
+            "name": "label",
+            "fontSize": "15px",
+            "lineHeight": "20px",
+            "fontWeight": 600,
+            "sample": "Match our charts",
+            "usage": "Buttons, tabs, chips, form labels."
+          },
+          {
+            "name": "meta",
+            "fontSize": "13px",
+            "lineHeight": "18px",
+            "fontWeight": 500,
+            "sample": "Tue 8 Dec · Shukla Ashtami",
+            "usage": "Timestamps, helper text, captions. Never below 13px."
+          }
+        ]
+      },
+      {
+        "name": "Hindi",
+        "family": "hindi",
+        "styles": [
+          {
+            "name": "body-hi",
+            "fontSize": "16px",
+            "lineHeight": "26px",
+            "fontWeight": 400,
+            "sample": "आज चंद्रमा रोहिणी में है।",
+            "usage": "Hindi body: 1px larger and taller leading than `body`, for matras."
+          },
+          {
+            "name": "title-hi",
+            "family": "hindi-display",
+            "fontSize": "26px",
+            "lineHeight": "36px",
+            "fontWeight": 400,
+            "sample": "शुभ प्रभात, मीरा",
+            "usage": "Hindi titles in Tiro Devanagari Hindi."
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "space-1",
+        "value": "4px",
+        "usage": "Icon-to-label gap. Tailwind p-1."
+      },
+      {
+        "name": "space-2",
+        "value": "8px",
+        "usage": "Gap in a row of chips; label to field. Tailwind gap-2."
+      },
+      {
+        "name": "space-3",
+        "value": "12px",
+        "usage": "Gap between list rows; chip side padding. Tailwind gap-3."
+      },
+      {
+        "name": "space-4",
+        "value": "16px",
+        "usage": "Card padding on mobile; gap between cards. Tailwind p-4."
+      },
+      {
+        "name": "space-5",
+        "value": "20px",
+        "usage": "Screen side margin on iOS / Android; hero card padding. Tailwind px-5."
+      },
+      {
+        "name": "space-6",
+        "value": "24px",
+        "usage": "Card padding on web; gap between blocks in a section. Tailwind p-6."
+      },
+      {
+        "name": "space-8",
+        "value": "32px",
+        "usage": "Gap between screen sections. Tailwind gap-8."
+      },
+      {
+        "name": "space-12",
+        "value": "48px",
+        "usage": "Web section spacing. Tailwind py-12."
+      },
+      {
+        "name": "space-16",
+        "value": "64px",
+        "usage": "Web hero vertical padding. Tailwind py-16."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": [
+      {
+        "name": "radius",
+        "value": "20px",
+        "usage": "shadcn base --radius (1.25rem). Everything below derives from it, as in shadcn's @theme."
+      },
+      {
+        "name": "radius-sm",
+        "value": "12px",
+        "usage": "radius × 0.6. Tags and small tiles inside cards."
+      },
+      {
+        "name": "radius-md",
+        "value": "16px",
+        "usage": "radius × 0.8. Inputs, selects, chat bubbles, popovers."
+      },
+      {
+        "name": "radius-lg",
+        "value": "20px",
+        "usage": "= radius. Cards, sheets, the hero card. The signature corner."
+      },
+      {
+        "name": "radius-xl",
+        "value": "28px",
+        "usage": "radius × 1.4. App icon, full-height modal sheets."
+      },
+      {
+        "name": "radius-full",
+        "value": "9999px",
+        "usage": "Buttons, chips, segmented controls, the tab bar, koota bars (Tailwind rounded-full)."
+      }
+    ]
+  },
+  "shadow": {
+    "tokens": [
+      {
+        "name": "shadow-card",
+        "value": {
+          "day": "0 1px 2px rgba(29,28,49,0.06), 0 4px 16px rgba(29,28,49,0.05)",
+          "night": "none"
+        },
+        "usage": "Default lift for cards by day, with the hairline border. Night separates with surface steps and a 4% white top highlight instead."
+      },
+      {
+        "name": "shadow-sheet",
+        "value": {
+          "day": "0 -8px 32px rgba(29,28,49,0.12)",
+          "night": "0 -8px 32px rgba(0,0,0,0.4)"
+        },
+        "usage": "Bottom sheets, dialogs and the floating tab bar."
+      }
+    ]
+  },
+  "opacity": {
+    "tokens": [
+      {
+        "name": "opacity-disabled",
+        "value": "0.5",
+        "usage": "Disabled controls (shadcn's disabled:opacity-50), with aria-disabled."
+      },
+      {
+        "name": "opacity-cheek",
+        "value": "0.35",
+        "usage": "Blush cheeks in the Surya and Chandra illustrations."
+      }
+    ]
+  },
+  "duration": {
+    "tokens": [
+      {
+        "name": "duration-fast",
+        "value": "120ms",
+        "usage": "Press and hover feedback: scale(0.97) on press, with ease-out."
+      },
+      {
+        "name": "duration-base",
+        "value": "220ms",
+        "usage": "Segment switch, chip select, accordion."
+      },
+      {
+        "name": "duration-slow",
+        "value": "420ms",
+        "usage": "Score ring fill, sun and moon drift. Off under prefers-reduced-motion."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "usage": "Default for UI: anything entering, pressing or changing state. Never ease-in on UI."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "usage": "Things moving across the screen: the sun and moon drift, the tab indicator slide."
+      },
+      {
+        "name": "ease-drawer",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "usage": "Bottom sheets and drawers (iOS-like)."
+      }
+    ]
+  }
+}
