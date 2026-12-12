@@ -9,13 +9,13 @@ export function ClosingCta() {
             One orbit.
           </h2>
           <p className="m-0 text-[19px] leading-[29px] text-[#E4E4F6] max-w-[480px]">
-            See your match in 30 seconds. Come back each morning on your own, or invite your partner
-            when they're ready.
+            See your match in about a minute. Come back each morning on your own, or invite your
+            partner when they're ready.
           </p>
           <div className="flex gap-3 flex-wrap">
             <a
               className="btn btn-p bg-primary text-primary-foreground h-13 py-0 px-6 rounded-full inline-flex items-center gap-2.5 text-[17px] font-semibold no-underline"
-              href="#start"
+              href="#check"
             >
               Check our match
               <svg

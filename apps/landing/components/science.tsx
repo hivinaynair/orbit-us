@@ -169,7 +169,7 @@ export function Science() {
         <div className="s12-sm flex flex-col gap-1.5 min-w-0">
           <span className="font-semibold">Help when it's heavy</span>
           <span className="text-[15px] leading-[22px] text-muted-foreground">
-            If a chat sounds like distress or abuse, Guru pauses and shares Indian helplines.
+            If a chat sounds like distress or abuse, Guru pauses and shares helplines near you.
           </span>
         </div>
         <div className="s12-sm flex flex-col gap-1.5 min-w-0">

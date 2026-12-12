@@ -111,8 +111,13 @@ export function Lenses() {
                   <span className="text-[13px] font-semibold text-muted-foreground">Tradition</span>
                   <h3 className="fr m-0 text-[28px] leading-[34px] font-semibold">Vedic Kundli</h3>
                 </div>
-                <span className="fr tab-num text-[48px] leading-[52px] font-semibold">
-                  28<span className="text-[20px] text-muted-foreground"> / 36</span>
+                <span className="flex flex-col items-end text-right">
+                  <span className="fr text-[26px] leading-[32px] font-semibold">
+                    A strong match
+                  </span>
+                  <span className="tab-num text-[14px] leading-[20px] text-muted-foreground">
+                    28 of 36 gunas · 18 is the usual bar
+                  </span>
                 </span>
               </div>
               <div className="grid grid-cols-4 gap-2.5">
@@ -137,12 +142,12 @@ export function Lenses() {
                   <span className="font-semibold">Neither of you</span>
                 </div>
                 <div className="flex justify-between gap-4 py-3.5 px-0 border-t border-border">
-                  <span>South Indian porutham</span>
+                  <span>Porutham, 10 checks</span>
                   <span className="font-semibold">8 of 10 agree</span>
                 </div>
                 <div className="flex justify-between gap-4 py-3.5 px-0 border-t border-border">
                   <span>Your tradition's rules</span>
-                  <span className="font-semibold">North Indian · Lahiri</span>
+                  <span className="font-semibold">Ashtakoota · Lahiri</span>
                 </div>
               </div>
             </div>

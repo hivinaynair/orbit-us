@@ -563,6 +563,83 @@
     --chandra: #cdceee;
   }
   /* Surya Chandra illustration motion (from suryachandra.js) */
+  .sc-apartL {
+    animation: sc-apartL 8s ease-in-out infinite;
+  }
+  .sc-apartR {
+    animation: sc-apartR 8s ease-in-out infinite;
+  }
+  .sc-rip {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sc-rip 8s ease-out infinite;
+  }
+  @keyframes sc-apartL {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    40%,
+    60% {
+      transform: translateX(-18px);
+    }
+  }
+  @keyframes sc-apartR {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    40%,
+    60% {
+      transform: translateX(18px) translateY(-3px);
+    }
+  }
+  @keyframes sc-rip {
+    0%,
+    88% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    92% {
+      opacity: 0.7;
+      transform: scale(1.2);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(2.4);
+    }
+  }
+  /* Footer: the sun and moon travel the half orbit */
+  @keyframes orb {
+    from {
+      offset-distance: 0%;
+    }
+    to {
+      offset-distance: 100%;
+    }
+  }
+  .fo-a,
+  .fo-b {
+    offset-path: path("M 40 120 Q 600 -10 1160 120");
+    offset-rotate: 0deg;
+    animation: orb 18s linear infinite;
+  }
+  .fo-b {
+    animation-delay: -9s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fo-a,
+    .fo-b {
+      animation: none !important;
+    }
+    .fo-a {
+      offset-distance: 30%;
+    }
+    .fo-b {
+      offset-distance: 70%;
+    }
+  }
   .sc-halo {
     animation: sc-breathe 6s ease-in-out infinite;
   }

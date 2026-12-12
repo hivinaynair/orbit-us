@@ -9,7 +9,7 @@ const FAQ = [
   ],
   [
     "Do I need an account to check our match?",
-    "No. Enter two birth dates and your full match report opens right away, free. Make an account only if you want to save it or come back daily.",
+    "No. Enter two birth dates and your match opens right away, free. Make an account only if you want to save it or come back daily.",
   ],
   [
     "Our Guna score is low. Should we worry?",
@@ -25,11 +25,11 @@ const FAQ = [
   ],
   [
     "Which traditions do you follow?",
-    "North Indian Guna Milan and South Indian porutham, with Lahiri ayanamsa by default. Where traditions differ, like Manglik rules, you pick the one your family follows.",
+    "Ashtakoota Guna Milan and porutham, with Lahiri ayanamsa by default. Where traditions differ, like Manglik rules, you pick the one your family follows.",
   ],
   [
     "Who can read my journal and Guru chats?",
-    "Only you, unless you share them. Your data is stored in Singapore, never sold, and deleted when you ask.",
+    "Only you, unless you share them. Your data is never sold, and it is deleted when you ask.",
   ],
 ] as const;
 

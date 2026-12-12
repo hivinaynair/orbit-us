@@ -1,4 +1,5 @@
 import { ClosingCta } from "@/components/closing-cta";
+import { Daily } from "@/components/daily";
 import { Faq } from "@/components/faq";
 import { Features } from "@/components/features";
 import { Guru } from "@/components/guru";
@@ -7,6 +8,7 @@ import { HowItWorks } from "@/components/how-it-works";
 import { Lenses } from "@/components/lenses";
 import { Pricing } from "@/components/pricing";
 import { Privacy } from "@/components/privacy";
+import { QuickCheck } from "@/components/quick-check";
 import { Science } from "@/components/science";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -18,7 +20,9 @@ export default function Home() {
       <SiteHeader />
       <main>
         <Hero />
+        <QuickCheck />
         <WaysToUse />
+        <Daily />
         <HowItWorks />
         <Lenses />
         <Features />

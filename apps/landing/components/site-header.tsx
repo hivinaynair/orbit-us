@@ -47,7 +47,7 @@ export function SiteHeader() {
           </a>
           <a
             className="btn btn-p bg-primary text-primary-foreground h-10 py-0 px-4.5 rounded-full inline-flex items-center gap-2 text-[15px] font-semibold no-underline whitespace-nowrap"
-            href="#start"
+            href="#check"
           >
             Check our match
           </a>

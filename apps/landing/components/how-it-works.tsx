@@ -452,8 +452,11 @@ export function HowItWorks() {
                   <span className="text-[13px] font-semibold text-muted-foreground">
                     Vedic · Tradition
                   </span>
-                  <span className="fr tab-num text-[56px] leading-[60px] font-semibold tracking-[-0.02em]">
-                    28<span className="text-[22px] text-muted-foreground tracking-[0]"> / 36</span>
+                  <span className="fr text-[32px] leading-[38px] font-semibold tracking-[-0.01em]">
+                    A strong match
+                  </span>
+                  <span className="tab-num text-[14px] leading-[20px] text-muted-foreground">
+                    28 of 36 gunas. 18 is the usual bar.
                   </span>
                 </div>
                 <p className="m-0 flex-[1_1_220px] text-[16px] leading-[24px]">

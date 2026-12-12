@@ -221,9 +221,10 @@ export function Features() {
         </article>
         <article className="lift s4 border border-border rounded-[28px] p-7 flex flex-col gap-4.5 bg-card min-w-0">
           <div className="flex flex-col gap-1.5">
-            <h3 className="fr m-0 text-[24px] leading-[30px] font-semibold">A shared journal</h3>
+            <h3 className="fr m-0 text-[24px] leading-[30px] font-semibold">A private journal</h3>
             <p className="m-0 text-[16px] leading-[24px] text-muted-foreground">
-              One-tap check-ins. Over weeks, OrbitUs spots what makes your good days good.
+              One-tap check-ins, private by default. Over weeks, OrbitUs spots what makes your good
+              days good. Share your mood only if you choose to.
             </p>
           </div>
           <div className="flex justify-between mt-auto">
@@ -343,7 +344,7 @@ export function Features() {
             <span className="block text-[13px] font-semibold text-muted-foreground">
               From your journal
             </span>
-            You both feel closer on days you walk together.
+            You feel closer on days you walk together.
           </div>
         </article>
         <article className="lift s4 border border-border rounded-[28px] p-7 flex flex-col gap-4.5 bg-card min-w-0">

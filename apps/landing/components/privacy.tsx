@@ -140,7 +140,7 @@ export function Privacy() {
               <path d="M7 11V7a5 5 0 0 1 10 0v4" />
             </svg>
             <span>
-              <b className="font-semibold block">Stored in Singapore, never sold</b>
+              <b className="font-semibold block">Private, never sold</b>
               <span className="text-[15px] leading-[22px] text-muted-foreground">
                 Encrypted, and deleted when you ask.
               </span>
@@ -165,7 +165,7 @@ export function Privacy() {
             <span>
               <b className="font-semibold block">Consent for each use</b>
               <span className="text-[15px] leading-[22px] text-muted-foreground">
-                Readings, Guru and reminders each ask first, as India's DPDP Act expects.
+                Readings, Guru and reminders each ask first, as data protection law expects.
               </span>
             </span>
           </li>

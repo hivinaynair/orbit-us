@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
 
 const STEPS = [
@@ -10,18 +10,44 @@ const STEPS = [
   "Answer one question",
 ];
 
-/** The hero's "Today's orbit" card. Steps 3 and 4 tick themselves once, then the streak grows. */
+/** The "Today's orbit" card. Once it scrolls into view, steps 3 and 4 tick themselves, then the streak grows. */
 export function TodayOrbit() {
   const [done, setDone] = useState([true, true, false, false]);
   const mark = useCallback((i: number) => setDone((d) => d.map((x, j) => (j === i ? !x : x))), []);
+
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (prefersReducedMotion()) {
       setDone([true, true, true, true]);
       return;
     }
-    const timers = [setTimeout(() => mark(2), 1400), setTimeout(() => mark(3), 2100)];
-    return () => timers.forEach(clearTimeout);
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const start = () => {
+      timers.push(
+        setTimeout(() => mark(2), 700),
+        setTimeout(() => mark(3), 1400),
+      );
+    };
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window)) {
+      start();
+      return () => timers.forEach(clearTimeout);
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          start();
+        }
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      timers.forEach(clearTimeout);
+    };
   }, [mark]);
 
   const all = done.every(Boolean);
@@ -37,7 +63,10 @@ export function TodayOrbit() {
   }));
 
   return (
-    <div className="border border-[#E8E6EF] rounded-[20px] p-4.5 flex flex-col gap-1 min-w-0">
+    <div
+      ref={ref}
+      className="border border-[#E8E6EF] rounded-[20px] p-4.5 flex flex-col gap-1 min-w-0"
+    >
       <div className="flex justify-between items-center gap-2 mb-1.5">
         <span className="fr text-[20px] font-semibold">Today's orbit</span>
         <span

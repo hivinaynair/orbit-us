@@ -4,26 +4,26 @@ import type { ReactNode } from "react";
 const WAYS = [
   {
     n: 1,
-    title: "Check your match in 30 seconds",
-    body: "Two birth dates is all it takes. See your Guna Milan, your zodiac pair and a plain-words report. No account, no app.",
+    title: "Check your match in a minute",
+    body: "Two birth dates is all it takes. Pick Kundli, zodiac or relationship health. No account, no app.",
     tag: "Free, no sign-up",
     tagBg: "bg-saffron-tint",
     cta: "Check our match",
-    href: "#start",
+    href: "#check",
   },
   {
     n: 2,
     title: "Make it a daily ritual",
-    body: "Like what you see? Get a short reading, one check-in and one small habit each morning. Your partner can be just a name and a birthday. They never have to sign up.",
+    body: "A short reading, one check-in and one small habit each morning. Your partner can be just a name and a birthday. They never have to sign up.",
     tag: "Works on your own",
     tagBg: "bg-chandra-tint",
     cta: "See a day in OrbitUs",
-    href: "#features",
+    href: "#daily",
   },
   {
     n: 3,
     title: "Better together",
-    body: "When your partner joins, you share one orbit, see each other's check-ins and grow a couple streak. Invite them any time, or never.",
+    body: "When your partner joins, you share one orbit and grow a couple streak. Each of you chooses whether to share your mood. Invite them any time, or never.",
     tag: "Invite when ready",
     tagBg: "bg-success-tint",
     cta: "How inviting works",
@@ -35,10 +35,11 @@ function MatchPreview() {
   return (
     <div className="flex flex-col gap-2 rounded-[16px] bg-secondary px-4 py-3.5">
       <span className="text-[12px] font-semibold leading-4 text-muted-foreground">
-        Sample · Meera and Arjun
+        Sample · Tradition
       </span>
-      <span className="fr tab-num text-[32px] font-semibold leading-9">
-        28<span className="text-[16px] text-muted-foreground"> / 36</span>
+      <span className="fr text-[26px] font-semibold leading-8">A good match</span>
+      <span className="text-[13px] leading-[18px] text-muted-foreground">
+        Higher than about 7 in 10 pairs
       </span>
       <div className="flex gap-[3px]" aria-hidden="true">
         {[1, 1, 1, 1, 1, 1, 0, 1].map((on, i) => (
