@@ -22,7 +22,7 @@ export default function PartnerAddedPage() {
 
       <h1 className="m-0 font-display type-display text-foreground">Your match is ready</h1>
       <p className="m-0 text-lg text-muted-foreground">
-        {userName} and {partnerName}: 26 of 36 gunas. Water meets fire.
+        {userName} and {partnerName}: 25 of 36 gunas. Two fire Suns.
       </p>
 
       <div className="flex flex-wrap justify-center gap-2">

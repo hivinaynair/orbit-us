@@ -45,7 +45,7 @@ export default function LinkedPage() {
             height="72"
             viewBox="0 0 72 72"
             role="img"
-            aria-label="26 of 36"
+            aria-label="25 of 36"
             className="shrink-0"
           >
             <circle
@@ -64,7 +64,7 @@ export default function LinkedPage() {
               strokeWidth="8"
               strokeLinecap="round"
               strokeDasharray="194.8"
-              strokeDashoffset="54.1"
+              strokeDashoffset="59.5"
               transform="rotate(-90 36 36)"
               className="stroke-primary"
             />
@@ -74,11 +74,11 @@ export default function LinkedPage() {
               textAnchor="middle"
               className="fill-foreground font-numeral text-3xl"
             >
-              26
+              25
             </text>
           </svg>
           <div className="flex flex-col text-left">
-            <span className="text-lg font-semibold text-foreground">26 of 36 gunas</span>
+            <span className="text-lg font-semibold text-foreground">25 of 36 gunas</span>
             <span className="text-muted-foreground">A good match. Strong in temperament.</span>
           </div>
         </div>

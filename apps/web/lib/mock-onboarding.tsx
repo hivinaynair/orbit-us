@@ -4,12 +4,22 @@ import { createContext, type ReactNode, useContext, useState } from "react";
 
 export type AppLanguage = "en" | "hi" | "hinglish";
 
+export {
+  APPROX_TIME_OPTIONS,
+  MOCK_PLACES,
+  type PlaceOption,
+  placeSubtitle,
+  searchPlaces,
+  validateBirthDate,
+} from "./onboarding/places";
+
 export interface BirthDetails {
   name: string;
   dob: string;
   time: string;
   approxTimeLabel: string | null;
   place: string;
+  placeId: string | null;
   placeSelected: boolean;
 }
 
@@ -25,84 +35,6 @@ export interface ConsentPreferences {
   usageStats: boolean;
 }
 
-export interface PlaceOption {
-  id: string;
-  city: string;
-  region: string;
-  fullLabel: string;
-}
-
-export const MOCK_PLACES: PlaceOption[] = [
-  {
-    id: "kochi-in",
-    city: "Kochi",
-    region: "Kerala, India · IST",
-    fullLabel: "Kochi, Kerala, India",
-  },
-  {
-    id: "kochi-jp",
-    city: "Kochi",
-    region: "Kōchi Prefecture, Japan · JST",
-    fullLabel: "Kōchi, Japan",
-  },
-  {
-    id: "kochadai",
-    city: "Kochadai",
-    region: "Madurai, Tamil Nadu · IST",
-    fullLabel: "Kochadai, Tamil Nadu, India",
-  },
-  {
-    id: "kocharampatti",
-    city: "Kocharampatti",
-    region: "Tamil Nadu · IST",
-    fullLabel: "Kocharampatti, Tamil Nadu, India",
-  },
-  {
-    id: "pune",
-    city: "Pune",
-    region: "Maharashtra, India · IST",
-    fullLabel: "Pune, Maharashtra, India",
-  },
-  {
-    id: "mumbai",
-    city: "Mumbai",
-    region: "Maharashtra, India · IST",
-    fullLabel: "Mumbai, Maharashtra, India",
-  },
-  {
-    id: "bengaluru",
-    city: "Bengaluru",
-    region: "Karnataka, India · IST",
-    fullLabel: "Bengaluru, Karnataka, India",
-  },
-  {
-    id: "delhi",
-    city: "New Delhi",
-    region: "Delhi, India · IST",
-    fullLabel: "New Delhi, Delhi, India",
-  },
-  {
-    id: "hyderabad",
-    city: "Hyderabad",
-    region: "Telangana, India · IST",
-    fullLabel: "Hyderabad, Telangana, India",
-  },
-  {
-    id: "chennai",
-    city: "Chennai",
-    region: "Tamil Nadu, India · IST",
-    fullLabel: "Chennai, Tamil Nadu, India",
-  },
-];
-
-export const APPROX_TIME_OPTIONS = [
-  { id: "early-morning", label: "Early morning", range: "4 AM to 8 AM", sampleTime: "06:00 AM" },
-  { id: "daytime", label: "Daytime", range: "8 AM to 4 PM", sampleTime: "12:00 PM" },
-  { id: "evening", label: "Evening", range: "4 PM to 8 PM", sampleTime: "06:00 PM" },
-  { id: "night", label: "Night", range: "8 PM to 4 AM", sampleTime: "10:30 PM" },
-  { id: "unknown", label: "No idea at all", range: "We’ll use sunrise", sampleTime: "06:00 AM" },
-] as const;
-
 export const MOCK_CHART_RESULT = {
   nakshatra: "Rohini",
   pada: 2,
@@ -114,23 +46,23 @@ export const MOCK_CHART_RESULT = {
 };
 
 export const MOCK_QUICK_RESULT = {
-  score: 26,
+  score: 25,
   total: 36,
   band: "A good match, strong in temperament",
   summary:
-    "18 is the usual bar. You two share the same Gana and a friendly Bhakoot. Nadi is the one area tradition flags, and your charts cancel it.",
+    "Higher than about 7 in 10 pairs; 18 is the usual bar. Bhakoot is the one area tradition flags, and many traditions cancel it for you two.",
   cards: [
     {
       badge: "Tradition" as const,
       badgeVariant: "vedic" as const,
       title: "Where you click",
-      body: "Gana and Bhakoot score full marks: a similar temperament, and Moon signs that make money and family talk easier.",
+      body: "Gana and Nadi score full marks: a similar temperament and, by tradition, good health together.",
     },
     {
       badge: "Tradition" as const,
       badgeVariant: "vedic" as const,
       title: "Worth a talk",
-      body: "Nadi scores 0 here. Many astrologers set it aside when Bhakoot is strong, as it is for you two.",
+      body: "Bhakoot scores 0 here. Many astrologers set it aside when the Moon sign lords are friends, as yours are.",
     },
     {
       badge: "Research-backed" as const,
@@ -170,97 +102,77 @@ export interface OnboardingState {
   setQuickLenses: (next: LensSelection) => void;
 }
 
-const DEFAULT_USER_BIRTH: BirthDetails = {
+export const EMPTY_BIRTH: BirthDetails = {
+  name: "",
+  dob: "",
+  time: "",
+  approxTimeLabel: null,
+  place: "",
+  placeId: null,
+  placeSelected: false,
+};
+
+/** Sample people from the designs, used only by the ?state= design previews. */
+export const SAMPLE_USER_BIRTH: BirthDetails = {
   name: "Meera",
-  dob: "14 / 03 / 1997",
-  time: "06:40 AM",
+  dob: "11 / 04 / 1997",
+  time: "06:20 AM",
   approxTimeLabel: null,
   place: "Kochi, Kerala, India",
+  placeId: "kochi-in",
   placeSelected: true,
 };
 
-const DEFAULT_PARTNER_BIRTH: BirthDetails = {
+export const SAMPLE_PARTNER_BIRTH: BirthDetails = {
   name: "Arjun",
-  dob: "22 / 07 / 1995",
+  dob: "01 / 08 / 1995",
   time: "11:15 PM",
   approxTimeLabel: null,
   place: "Pune, Maharashtra, India",
+  placeId: "pune",
   placeSelected: true,
 };
 
 const OnboardingContext = createContext<OnboardingState | null>(null);
 
-/** Validate DD / MM / YYYY birth date string and return error + age check. */
-export function validateBirthDate(dob: string): {
-  valid: boolean;
-  under18: boolean;
-  error: string | null;
-} {
-  const trimmed = dob.trim();
-  if (!trimmed) {
-    return { valid: false, under18: false, error: "Enter your date of birth." };
-  }
-  const match = trimmed.match(/^(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{4})$/);
-  if (!match) {
-    return {
-      valid: false,
-      under18: false,
-      error: "Enter a full date, like 22 / 07 / 1995.",
-    };
-  }
-  const day = Number(match[1]);
-  const month = Number(match[2]);
-  const year = Number(match[3]);
-
-  if (month < 1 || month > 12) {
-    return { valid: false, under18: false, error: "Check the month (1 to 12)." };
-  }
-  const daysInMonth = new Date(year, month, 0).getDate();
-  if (day < 1 || day > daysInMonth) {
-    const monthName = new Date(year, month - 1, 1).toLocaleString("en-IN", { month: "long" });
-    return {
-      valid: false,
-      under18: false,
-      error: `${monthName} had ${daysInMonth} days in ${year}.`,
-    };
-  }
-  const today = new Date(2026, 11, 12);
-  const birthDate = new Date(year, month - 1, day);
-  let age = today.getFullYear() - birthDate.getFullYear();
-  const mDiff = today.getMonth() - birthDate.getMonth();
-  if (mDiff < 0 || (mDiff === 0 && today.getDate() < birthDate.getDate())) {
-    age -= 1;
-  }
-  if (age < 18) {
-    return { valid: false, under18: true, error: null };
-  }
-  return { valid: true, under18: false, error: null };
+/** Provider sharing mock onboarding state across W1 routes. */
+export interface OnboardingInitial {
+  language?: AppLanguage;
+  consent?: ConsentPreferences;
+  userBirth?: BirthDetails | null;
+  lenses?: LensSelection;
+  partnerBirth?: BirthDetails | null;
 }
 
-/** Provider sharing mock onboarding state across W1 routes. */
-export function OnboardingProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<AppLanguage>("en");
-  const [phone, setPhone] = useState("98765 43210");
-  const [consent, setConsent] = useState<ConsentPreferences>({
-    journal: true,
-    shareWithPartner: true,
-    usageStats: false,
-  });
-  const [userBirth, setUserBirth] = useState<BirthDetails>(DEFAULT_USER_BIRTH);
-  const [lenses, setLenses] = useState<LensSelection>({
-    vedic: true,
-    western: false,
-    health: true,
-  });
+/**
+ * Shares onboarding state across W1 routes. Signed-in layouts nest a second provider
+ * with `initial` loaded from the database, so forms open with what was saved.
+ */
+export function OnboardingProvider({
+  children,
+  initial,
+}: {
+  children: ReactNode;
+  initial?: OnboardingInitial;
+}) {
+  const [language, setLanguage] = useState<AppLanguage>(initial?.language ?? "en");
+  const [phone, setPhone] = useState("");
+  const [consent, setConsent] = useState<ConsentPreferences>(
+    initial?.consent ?? { journal: true, shareWithPartner: true, usageStats: false },
+  );
+  const [userBirth, setUserBirth] = useState<BirthDetails>(initial?.userBirth ?? EMPTY_BIRTH);
+  // Vedic and Relationship health are preselected (Vinay, 12 Dec).
+  const [lenses, setLenses] = useState<LensSelection>(
+    initial?.lenses ?? { vedic: true, western: false, health: true },
+  );
   const [partnerMode, setPartnerMode] = useState<"add" | "solo">("add");
-  const [partnerBirth, setPartnerBirth] = useState<BirthDetails>(DEFAULT_PARTNER_BIRTH);
-  const [partnerPermission, setPartnerPermission] = useState(false);
+  const [partnerBirth, setPartnerBirth] = useState<BirthDetails>(
+    initial?.partnerBirth ?? EMPTY_BIRTH,
+  );
+  const [partnerPermission, setPartnerPermission] = useState(Boolean(initial?.partnerBirth));
   const [partnerRemoved, setPartnerRemoved] = useState(false);
-  const [quickYou, setQuickYou] = useState<BirthDetails>(DEFAULT_USER_BIRTH);
-  const [quickThem, setQuickThem] = useState<BirthDetails>({
-    ...DEFAULT_PARTNER_BIRTH,
-    time: "",
-  });
+  const [quickYou, setQuickYou] = useState<BirthDetails>(EMPTY_BIRTH);
+  const [quickThem, setQuickThem] = useState<BirthDetails>(EMPTY_BIRTH);
   const [quickLenses, setQuickLenses] = useState<LensSelection>({
     vedic: true,
     western: true,

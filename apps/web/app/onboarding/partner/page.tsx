@@ -13,6 +13,7 @@ import { Check, CheckCircle2, ChevronLeft, Heart, Share, Sun, User } from "lucid
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
+import { finishOnboarding } from "@/app/onboarding/actions";
 import { OnboardingShell } from "@/components/onboarding/onboarding-shell";
 import { useOnboarding } from "@/lib/mock-onboarding";
 
@@ -167,8 +168,9 @@ function PartnerChoiceContent() {
             <Button
               size="lg"
               className="w-full"
-              onClick={() => {
+              onClick={async () => {
                 setSoloModalOpen(false);
+                await finishOnboarding();
                 router.push("/onboarding/notify");
               }}
             >

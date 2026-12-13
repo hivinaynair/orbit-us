@@ -17,7 +17,7 @@ export default function PartnerCorrectedPage() {
       </h1>
 
       <Notice variant="guidance" title={`${partnerName} updated their birth time`}>
-        It’s now 10:40 PM. Your match moved from 26 to 24 gunas.
+        It’s now 10:40 PM. Your Guna Milan stays at 25 of 36.
       </Notice>
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
@@ -47,7 +47,7 @@ export default function PartnerCorrectedPage() {
                 strokeWidth="11"
                 strokeLinecap="round"
                 strokeDasharray="336.2"
-                strokeDashoffset="112.1"
+                strokeDashoffset="102.7"
                 transform="rotate(-90 60 60)"
                 className="stroke-primary"
               />
@@ -57,7 +57,7 @@ export default function PartnerCorrectedPage() {
                 textAnchor="middle"
                 className="fill-foreground font-numeral text-5xl"
               >
-                24
+                25
               </text>
             </svg>
             <div className="flex flex-col gap-1">
@@ -65,7 +65,7 @@ export default function PartnerCorrectedPage() {
                 Still a good match
               </h2>
               <span className="text-muted-foreground">
-                24 of 36 gunas. Bhakoot changed from 7 to 5.
+                The Moon is in Hasta either way. Only Lagna-based checks changed.
               </span>
             </div>
           </div>
@@ -76,12 +76,12 @@ export default function PartnerCorrectedPage() {
             What changed
           </h2>
           <div className="flex justify-between">
-            <span>Bhakoot</span>
-            <span className="font-semibold">7 → 5</span>
+            <span>Manglik ({partnerName})</span>
+            <span className="font-semibold">No → cancelled</span>
           </div>
           <div className="flex justify-between">
             <span>Lagna ({partnerName})</span>
-            <span className="font-semibold">Cancer → Gemini</span>
+            <span className="font-semibold">Aries → Pisces</span>
           </div>
           <div className="pt-1">
             <Button asChild variant="outline" size="sm">

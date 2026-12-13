@@ -6,6 +6,8 @@ import { Card } from "@repo/ui/card";
 import { Switch } from "@repo/ui/switch";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { saveConsent } from "@/app/onboarding/actions";
 import { OnboardingShell } from "@/components/onboarding/onboarding-shell";
 import { useOnboarding } from "@/lib/mock-onboarding";
 
@@ -13,6 +15,20 @@ export default function ConsentPage() {
   const router = useRouter();
   const { language, setLanguage, consent, setConsent } = useOnboarding();
   const isHindi = language === "hi";
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+
+  async function handleAgree() {
+    setSaving(true);
+    setSaveError(null);
+    const result = await saveConsent(consent);
+    setSaving(false);
+    if (!result.ok) {
+      setSaveError(result.error);
+      return;
+    }
+    router.push("/onboarding/birth");
+  }
 
   return (
     <OnboardingShell
@@ -111,12 +127,18 @@ export default function ConsentPage() {
         .
       </p>
 
+      {saveError ? (
+        <span role="alert" className="type-meta text-destructive">
+          {saveError}
+        </span>
+      ) : null}
+
       <div className="flex items-center gap-3 pt-2">
         <span className="flex-1" />
         <Button variant="ghost" size="sm" onClick={() => setLanguage(isHindi ? "en" : "hi")}>
           {isHindi ? "Read in English" : "Read in हिंदी"}
         </Button>
-        <Button size="lg" onClick={() => router.push("/onboarding/birth")}>
+        <Button size="lg" disabled={saving} aria-busy={saving || undefined} onClick={handleAgree}>
           I agree and continue
         </Button>
       </div>

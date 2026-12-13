@@ -5,6 +5,8 @@ import { cn } from "@repo/ui/lib/cn";
 import { Check, ChevronLeft, Heart, Sparkles, Sun } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { saveLenses } from "@/app/onboarding/actions";
 import { OnboardingShell } from "@/components/onboarding/onboarding-shell";
 import { type LensSelection, useOnboarding } from "@/lib/mock-onboarding";
 
@@ -18,21 +20,21 @@ const LENS_OPTIONS: {
   {
     key: "vedic",
     title: "Vedic Kundli",
-    description: "Guna Milan, nakshatras, Manglik.",
+    description: "Kundli and Guna Milan from Indian astrology.",
     tintClass: "bg-saffron-tint",
     icon: Sun,
   },
   {
     key: "western",
     title: "Western zodiac",
-    description: "Sun, Moon and Venus signs.",
+    description: "Sun signs, the way most Western apps read them.",
     tintClass: "bg-chandra-tint",
     icon: Sparkles,
   },
   {
     key: "health",
     title: "Relationship health",
-    description: "Research on attachment and repair.",
+    description: "What research says keeps couples close.",
     tintClass: "bg-rose-tint",
     icon: Heart,
   },
@@ -43,6 +45,15 @@ export default function LensesPage() {
   const { lenses, setLenses } = useOnboarding();
 
   const selectedCount = Object.values(lenses).filter(Boolean).length;
+
+  const [saving, setSaving] = useState(false);
+
+  async function handleMakeChart() {
+    setSaving(true);
+    const result = await saveLenses(lenses);
+    setSaving(false);
+    if (result.ok) router.push("/onboarding/chart");
+  }
 
   function toggleLens(key: keyof LensSelection) {
     setLenses({ ...lenses, [key]: !lenses[key] });
@@ -107,11 +118,7 @@ export default function LensesPage() {
             Back
           </Link>
           <span className="flex-1" />
-          <Button
-            size="lg"
-            disabled={selectedCount === 0}
-            onClick={() => router.push("/onboarding/chart")}
-          >
+          <Button size="lg" disabled={selectedCount === 0 || saving} onClick={handleMakeChart}>
             Make my chart
           </Button>
         </div>

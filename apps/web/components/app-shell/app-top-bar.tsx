@@ -2,9 +2,10 @@
 
 import { cn } from "@repo/ui/lib/cn";
 import { OrbitLogo } from "@repo/ui/orbit-logo";
-import { Bell, Moon, Search } from "lucide-react";
+import { Bell, Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useOnboarding } from "@/lib/mock-onboarding";
 
 export interface AppTopBarProps {
   activeNav?: "today" | "match" | "guru" | "journal" | "explore" | "you";
@@ -21,6 +22,9 @@ const NAV_ITEMS = [
 /** Slim 64px top bar for signed-in OrbitUs web pages (no sidebar). */
 export function AppTopBar({ activeNav }: AppTopBarProps) {
   const pathname = usePathname();
+  const { userBirth, partnerBirth } = useOnboarding();
+  const myName = userBirth.name.trim();
+  const partnerName = partnerBirth.name.trim();
   const resolvedNav =
     activeNav ??
     (pathname.startsWith("/you") ? "you" : pathname.startsWith("/partner") ? "match" : "today");
@@ -66,14 +70,6 @@ export function AppTopBar({ activeNav }: AppTopBarProps) {
           </kbd>
         </Link>
 
-        <span
-          title="Couple streak"
-          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-saffron-tint px-3 text-sm font-semibold text-foreground"
-        >
-          <Moon className="size-4 shrink-0" aria-hidden="true" />
-          12
-        </span>
-
         <Link
           href="/today"
           aria-label="Updates"
@@ -84,7 +80,7 @@ export function AppTopBar({ activeNav }: AppTopBarProps) {
 
         <Link
           href="/you/partner"
-          aria-label="You and Arjun"
+          aria-label={partnerName ? `You and ${partnerName}` : "You"}
           className={cn(
             "inline-flex rounded-full no-underline",
             resolvedNav === "you" && "outline-2 outline-offset-3 outline-hero",
@@ -92,13 +88,15 @@ export function AppTopBar({ activeNav }: AppTopBarProps) {
         >
           <span className="inline-flex">
             <span className="inline-flex size-8.5 shrink-0 items-center justify-center rounded-full bg-saffron-tint text-sm font-semibold text-foreground">
-              M
+              {myName.charAt(0).toUpperCase() || "Y"}
             </span>
-            <span className="-ml-2 rounded-full outline-2 outline-background">
-              <span className="inline-flex size-8.5 shrink-0 items-center justify-center rounded-full bg-chandra-tint text-sm font-semibold text-foreground">
-                A
+            {partnerName ? (
+              <span className="-ml-2 rounded-full outline-2 outline-background">
+                <span className="inline-flex size-8.5 shrink-0 items-center justify-center rounded-full bg-chandra-tint text-sm font-semibold text-foreground">
+                  {partnerName.charAt(0).toUpperCase()}
+                </span>
               </span>
-            </span>
+            ) : null}
           </span>
         </Link>
       </div>

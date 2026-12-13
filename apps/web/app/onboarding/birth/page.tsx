@@ -5,10 +5,17 @@ import { ChevronLeft, User } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
+import { rejectUnder18, saveBirth } from "@/app/onboarding/actions";
 import { AuthSplitShell } from "@/components/onboarding/auth-split-shell";
 import { BirthFields } from "@/components/onboarding/birth-fields";
 import { OnboardingShell } from "@/components/onboarding/onboarding-shell";
-import { type BirthDetails, useOnboarding, validateBirthDate } from "@/lib/mock-onboarding";
+import {
+  type BirthDetails,
+  EMPTY_BIRTH,
+  SAMPLE_USER_BIRTH,
+  useOnboarding,
+  validateBirthDate,
+} from "@/lib/mock-onboarding";
 
 type BirthQueryState =
   | "empty"
@@ -28,37 +35,31 @@ function BirthContent() {
   const stateParam = searchParams.get("state") as BirthQueryState | null;
 
   const [draft, setDraft] = useState<BirthDetails>(() => {
-    if (stateParam === "empty") {
-      return {
-        name: "",
-        dob: "",
-        time: "",
-        approxTimeLabel: null,
-        place: "",
-        placeSelected: false,
-      };
-    }
+    // ?state= opens a design preview with the sample person from the canvas.
     if (stateParam === "errors") {
       return {
-        name: "Meera",
+        ...SAMPLE_USER_BIRTH,
         dob: "31 / 02 / 1997",
         time: "",
-        approxTimeLabel: null,
         place: "Kochi",
+        placeId: null,
         placeSelected: false,
       };
     }
+    if (stateParam === "filled") return SAMPLE_USER_BIRTH;
     if (stateParam === "place-search") {
-      return { ...userBirth, place: "Koch", placeSelected: false };
+      return { ...SAMPLE_USER_BIRTH, place: "Koch", placeId: null, placeSelected: false };
     }
     if (stateParam === "place-none") {
-      return { ...userBirth, place: "Kochhhi", placeSelected: false };
+      return { ...SAMPLE_USER_BIRTH, place: "Kochhhi", placeId: null, placeSelected: false };
     }
     if (stateParam === "place-offline") {
-      return { ...userBirth, place: "Kochi", placeSelected: false };
+      return { ...SAMPLE_USER_BIRTH, place: "Kochi", placeId: null, placeSelected: false };
     }
-    return userBirth;
+    return stateParam === "empty" ? EMPTY_BIRTH : userBirth;
   });
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   const [submitted, setSubmitted] = useState(stateParam === "errors");
   const [under18, setUnder18] = useState(stateParam === "under18");
@@ -108,13 +109,33 @@ function BirthContent() {
     forcePlaceState === "none" ||
     forcePlaceState === "offline";
 
-  function handleContinue() {
+  async function handleContinue() {
     setSubmitted(true);
+    setSaveError(null);
     if (dobValidation.under18) {
       setUnder18(true);
+      await rejectUnder18();
       return;
     }
     if (!isFormComplete) return;
+    setSaving(true);
+    const result = await saveBirth({
+      name: draft.name,
+      dob: draft.dob,
+      time: draft.time,
+      approxTimeLabel: draft.approxTimeLabel,
+      placeId: draft.placeId,
+    });
+    setSaving(false);
+    if (!result.ok) {
+      if (result.error === "under18") {
+        setUnder18(true);
+        await rejectUnder18();
+        return;
+      }
+      setSaveError(result.error);
+      return;
+    }
     setUserBirth(draft);
     router.push("/onboarding/lenses");
   }
@@ -150,7 +171,10 @@ function BirthContent() {
           setDraft(next);
           if (submitted) {
             const check = validateBirthDate(next.dob);
-            if (check.under18) setUnder18(true);
+            if (check.under18) {
+              setUnder18(true);
+              void rejectUnder18();
+            }
           }
         }}
         nameLabel="Your first name"
@@ -164,6 +188,12 @@ function BirthContent() {
         onRetryOffline={() => setOfflineResolved(true)}
       />
 
+      {saveError ? (
+        <span role="alert" className="type-meta text-destructive">
+          {saveError}
+        </span>
+      ) : null}
+
       <div className="flex items-center gap-3 pt-2">
         <Link
           href="/onboarding/consent"
@@ -175,7 +205,8 @@ function BirthContent() {
         <span className="flex-1" />
         <Button
           size="lg"
-          disabled={!isFormComplete && !dobValidation.under18}
+          disabled={(!isFormComplete && !dobValidation.under18) || saving}
+          aria-busy={saving || undefined}
           onClick={handleContinue}
         >
           Continue

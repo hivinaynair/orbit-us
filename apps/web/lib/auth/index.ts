@@ -1,0 +1,78 @@
+import "server-only";
+import { betterAuth } from "better-auth";
+import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { nextCookies } from "better-auth/next-js";
+import { phoneNumber } from "better-auth/plugins";
+import { db } from "@/lib/db";
+import * as schema from "@/lib/db/schema";
+import { deliverOtp, OTP_CHANNEL_HEADER, type OtpChannel } from "./otp";
+
+const googleClientId = process.env.GOOGLE_CLIENT_ID;
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
+
+/** Google sign-in shows only when its OAuth client is configured. */
+export const googleEnabled = Boolean(googleClientId && googleClientSecret);
+
+/**
+ * Better Auth runs inside this Next.js app at /api/auth, so session cookies are
+ * first-party on our own domain (works in Firefox, Safari, Zen and Arc).
+ */
+export const auth = betterAuth({
+  appName: "OrbitUs",
+  baseURL: process.env.BETTER_AUTH_URL,
+  secret: process.env.BETTER_AUTH_SECRET,
+  database: drizzleAdapter(db, { provider: "pg", schema }),
+  session: {
+    expiresIn: 60 * 60 * 24 * 60, // 60 days
+    updateAge: 60 * 60 * 24, // refresh daily
+    cookieCache: { enabled: true, maxAge: 5 * 60 },
+  },
+  account: {
+    accountLinking: { enabled: true, trustedProviders: ["google"] },
+  },
+  socialProviders: googleEnabled
+    ? {
+        google: {
+          clientId: googleClientId as string,
+          clientSecret: googleClientSecret as string,
+          prompt: "select_account",
+        },
+      }
+    : {},
+  rateLimit: {
+    enabled: true,
+    storage: "database",
+    window: 60,
+    max: 100,
+    customRules: {
+      // A few codes per 10 minutes per IP: matches "wait 10 minutes" on the locked screen.
+      "/phone-number/send-otp": { window: 600, max: 5 },
+      "/phone-number/verify": { window: 600, max: 10 },
+    },
+  },
+  advanced: {
+    cookiePrefix: "orbitus",
+    useSecureCookies: process.env.NODE_ENV === "production",
+  },
+  plugins: [
+    phoneNumber({
+      otpLength: 6,
+      expiresIn: 5 * 60,
+      allowedAttempts: 3,
+      phoneNumberValidator: (value) => /^\+91[6-9]\d{9}$/.test(value),
+      sendOTP: async ({ phoneNumber: to, code }, ctx) => {
+        const requested = ctx?.headers?.get(OTP_CHANNEL_HEADER);
+        const channel: OtpChannel = requested === "whatsapp" ? "whatsapp" : "sms";
+        await deliverOtp(to, code, channel);
+      },
+      signUpOnVerification: {
+        // Better Auth needs an email; phone-first users get a placeholder that never receives mail.
+        getTempEmail: (value) => `${value.replace(/^\+/, "")}@phone.orbitus.invalid`,
+        getTempName: () => "",
+      },
+    }),
+    nextCookies(), // keep last
+  ],
+});
+
+export type Session = typeof auth.$Infer.Session;

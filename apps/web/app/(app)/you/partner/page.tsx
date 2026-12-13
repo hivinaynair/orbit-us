@@ -136,7 +136,7 @@ function PartnerManageContent() {
                   <div className="flex flex-1 flex-col gap-0.5">
                     <span className="font-semibold text-foreground">Birth</span>
                     <span className="text-sm leading-5 text-muted-foreground">
-                      22 Jul 1995 · {partnerBirth.time || "11:15 PM"} ·{" "}
+                      1 Aug 1995 · {partnerBirth.time || "11:15 PM"} ·{" "}
                       {partnerBirth.place.split(",")[0] || "Pune"}
                     </span>
                   </div>

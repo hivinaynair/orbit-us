@@ -1,0 +1,87 @@
+import "server-only";
+import { desc, eq } from "drizzle-orm";
+import { db } from "@/lib/db";
+import { consentEvent, guestPartner, profile } from "@/lib/db/schema";
+import { isoToDob, time24hToLabel } from "./format";
+import { APPROX_TIME_OPTIONS, MOCK_PLACES } from "./places";
+
+export interface SavedBirth {
+  name: string;
+  dob: string;
+  time: string;
+  approxTimeLabel: string | null;
+  place: string;
+  placeId: string | null;
+  placeSelected: boolean;
+}
+
+export interface SavedOnboarding {
+  language: "en" | "hi" | "hinglish";
+  consentGiven: boolean;
+  consent: { journal: boolean; shareWithPartner: boolean; usageStats: boolean };
+  birth: SavedBirth | null;
+  lenses: { vedic: boolean; western: boolean; health: boolean };
+  partner: SavedBirth | null;
+  onboarded: boolean;
+}
+
+function toBirth(row: {
+  name: string | null;
+  birthDate: string | null;
+  birthTime: string | null;
+  birthTimeWindow: string | null;
+  birthPlaceId: string | null;
+  birthPlaceLabel: string | null;
+}): SavedBirth | null {
+  if (!row.birthDate) return null;
+  const window = APPROX_TIME_OPTIONS.find((item) => item.id === row.birthTimeWindow);
+  const place = MOCK_PLACES.find((item) => item.id === row.birthPlaceId);
+  return {
+    name: row.name ?? "",
+    dob: isoToDob(row.birthDate),
+    time: time24hToLabel(row.birthTime),
+    approxTimeLabel: row.birthTime ? null : (window?.label ?? null),
+    place: place?.fullLabel ?? row.birthPlaceLabel ?? "",
+    placeId: row.birthPlaceId,
+    placeSelected: Boolean(row.birthPlaceId),
+  };
+}
+
+/** Everything onboarding has saved for this person. */
+export async function loadOnboarding(userId: string): Promise<SavedOnboarding> {
+  const [me] = await db.select().from(profile).where(eq(profile.userId, userId));
+  const consents = await db
+    .select()
+    .from(consentEvent)
+    .where(eq(consentEvent.userId, userId))
+    .orderBy(desc(consentEvent.createdAt));
+  const [partner] = await db
+    .select()
+    .from(guestPartner)
+    .where(eq(guestPartner.ownerUserId, userId));
+
+  const latest = (purpose: string, fallback: boolean) =>
+    consents.find((row) => row.purpose === purpose)?.granted ?? fallback;
+
+  return {
+    language: me?.language ?? "en",
+    consentGiven: consents.some((row) => row.purpose === "core" && row.granted),
+    consent: {
+      journal: latest("journal", true),
+      shareWithPartner: latest("share_with_partner", true),
+      usageStats: latest("usage_stats", false),
+    },
+    birth: me ? toBirth({ ...me, name: me.firstName }) : null,
+    lenses: me?.lenses ?? { vedic: true, western: false, health: true },
+    partner: partner ? toBirth({ ...partner, name: partner.nickname }) : null,
+    onboarded: Boolean(me?.onboardedAt),
+  };
+}
+
+/** Where a signed-in person should land next. */
+export function nextStepPath(state: SavedOnboarding): string {
+  if (!state.consentGiven) return "/onboarding/consent";
+  if (!state.birth) return "/onboarding/birth";
+  if (!state.onboarded) return "/onboarding/lenses";
+  return "/today";
+}

@@ -31,8 +31,7 @@ const tiroHindi = Tiro_Devanagari_Hindi({
 
 export const metadata: Metadata = {
   title: "OrbitUs · Astrology for couples, with relationship science",
-  description:
-    "Check your match in a minute, or make it a small daily habit. On your own, or together.",
+  description: "Your match in a minute. A little closer every day.",
   icons: { icon: "/logos/app-icon-day.svg" },
 };
 

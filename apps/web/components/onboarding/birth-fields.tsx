@@ -13,7 +13,12 @@ import { Input } from "@repo/ui/input";
 import { cn } from "@repo/ui/lib/cn";
 import { AlertTriangle, Calendar, Clock, MapPin, RotateCw } from "lucide-react";
 import { useId, useState } from "react";
-import { APPROX_TIME_OPTIONS, type BirthDetails, MOCK_PLACES } from "@/lib/mock-onboarding";
+import {
+  APPROX_TIME_OPTIONS,
+  type BirthDetails,
+  placeSubtitle,
+  searchPlaces,
+} from "@/lib/mock-onboarding";
 
 export interface BirthFieldsProps {
   value: BirthDetails;
@@ -53,19 +58,16 @@ export function BirthFields({
 }: BirthFieldsProps) {
   const [placeFocused, setPlaceFocused] = useState(forcePlaceState !== "normal");
   const [dialogOpen, setDialogOpen] = useState(initialDialogOpen);
-  const [selectedBand, setSelectedBand] = useState<string>(value.approxTimeLabel ?? "Daytime");
+  const [selectedBand, setSelectedBand] = useState<string>(value.approxTimeLabel ?? "Morning");
   const baseId = useId();
   const nameId = `${baseId}-name`;
   const dobId = `${baseId}-dob`;
   const timeId = `${baseId}-time`;
   const placeId = `${baseId}-place`;
 
-  const query = value.place.trim().toLowerCase();
-  const filteredPlaces = query
-    ? MOCK_PLACES.filter(
-        (p) => p.city.toLowerCase().includes(query) || p.fullLabel.toLowerCase().includes(query),
-      )
-    : MOCK_PLACES.slice(0, 4);
+  const query = value.place.trim();
+  const filteredPlaces = searchPlaces(query);
+  const approxOption = APPROX_TIME_OPTIONS.find((item) => item.label === value.approxTimeLabel);
 
   const showDropdown =
     forcePlaceState === "search" ||
@@ -118,14 +120,18 @@ export function BirthFields({
             />
             <Input
               id={timeId}
-              value={value.time}
+              value={approxOption ? `${approxOption.label}, ${approxOption.range}` : value.time}
               placeholder={timePlaceholder}
-              onChange={(e) => onChange({ ...value, time: e.target.value, approxTimeLabel: null })}
+              onChange={(e) => {
+                const shown = approxOption ? `${approxOption.label}, ${approxOption.range}` : "";
+                const typed = shown ? e.target.value.replace(shown, "") : e.target.value;
+                onChange({ ...value, time: typed, approxTimeLabel: null });
+              }}
               className="pl-11"
             />
           </span>
           <span className="type-meta text-muted-foreground">
-            {value.approxTimeLabel ? `Approximate: ${value.approxTimeLabel}` : timeHint}
+            {approxOption ? "Approximate. Type a time to replace it." : timeHint}
           </span>
         </label>
       </div>
@@ -159,6 +165,7 @@ export function BirthFields({
                 onChange({
                   ...value,
                   place: e.target.value,
+                  placeId: null,
                   placeSelected: false,
                 })
               }
@@ -197,10 +204,11 @@ export function BirthFields({
               <div className="flex flex-col items-center gap-1.5 p-5 text-center">
                 <MapPin className="size-6 text-muted-foreground" aria-hidden="true" />
                 <span className="font-semibold text-foreground">
-                  No places match “{value.place || "Kochhhi"}”
+                  No places match “{value.place}”
                 </span>
                 <span className="text-sm text-muted-foreground">
-                  Check the spelling, or try the nearest bigger town.
+                  Try another spelling, an old name like Cochin or Bombay, or the nearest bigger
+                  town.
                 </span>
               </div>
             ) : (
@@ -214,6 +222,7 @@ export function BirthFields({
                       onChange({
                         ...value,
                         place: place.fullLabel,
+                        placeId: place.id,
                         placeSelected: true,
                       });
                       setPlaceFocused(false);
@@ -229,7 +238,9 @@ export function BirthFields({
                     />
                     <span className="flex flex-1 flex-col">
                       <span className="font-semibold">{place.city}</span>
-                      <span className="type-meta text-muted-foreground">{place.region}</span>
+                      <span className="type-meta text-muted-foreground">
+                        {placeSubtitle(place)}
+                      </span>
                     </span>
                     {index === 0 ? (
                       <kbd className="inline-flex h-5.5 min-w-5.5 items-center justify-center rounded-sm border border-border bg-card px-1.5 type-meta font-semibold text-muted-foreground">
@@ -239,8 +250,8 @@ export function BirthFields({
                   </button>
                 ))}
                 <div className="px-3.5 py-2 type-meta text-muted-foreground">
-                  Town not listed? Pick the nearest city. Time zone matters more than the exact
-                  spot.
+                  Old names and Hindi spellings work too, like Cochin or{" "}
+                  <span lang="hi">कोच्चि</span>. Not listed? Pick the nearest city.
                 </div>
               </>
             )}
@@ -258,8 +269,8 @@ export function BirthFields({
               </kbd>
             </div>
             <DialogDescription>
-              Your Moon sign is still right. Lagna and some kootas may shift, and we’ll mark them as
-              approximate.
+              We check both ends of the window you pick. If your nakshatra could differ, we show
+              both and mark your match as a range.
             </DialogDescription>
           </DialogHeader>
 
@@ -302,7 +313,7 @@ export function BirthFields({
                     APPROX_TIME_OPTIONS[1];
                   onChange({
                     ...value,
-                    time: chosen.sampleTime,
+                    time: "",
                     approxTimeLabel: chosen.label,
                   });
                   setDialogOpen(false);

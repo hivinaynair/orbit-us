@@ -26,7 +26,7 @@ const LANGUAGES: { id: AppLanguage; label: string }[] = [
 export function AuthSplitShell({
   children,
   heroTitle = "Two charts. One orbit.",
-  heroBody = "Check your match in a minute, or make it a small daily habit. On your own, or together.",
+  heroBody = "Your match in a minute. A little closer every day.",
   heroChips = "default",
 }: AuthSplitShellProps) {
   const { language, setLanguage } = useOnboarding();

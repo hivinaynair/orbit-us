@@ -8,6 +8,7 @@ import { ChevronLeft, Lock, Trash2, User } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useId, useState } from "react";
+import { finishOnboarding, saveGuestPartner } from "@/app/onboarding/actions";
 import { OnboardingShell } from "@/components/onboarding/onboarding-shell";
 import { useOnboarding } from "@/lib/mock-onboarding";
 
@@ -24,11 +25,29 @@ function PartnerPermissionContent() {
     return partnerPermission;
   });
 
-  const partnerName = partnerBirth.name.trim() || "Arjun";
+  const partnerName = partnerBirth.name.trim() || "your partner";
   const checkboxId = useId();
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
-  function handleContinue() {
+  async function handleContinue() {
     if (!checked) return;
+    setSaving(true);
+    setSaveError(null);
+    const result = await saveGuestPartner({
+      name: partnerBirth.name,
+      dob: partnerBirth.dob,
+      time: partnerBirth.time,
+      approxTimeLabel: partnerBirth.approxTimeLabel,
+      placeId: partnerBirth.placeId,
+      permissionConfirmed: true,
+    });
+    if (result.ok) await finishOnboarding();
+    setSaving(false);
+    if (!result.ok) {
+      setSaveError(result.error);
+      return;
+    }
     setPartnerPermission(true);
     setPartnerRemoved(false);
     router.push("/partner/added");
@@ -90,6 +109,12 @@ function PartnerPermissionContent() {
         <span>I have {partnerName}’s permission to add their birth details</span>
       </label>
 
+      {saveError ? (
+        <span role="alert" className="type-meta text-destructive">
+          {saveError}
+        </span>
+      ) : null}
+
       <div className="flex items-center gap-3 pt-2">
         <Link
           href="/onboarding/partner/details"
@@ -99,7 +124,12 @@ function PartnerPermissionContent() {
           Back
         </Link>
         <span className="flex-1" />
-        <Button size="lg" disabled={!checked} onClick={handleContinue}>
+        <Button
+          size="lg"
+          disabled={!checked || saving}
+          aria-busy={saving || undefined}
+          onClick={handleContinue}
+        >
           Make our match
         </Button>
       </div>

@@ -14,14 +14,29 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { OnboardingShell } from "@/components/onboarding/onboarding-shell";
 import { MOCK_CHART_RESULT, useOnboarding } from "@/lib/mock-onboarding";
+import { dobToIso } from "@/lib/onboarding/format";
 
 type ChartViewState = "computing" | "ready" | "error" | "ambiguous";
 
-const AMBIGUOUS_OPTIONS = [
-  { id: "local", label: "06:40 local time", note: "Most likely" },
-  { id: "standard", label: "06:40 standard time", note: "Before the change" },
-  { id: "approx", label: "Not sure", note: "We’ll mark it approximate" },
-] as const;
+function ambiguousOptions(time: string) {
+  const shown = time.replace(/\s?(AM|PM)$/i, "") || "06:20";
+  return [
+    { id: "local", label: `${shown} local time`, note: "Most likely" },
+    { id: "standard", label: `${shown} standard time`, note: "Before the change" },
+    { id: "approx", label: "Not sure", note: "We’ll mark it approximate" },
+  ] as const;
+}
+
+/** "11 / 04 / 1997" -> "11 April 1997". */
+function longDate(dob: string): string {
+  const iso = dobToIso(dob);
+  if (!iso) return "the day you were born";
+  return new Date(`${iso}T00:00:00`).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
 
 function ChartContent() {
   const router = useRouter();
@@ -50,7 +65,7 @@ function ChartContent() {
           notes: [
             {
               title: "Why this matters",
-              body: "An hour can move your Lagna. Your Moon sign stays the same either way.",
+              body: "An hour can move your Lagna. Your Moon sign usually stays the same, and we’ll tell you if it doesn’t.",
             },
           ],
         }}
@@ -63,7 +78,7 @@ function ChartContent() {
         </p>
 
         <fieldset aria-label="Time zone choice" className="m-0 flex flex-col gap-2 border-0 p-0">
-          {AMBIGUOUS_OPTIONS.map((opt) => {
+          {ambiguousOptions(userBirth.time).map((opt) => {
             const checked = ambiguousChoice === opt.id;
             return (
               <button
@@ -138,7 +153,7 @@ function ChartContent() {
           </div>
 
           <h1 className="m-0 font-display text-4xl leading-11 font-semibold tracking-tight text-foreground">
-            Reading the sky on 14 March 1997
+            Reading the sky on {longDate(userBirth.dob)}
           </h1>
 
           <div className="flex flex-col items-start gap-3.5 text-left">

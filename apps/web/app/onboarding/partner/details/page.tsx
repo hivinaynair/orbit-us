@@ -20,10 +20,11 @@ function PartnerDetailsContent() {
     if (isErrorPreview) {
       return {
         name: "Arjun",
-        dob: "22 / 07",
+        dob: "01 / 08",
         time: "",
         approxTimeLabel: null,
         place: "Pun",
+        placeId: null,
         placeSelected: false,
       };
     }
@@ -33,7 +34,11 @@ function PartnerDetailsContent() {
 
   const dobValidation = validateBirthDate(draft.dob);
   const showErrors = submitted || isErrorPreview;
-  const dobError = showErrors ? dobValidation.error : null;
+  const dobError = dobValidation.under18
+    ? "They need to be 18 or older to be added."
+    : showErrors
+      ? dobValidation.error
+      : null;
   const placeError = showErrors && !draft.placeSelected ? "Pick a place from the list." : null;
 
   const isFormComplete = draft.name.trim().length > 0 && dobValidation.valid && draft.placeSelected;
