@@ -575,36 +575,44 @@
     transform-origin: center;
     animation: sc-rip 8s ease-out infinite;
   }
+  /* Start apart, glide together, then the rings ripple out; drift apart again before the loop */
   @keyframes sc-apartL {
     0%,
-    100% {
-      transform: translateX(0);
+    12% {
+      transform: translateX(-18px);
     }
     40%,
-    60% {
+    88% {
+      transform: translateX(0);
+    }
+    100% {
       transform: translateX(-18px);
     }
   }
   @keyframes sc-apartR {
     0%,
-    100% {
-      transform: translateX(0);
+    12% {
+      transform: translateX(18px) translateY(-3px);
     }
     40%,
-    60% {
+    88% {
+      transform: translateX(0);
+    }
+    100% {
       transform: translateX(18px) translateY(-3px);
     }
   }
   @keyframes sc-rip {
     0%,
-    88% {
+    40% {
       opacity: 0;
       transform: scale(1);
     }
-    92% {
+    44% {
       opacity: 0.7;
       transform: scale(1.2);
     }
+    58%,
     100% {
       opacity: 0;
       transform: scale(2.4);
