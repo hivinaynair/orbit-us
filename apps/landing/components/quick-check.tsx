@@ -50,6 +50,32 @@ function Quiz({ name, d }: { name: string; d: string }) {
   );
 }
 
+/**
+ * All three samples sit in one grid cell, so the card is always as tall as the tallest one
+ * and switching lenses never moves the page. Only the active one is visible.
+ */
+function Panel({
+  id,
+  active,
+  children,
+}: {
+  id: string;
+  active: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      id={`lens-${id}`}
+      role="tabpanel"
+      aria-hidden={!active}
+      inert={!active}
+      className={`[grid-area:1/1] p-6 flex flex-col gap-4 ${active ? "swap" : "invisible"}`}
+    >
+      {children}
+    </div>
+  );
+}
+
 /** "Check your match in a minute": two birth dates, plus a sample result that follows the lens. */
 export function QuickCheck() {
   const [lens, setLens] = useState<Lens>("vedic");
@@ -149,6 +175,7 @@ export function QuickCheck() {
                       type="button"
                       role="tab"
                       aria-selected={on}
+                      aria-controls={`lens-${l.id}`}
                       className={`chip h-9 px-3.5 rounded-full border-0 text-[14px] font-semibold ${
                         on ? "bg-white text-[#1D1C31]" : "bg-transparent text-[#56566B]"
                       }`}
@@ -161,8 +188,8 @@ export function QuickCheck() {
               </div>
             </div>
 
-            {lens === "vedic" && (
-              <div key="vedic" className="swap p-6 flex flex-col gap-4">
+            <div className="grid">
+              <Panel id="vedic" active={lens === "vedic"}>
                 <div className="bg-[#26245E] text-white rounded-[22px] p-6 flex flex-col gap-2">
                   <Pill onDark>Tradition</Pill>
                   <span className="fr text-[30px] leading-[36px] font-semibold">
@@ -185,11 +212,9 @@ export function QuickCheck() {
                   Where you click: a similar temperament. Worth a talk: Bhakoot, which many
                   traditions cancel for you two.
                 </span>
-              </div>
-            )}
+              </Panel>
 
-            {lens === "western" && (
-              <div key="western" className="swap p-6 flex flex-col gap-4">
+              <Panel id="western" active={lens === "western"}>
                 <div className="bg-[#EFEFFB] rounded-[22px] p-6 flex flex-col gap-2">
                   <Pill>Tradition</Pill>
                   <span className="fr text-[30px] leading-[36px] font-semibold">
@@ -209,11 +234,9 @@ export function QuickCheck() {
                     other quiet.
                   </Row>
                 </div>
-              </div>
-            )}
+              </Panel>
 
-            {lens === "health" && (
-              <div key="health" className="swap p-6 flex flex-col gap-4">
+              <Panel id="health" active={lens === "health"}>
                 <div className="bg-[#FBE8EF] rounded-[22px] p-6 flex flex-col gap-2">
                   <Pill>Research-backed</Pill>
                   <span className="fr text-[30px] leading-[36px] font-semibold">
@@ -231,8 +254,8 @@ export function QuickCheck() {
                 <span className="text-[13px] leading-[18px] text-[#56566B]">
                   Built on research from 11,196 couples (Joel et al., 2020), not on star signs.
                 </span>
-              </div>
-            )}
+              </Panel>
+            </div>
           </div>
         </div>
       </div>
