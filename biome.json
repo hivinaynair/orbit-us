@@ -56,7 +56,7 @@
   },
   "overrides": [
     {
-      "includes": ["apps/landing/app/globals.css"],
+      "includes": ["apps/landing/app/globals.css", "apps/web/app/globals.css"],
       "linter": {
         "rules": {
           "complexity": {

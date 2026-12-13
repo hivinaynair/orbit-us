@@ -3,6 +3,8 @@
   "version": "0.0.0",
   "private": true,
   "exports": {
+    "./lib/*": "./src/lib/*.ts",
+    "./motion": "./src/motion.ts",
     "./*": "./src/*.tsx"
   },
   "scripts": {
@@ -18,5 +20,12 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.91.0",
+    "radix-ui": "^1.8.4",
+    "tailwind-merge": "^3.7.3"
   }
 }
