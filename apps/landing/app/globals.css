@@ -564,25 +564,25 @@
   }
   /* Surya Chandra illustration motion (from suryachandra.js) */
   .sc-apartL {
-    animation: sc-apartL 8s ease-in-out infinite;
+    animation: sc-apartL 10s ease-in-out infinite;
   }
   .sc-apartR {
-    animation: sc-apartR 8s ease-in-out infinite;
+    animation: sc-apartR 10s ease-in-out infinite;
   }
   .sc-rip {
     opacity: 0;
     transform-box: fill-box;
     transform-origin: center;
-    animation: sc-rip 8s ease-out infinite;
+    animation: sc-rip 10s ease-out infinite;
   }
-  /* Start apart, glide together, then the rings ripple out; drift apart again before the loop */
+  /* Start apart, glide together, the rings ripple out three times, then drift apart before the loop */
   @keyframes sc-apartL {
     0%,
-    12% {
+    8% {
       transform: translateX(-18px);
     }
-    40%,
-    88% {
+    30%,
+    90% {
       transform: translateX(0);
     }
     100% {
@@ -591,11 +591,11 @@
   }
   @keyframes sc-apartR {
     0%,
-    12% {
+    8% {
       transform: translateX(18px) translateY(-3px);
     }
-    40%,
-    88% {
+    30%,
+    90% {
       transform: translateX(0);
     }
     100% {
@@ -604,15 +604,21 @@
   }
   @keyframes sc-rip {
     0%,
-    40% {
+    30%,
+    48%,
+    66% {
       opacity: 0;
       transform: scale(1);
     }
-    44% {
+    33%,
+    51%,
+    69% {
       opacity: 0.7;
       transform: scale(1.2);
     }
-    58%,
+    45%,
+    63%,
+    81%,
     100% {
       opacity: 0;
       transform: scale(2.4);
