@@ -34,6 +34,10 @@ export async function deliverEmailOtp(email: string, code: string) {
   });
 
   if (!response.ok) {
-    throw new Error(`Resend email send failed with ${response.status}`);
+    const detail = await response
+      .json()
+      .then((body: { message?: string }) => body.message ?? "")
+      .catch(() => "");
+    throw new Error(`Resend email send failed with ${response.status} ${detail}`.trim());
   }
 }

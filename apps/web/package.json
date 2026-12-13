@@ -4,11 +4,12 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3000",
+    "dev": "infisical run --env=dev --silent -- next dev --port 3000",
     "build": "next build",
     "start": "next start",
     "lint": "biome lint .",
-    "check-types": "next typegen && tsc --noEmit"
+    "check-types": "next typegen && tsc --noEmit",
+    "dev:local": "next dev --port 3000"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "1.7.30",

@@ -4,12 +4,7 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "noEmit": true,
-    "types": [
-      "node"
-    ]
+    "types": ["node"]
   },
-  "include": [
-    "src",
-    "drizzle.config.ts"
-  ]
+  "include": ["src", "drizzle.config.ts"]
 }
