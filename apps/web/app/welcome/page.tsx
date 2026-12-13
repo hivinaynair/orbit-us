@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { googleEnabled } from "@/lib/auth";
+import { googleEnabled, phoneEnabled } from "@/lib/auth";
 import { getSession } from "@/lib/auth/session";
 import { loadOnboarding, nextStepPath } from "@/lib/onboarding/state";
 import { WelcomeForm } from "./welcome-form";
@@ -11,7 +11,7 @@ export default async function WelcomePage() {
   if (session) redirect(nextStepPath(await loadOnboarding(session.user.id)));
   return (
     <Suspense>
-      <WelcomeForm googleEnabled={googleEnabled} />
+      <WelcomeForm googleEnabled={googleEnabled} phoneEnabled={phoneEnabled} />
     </Suspense>
   );
 }

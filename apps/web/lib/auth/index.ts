@@ -11,6 +11,9 @@ import { deliverOtp, OTP_CHANNEL_HEADER, type OtpChannel } from "./otp";
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
 
+/** Phone sign-in waits on MSG91 + DLT approval; off unless AUTH_PHONE_ENABLED=true. */
+export const phoneEnabled = process.env.AUTH_PHONE_ENABLED === "true";
+
 /** Google sign-in shows only when its OAuth client is configured. */
 export const googleEnabled = Boolean(googleClientId && googleClientSecret);
 
@@ -64,6 +67,7 @@ export const auth = betterAuth({
       allowedAttempts: 3,
       phoneNumberValidator: (value) => /^\+91[6-9]\d{9}$/.test(value),
       sendOTP: async ({ phoneNumber: to, code }, ctx) => {
+        if (!phoneEnabled) throw new Error("Phone sign-in is turned off.");
         const requested = ctx?.headers?.get(OTP_CHANNEL_HEADER);
         const channel: OtpChannel = requested === "whatsapp" ? "whatsapp" : "sms";
         await deliverOtp(to, code, channel);

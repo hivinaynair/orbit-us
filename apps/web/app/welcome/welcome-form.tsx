@@ -39,14 +39,20 @@ function formatIndianPhone(digits: string): string {
   return `${clean.slice(0, 5)} ${clean.slice(5)}`;
 }
 
-export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
+export function WelcomeForm({
+  googleEnabled,
+  phoneEnabled,
+}: {
+  googleEnabled: boolean;
+  phoneEnabled: boolean;
+}) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { phone, setPhone } = useOnboarding();
 
   const initialParam = searchParams.get("state") as WelcomeStep | null;
   const [method, setMethod] = useState<Method>(
-    searchParams.get("method") === "email" ? "email" : "phone",
+    phoneEnabled && searchParams.get("method") !== "email" ? "phone" : "email",
   );
   const [email, setEmail] = useState(
     initialParam === "phone-error"
@@ -389,13 +395,15 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
           >
             {method === "phone" ? "Mobile number" : "Email"}
           </label>
-          <button
-            type="button"
-            className={switchLinkClass}
-            onClick={() => switchMethod(method === "phone" ? "email" : "phone")}
-          >
-            {method === "phone" ? "Use email instead" : "Use mobile instead"}
-          </button>
+          {phoneEnabled ? (
+            <button
+              type="button"
+              className={switchLinkClass}
+              onClick={() => switchMethod(method === "phone" ? "email" : "phone")}
+            >
+              {method === "phone" ? "Use email instead" : "Use mobile instead"}
+            </button>
+          ) : null}
         </div>
 
         {method === "phone" ? (

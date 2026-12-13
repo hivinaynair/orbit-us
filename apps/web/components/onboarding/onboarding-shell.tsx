@@ -174,9 +174,14 @@ export function OnboardingShell({
         </div>
       </header>
 
-      <main className="flex flex-1 items-center justify-center px-6 py-10 lg:px-8 lg:py-12">
+      <main
+        className={cn(
+          "flex flex-1 items-start justify-center px-6 pt-10 lg:px-8 lg:pt-24",
+          companion ? "pb-12" : "pb-14",
+        )}
+      >
         {companion ? (
-          <div className="grid w-full max-w-280 grid-cols-1 items-stretch gap-12 lg:grid-cols-[560px_minmax(0,1fr)] lg:gap-18">
+          <div className="grid w-full max-w-280 grid-cols-1 items-start gap-12 lg:grid-cols-[560px_minmax(0,1fr)] lg:gap-18">
             <div className="flex w-full max-w-140 flex-col gap-5">{children}</div>
             <aside className="hidden lg:block">
               <HeroSky className="h-full rounded-xl">

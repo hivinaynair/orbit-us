@@ -61,7 +61,7 @@ export default function ConsentPage() {
         <div className="flex items-center gap-4 border-b border-border py-4">
           <div className="flex flex-1 flex-col gap-0.5">
             <span className="font-semibold text-foreground">
-              Name, phone, birth date, time and place
+              Name, email, birth date, time and place
             </span>
             <span className="text-sm leading-5 text-muted-foreground">
               To make your charts and daily readings.
