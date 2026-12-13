@@ -88,23 +88,32 @@ export function Features() {
             <span className="text-[13px] leading-[18px] font-semibold text-muted-foreground">
               From your charts today
             </span>
-            {langEn && (
-              <p className="fr swap m-0 text-[24px] leading-[33px] font-medium">
+            <div className="grid">
+              <p
+                className={`[grid-area:1/1] fr m-0 text-[24px] leading-[33px] font-medium ${langEn ? "swap" : "invisible"}`}
+                aria-hidden={!langEn}
+                inert={!langEn}
+              >
                 Moon in Rohini today: a soft, steady day. Tell Arjun one thing you admire about
                 them, out loud.
               </p>
-            )}
-            {langHi && (
-              <p className="swap m-0 font-hindi text-[24px] leading-[36px]" lang="hi">
+              <p
+                className={`[grid-area:1/1] m-0 font-hindi text-[24px] leading-[36px] ${langHi ? "swap" : "invisible"}`}
+                aria-hidden={!langHi}
+                inert={!langHi}
+                lang="hi"
+              >
                 आज चंद्रमा रोहिणी में है: नरम, स्थिर दिन। अर्जुन की एक बात जो आपको अच्छी लगती है, ज़ोर से कहिए।
               </p>
-            )}
-            {langHing && (
-              <p className="fr swap m-0 text-[24px] leading-[33px] font-medium">
+              <p
+                className={`[grid-area:1/1] fr m-0 text-[24px] leading-[33px] font-medium ${langHing ? "swap" : "invisible"}`}
+                aria-hidden={!langHing}
+                inert={!langHing}
+              >
                 Aaj Moon Rohini mein hai: ek soft, steady din. Arjun ki ek baat jo aapko pasand hai,
                 bol ke batao.
               </p>
-            )}
+            </div>
             <div className="flex gap-4 text-[14px] font-semibold flex-wrap">
               <span className="inline-flex gap-1.5 items-center">
                 <svg

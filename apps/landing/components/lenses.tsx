@@ -104,8 +104,12 @@ export function Lenses() {
           </div>
         </div>
         <div className="flex-[1.3_1_520px] min-w-0 min-h-[560px]">
-          {lensVedic && (
-            <div className="swap bg-card border border-border rounded-[28px] p-8 flex flex-col gap-5">
+          <div className="grid">
+            <div
+              className={`[grid-area:1/1] bg-card border border-border rounded-[28px] p-8 flex flex-col gap-5 ${lensVedic ? "swap" : "invisible"}`}
+              aria-hidden={!lensVedic}
+              inert={!lensVedic}
+            >
               <div className="flex justify-between items-start gap-4 flex-wrap">
                 <div className="flex flex-col gap-1">
                   <span className="text-[13px] font-semibold text-muted-foreground">Tradition</span>
@@ -151,9 +155,11 @@ export function Lenses() {
                 </div>
               </div>
             </div>
-          )}
-          {lensWestern && (
-            <div className="swap bg-card border border-border rounded-[28px] p-8 flex flex-col gap-5">
+            <div
+              className={`[grid-area:1/1] bg-card border border-border rounded-[28px] p-8 flex flex-col gap-5 ${lensWestern ? "swap" : "invisible"}`}
+              aria-hidden={!lensWestern}
+              inert={!lensWestern}
+            >
               <div className="flex flex-col gap-1">
                 <span className="text-[13px] font-semibold text-muted-foreground">Tradition</span>
                 <h3 className="fr m-0 text-[28px] leading-[34px] font-semibold">Western zodiac</h3>
@@ -174,9 +180,11 @@ export function Lenses() {
                 </div>
               ))}
             </div>
-          )}
-          {lensScience && (
-            <div className="swap bg-card border border-border rounded-[28px] p-8 flex flex-col gap-5">
+            <div
+              className={`[grid-area:1/1] bg-card border border-border rounded-[28px] p-8 flex flex-col gap-5 ${lensScience ? "swap" : "invisible"}`}
+              aria-hidden={!lensScience}
+              inert={!lensScience}
+            >
               <div className="flex flex-col gap-1">
                 <span className="text-[13px] font-semibold text-muted-foreground">
                   Research-backed
@@ -246,7 +254,7 @@ export function Lenses() {
                 </div>
               </div>
             </div>
-          )}
+          </div>
         </div>
       </div>
     </section>

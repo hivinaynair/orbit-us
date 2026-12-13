@@ -92,8 +92,12 @@ export function HowItWorks() {
             <span>orbitus.app</span>
             <span>{stepLabel}</span>
           </div>
-          {step0 && (
-            <div className="swap flex-1 bg-card border border-border rounded-[20px] p-7 flex flex-col gap-4">
+          <div className="grid flex-1">
+            <div
+              className={`[grid-area:1/1] flex-1 bg-card border border-border rounded-[20px] p-7 flex flex-col gap-4 ${step0 ? "swap" : "invisible"}`}
+              aria-hidden={!step0}
+              inert={!step0}
+            >
               <h3 className="fr m-0 text-[26px] leading-[32px] font-semibold">
                 When were you born?
               </h3>
@@ -144,9 +148,11 @@ export function HowItWorks() {
                 </span>
               </div>
             </div>
-          )}
-          {step1 && (
-            <div className="swap flex-1 flex flex-col gap-3.5">
+            <div
+              className={`[grid-area:1/1] flex-1 flex flex-col gap-3.5 ${step1 ? "swap" : "invisible"}`}
+              aria-hidden={!step1}
+              inert={!step1}
+            >
               <div className="hz rounded-[20px] pt-5 px-6 pb-2 flex flex-col items-center">
                 <span className="self-start text-[13px] leading-[18px] font-semibold text-[#CDCEEE]">
                   From your charts
@@ -444,9 +450,11 @@ export function HowItWorks() {
                 </div>
               </div>
             </div>
-          )}
-          {step2 && (
-            <div className="swap flex-1 flex flex-col gap-3.5">
+            <div
+              className={`[grid-area:1/1] flex-1 flex flex-col gap-3.5 ${step2 ? "swap" : "invisible"}`}
+              aria-hidden={!step2}
+              inert={!step2}
+            >
               <div className="bg-card border border-border rounded-[20px] p-6 flex gap-5 items-center flex-wrap">
                 <div className="flex flex-col">
                   <span className="text-[13px] font-semibold text-muted-foreground">
@@ -483,9 +491,11 @@ export function HowItWorks() {
                 </span>
               </div>
             </div>
-          )}
-          {step3 && (
-            <div className="swap flex-1 bg-card border border-border rounded-[20px] py-6 px-7 flex flex-col gap-3.5">
+            <div
+              className={`[grid-area:1/1] flex-1 bg-card border border-border rounded-[20px] py-6 px-7 flex flex-col gap-3.5 ${step3 ? "swap" : "invisible"}`}
+              aria-hidden={!step3}
+              inert={!step3}
+            >
               <div className="flex justify-between items-center gap-3 flex-wrap">
                 <h3 className="fr m-0 text-[26px] leading-[32px] font-semibold">Today's orbit</h3>
                 <span className="bg-saffron-tint h-7 py-0 px-3 rounded-full inline-flex items-center gap-1.5 text-[14px] font-semibold">
@@ -528,7 +538,7 @@ export function HowItWorks() {
                 </div>
               ))}
             </div>
-          )}
+          </div>
         </div>
       </div>
     </section>
