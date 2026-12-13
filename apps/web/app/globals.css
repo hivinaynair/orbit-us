@@ -1,4 +1,4 @@
-/* OrbitUs — shadcn/ui globals.css (Tailwind v4). Derived from design/design-system/globals.css.
+/* OrbitUs — shadcn/ui globals.css (Tailwind v4). Tokens from the OrbitUs design system.
    Day = :root (light), Night = .dark. Fonts are loaded with next/font in app/layout.tsx:
    Anek Latin -> --font-anek-latin, Anek Devanagari -> --font-anek-devanagari,
    Fraunces (axes SOFT, WONK, opsz) -> --font-fraunces, Tiro Devanagari Hindi -> --font-tiro-hindi. */

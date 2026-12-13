@@ -15,8 +15,7 @@
       "!**/.expo",
       "!**/next-env.d.ts",
       "!**/bun.lock",
-      "!**/*.svg",
-      "!design"
+      "!**/*.svg"
     ]
   },
   "formatter": {
