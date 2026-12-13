@@ -2,9 +2,10 @@ import "server-only";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
-import { phoneNumber } from "better-auth/plugins";
+import { emailOTP, phoneNumber } from "better-auth/plugins";
 import { db } from "@/lib/db";
 import * as schema from "@/lib/db/schema";
+import { deliverEmailOtp, PHONE_EMAIL_DOMAIN } from "./email";
 import { deliverOtp, OTP_CHANNEL_HEADER, type OtpChannel } from "./otp";
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
@@ -48,6 +49,8 @@ export const auth = betterAuth({
       // A few codes per 10 minutes per IP: matches "wait 10 minutes" on the locked screen.
       "/phone-number/send-otp": { window: 600, max: 5 },
       "/phone-number/verify": { window: 600, max: 10 },
+      "/email-otp/send-verification-otp": { window: 600, max: 5 },
+      "/sign-in/email-otp": { window: 600, max: 10 },
     },
   },
   advanced: {
@@ -67,8 +70,18 @@ export const auth = betterAuth({
       },
       signUpOnVerification: {
         // Better Auth needs an email; phone-first users get a placeholder that never receives mail.
-        getTempEmail: (value) => `${value.replace(/^\+/, "")}@phone.orbitus.invalid`,
+        getTempEmail: (value) => `${value.replace(/^\+/, "")}@${PHONE_EMAIL_DOMAIN}`,
         getTempName: () => "",
+      },
+    }),
+    emailOTP({
+      otpLength: 6,
+      expiresIn: 5 * 60,
+      allowedAttempts: 3,
+      storeOTP: "hashed",
+      sendVerificationOTP: async ({ email, otp, type }) => {
+        if (type !== "sign-in") return; // passwordless only
+        await deliverEmailOtp(email, otp);
       },
     }),
     nextCookies(), // keep last
