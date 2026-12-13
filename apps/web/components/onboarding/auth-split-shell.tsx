@@ -94,7 +94,7 @@ export function AuthSplitShell({
                   className={cn(
                     "pressable h-8 cursor-pointer rounded-full px-3 text-sm font-semibold transition-colors",
                     active
-                      ? "bg-secondary text-foreground"
+                      ? "bg-saffron-tint text-foreground"
                       : "bg-transparent text-foreground hover:bg-secondary/60",
                   )}
                 >

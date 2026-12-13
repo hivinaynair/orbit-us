@@ -4,7 +4,6 @@ import { Button } from "@repo/ui/button";
 import { Input } from "@repo/ui/input";
 import { cn } from "@repo/ui/lib/cn";
 import { Notice } from "@repo/ui/notice";
-import { SuryaChandra } from "@repo/ui/surya-chandra";
 import { AlertTriangle, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -15,6 +14,10 @@ import { OTP_CHANNEL_HEADER } from "@/lib/auth/constants";
 import { useOnboarding } from "@/lib/mock-onboarding";
 
 const OTP_SLOTS = ["otp-1", "otp-2", "otp-3", "otp-4", "otp-5", "otp-6"] as const;
+
+type Method = "phone" | "email";
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 type WelcomeStep =
   | "welcome"
@@ -42,6 +45,16 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
   const { phone, setPhone } = useOnboarding();
 
   const initialParam = searchParams.get("state") as WelcomeStep | null;
+  const [method, setMethod] = useState<Method>(
+    searchParams.get("method") === "email" ? "email" : "phone",
+  );
+  const [email, setEmail] = useState(
+    initialParam === "phone-error"
+      ? "meera.nair@gmail"
+      : initialParam
+        ? "meera.nair@gmail.com"
+        : "",
+  );
   const [step, setStep] = useState<WelcomeStep>(initialParam ?? "welcome");
   const [localPhone, setLocalPhone] = useState(
     initialParam === "phone-error" ? "98765 432" : initialParam ? phone || "98765 43210" : phone,
@@ -63,6 +76,7 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
   const [resendSeconds, setResendSeconds] = useState(24);
   const otpRefs = useRef<Array<HTMLInputElement | null>>([]);
   const phoneInputId = useId();
+  const emailInputId = useId();
 
   useEffect(() => {
     if (step !== "otp") return;
@@ -76,8 +90,35 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
   const isPhoneValid = phoneDigits.length === 10;
 
   const e164 = `+91${phoneDigits}`;
+  const cleanEmail = email.trim().toLowerCase();
+  const isEmailValid = EMAIL_PATTERN.test(cleanEmail);
+  const canSend = method === "phone" ? isPhoneValid : isEmailValid;
+
+  function switchMethod(next: Method) {
+    setMethod(next);
+    setAuthError(null);
+    setStep("welcome");
+  }
 
   async function sendCode(via: "sms" | "whatsapp") {
+    if (method === "email") {
+      const { error } = await authClient.emailOtp.sendVerificationOtp({
+        email: cleanEmail,
+        type: "sign-in",
+      });
+      if (error) {
+        if (error.status === 429) {
+          setStep("otp-locked");
+          return false;
+        }
+        setAuthError("We couldn’t send the code. Check the address and try again.");
+        return false;
+      }
+      setOtpDigits(["", "", "", "", "", ""]);
+      setTriesLeft(3);
+      setResendSeconds(30);
+      return true;
+    }
     const { error } = await authClient.phoneNumber.sendOtp(
       { phoneNumber: e164 },
       { headers: { [OTP_CHANNEL_HEADER]: via } },
@@ -102,12 +143,12 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
   }
 
   async function handleSendCode() {
-    if (!isPhoneValid) {
+    if (!canSend) {
       setStep("phone-error");
       return;
     }
     setAuthError(null);
-    setPhone(formatIndianPhone(phoneDigits));
+    if (method === "phone") setPhone(formatIndianPhone(phoneDigits));
     setStep("phone-sending");
     setStep((await sendCode("sms")) ? "otp" : "phone");
   }
@@ -125,7 +166,10 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
     if (code.length < 6) return;
     setAuthError(null);
     setStep("otp-checking");
-    const { error } = await authClient.phoneNumber.verify({ phoneNumber: e164, code });
+    const { error } =
+      method === "email"
+        ? await authClient.signIn.emailOtp({ email: cleanEmail, otp: code })
+        : await authClient.phoneNumber.verify({ phoneNumber: e164, code });
     if (!error) {
       // The server decides the next step (consent for new people, Today for returning ones).
       router.replace("/welcome");
@@ -154,7 +198,7 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
       provider: "google",
       callbackURL: "/welcome",
     });
-    if (error) setAuthError("Google sign-in didn’t work. Try again, or use your phone.");
+    if (error) setAuthError("Google sign-in didn’t work. Try again, or use a code instead.");
   }
 
   function handleOtpChange(index: number, raw: string) {
@@ -197,7 +241,7 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
       <AuthSplitShell>
         <button
           type="button"
-          onClick={() => setStep("phone")}
+          onClick={() => setStep("welcome")}
           className="inline-flex w-fit cursor-pointer items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
         >
           <ChevronLeft className="size-4 shrink-0" aria-hidden="true" />
@@ -205,11 +249,12 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
         </button>
 
         <h1 className="m-0 font-display text-4xl leading-11 font-semibold tracking-tight text-foreground">
-          Enter the code
+          {method === "email" ? "Check your email" : "Enter the code"}
         </h1>
         <p className="m-0 text-muted-foreground">
-          Sent {channel === "whatsapp" ? "on WhatsApp " : ""}to +91 {formattedPhone}. Paste it or
-          type it; it fills in on its own.
+          {method === "email"
+            ? `Sent to ${cleanEmail}. It can take a minute, so check spam if it’s not there.`
+            : `Sent ${channel === "whatsapp" ? "on WhatsApp " : ""}to +91 ${formattedPhone}. Paste it or type it; it fills in on its own.`}
         </p>
 
         <fieldset aria-label="6-digit code" className="m-0 flex justify-between gap-2 border-0 p-0">
@@ -262,8 +307,8 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
               </Button>
             )}
             <span className="flex-1" />
-            <Button variant="ghost" size="sm" onClick={() => setStep("phone")}>
-              Change number
+            <Button variant="ghost" size="sm" onClick={() => setStep("welcome")}>
+              {method === "email" ? "Change email" : "Change number"}
             </Button>
           </div>
         ) : null}
@@ -287,9 +332,11 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
               <Button variant="outline" size="sm" onClick={() => resend("sms")}>
                 Resend code
               </Button>
-              <Button variant="ghost" size="sm" onClick={() => resend("whatsapp")}>
-                Send it on WhatsApp
-              </Button>
+              {method === "phone" ? (
+                <Button variant="ghost" size="sm" onClick={() => resend("whatsapp")}>
+                  Send it on WhatsApp
+                </Button>
+              ) : null}
             </div>
           </>
         ) : null}
@@ -321,7 +368,9 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
     );
   }
 
-  const showQuickCard = step === "welcome";
+  const isError = step === "phone-error";
+  const switchLinkClass =
+    "-my-2.75 cursor-pointer border-0 bg-transparent py-2.75 text-sm font-semibold text-primary hover:underline";
 
   return (
     <AuthSplitShell>
@@ -332,27 +381,69 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
         Sign in or create an account. New here? It takes about two minutes.
       </p>
 
-      <label htmlFor={phoneInputId} className="flex flex-col gap-1.5">
-        <span className="text-sm font-semibold text-foreground">Mobile number</span>
-        <span className="flex gap-2">
-          <span className="inline-flex h-12 shrink-0 items-center gap-1.5 rounded-md border border-input bg-card px-3.5 text-base font-medium text-foreground">
-            +91
-            <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+      <div className="flex flex-col gap-1.5">
+        <div className="flex items-baseline justify-between gap-3">
+          <label
+            htmlFor={method === "phone" ? phoneInputId : emailInputId}
+            className="text-sm font-semibold text-foreground"
+          >
+            {method === "phone" ? "Mobile number" : "Email"}
+          </label>
+          <button
+            type="button"
+            className={switchLinkClass}
+            onClick={() => switchMethod(method === "phone" ? "email" : "phone")}
+          >
+            {method === "phone" ? "Use email instead" : "Use mobile instead"}
+          </button>
+        </div>
+
+        {method === "phone" ? (
+          <span className="flex gap-2">
+            <span className="inline-flex h-12 shrink-0 items-center gap-1.5 rounded-md border border-input bg-card px-3.5 text-base font-medium text-foreground">
+              +91
+              <ChevronRight
+                className="size-3.5 shrink-0 text-muted-foreground"
+                aria-hidden="true"
+              />
+            </span>
+            <Input
+              id={phoneInputId}
+              type="tel"
+              inputMode="numeric"
+              autoComplete="tel-national"
+              value={localPhone}
+              placeholder="98765 43210"
+              aria-invalid={isError ? true : undefined}
+              onChange={(e) => {
+                const raw = e.target.value;
+                const digits = digitsOnly(raw);
+                setLocalPhone(digits.length <= 10 ? formatIndianPhone(digits) : raw);
+                if (step === "welcome" || isError) setStep("phone");
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  handleSendCode();
+                }
+              }}
+              className={cn(isError && "border-2 border-destructive")}
+            />
           </span>
+        ) : (
           <Input
-            id={phoneInputId}
-            type="tel"
-            inputMode="numeric"
-            value={localPhone}
-            placeholder="98765 43210"
-            aria-invalid={step === "phone-error" ? true : undefined}
+            id={emailInputId}
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            autoCapitalize="none"
+            spellCheck={false}
+            value={email}
+            placeholder="you@example.com"
+            aria-invalid={isError ? true : undefined}
             onChange={(e) => {
-              const raw = e.target.value;
-              const digits = digitsOnly(raw);
-              setLocalPhone(digits.length <= 10 ? formatIndianPhone(digits) : raw);
-              if (step === "welcome" || step === "phone-error") {
-                setStep("phone");
-              }
+              setEmail(e.target.value);
+              if (step === "welcome" || isError) setStep("phone");
             }}
             onKeyDown={(e) => {
               if (e.key === "Enter") {
@@ -360,19 +451,24 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
                 handleSendCode();
               }
             }}
-            className={cn(step === "phone-error" && "border-2 border-destructive")}
+            className={cn(isError && "border-2 border-destructive")}
           />
-        </span>
-        {step === "phone-error" ? (
+        )}
+
+        {isError ? (
           <span role="alert" className="type-meta text-destructive">
-            That’s {phoneDigits.length} digits. Indian mobile numbers have 10.
+            {method === "phone"
+              ? `That’s ${phoneDigits.length} digits. Indian mobile numbers have 10.`
+              : "That email doesn’t look complete. Check it and try again."}
           </span>
         ) : (
           <span className="type-meta text-muted-foreground">
-            We’ll text a 6-digit code. Press Enter to send.
+            {method === "phone"
+              ? "We’ll text a 6-digit code. Press Enter to send."
+              : "We’ll email a 6-digit code. Press Enter to send."}
           </span>
         )}
-      </label>
+      </div>
 
       {step === "phone-sending" ? (
         <Button size="lg" className="w-full opacity-85" disabled aria-busy="true">
@@ -385,8 +481,8 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
       ) : (
         <Button
           size="lg"
-          className="w-full"
-          disabled={!isPhoneValid && step !== "phone-error"}
+          className="w-full disabled:bg-primary disabled:text-primary-foreground disabled:opacity-45"
+          disabled={!canSend && !isError}
           onClick={handleSendCode}
         >
           Send code
@@ -414,28 +510,23 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
         </>
       ) : null}
 
-      <Link
-        href="/join"
-        className="self-center font-semibold text-primary no-underline hover:underline"
-      >
-        I have an invite code
-      </Link>
-
-      {showQuickCard ? (
+      <nav aria-label="Other ways in" className="flex items-center justify-center gap-2.5 text-sm">
+        <Link
+          href="/join"
+          className="inline-flex min-h-11 items-center font-semibold text-primary no-underline hover:underline"
+        >
+          Partner sent you an invite?
+        </Link>
+        <span aria-hidden="true" className="text-muted-foreground">
+          ·
+        </span>
         <Link
           href="/quick-match"
-          className="hover-lift mt-1 flex items-center gap-3.5 rounded-lg border border-border bg-card px-4 py-3.5 text-foreground no-underline"
+          className="inline-flex min-h-11 items-center font-semibold text-primary no-underline hover:underline"
         >
-          <span className="hero-sky inline-flex shrink-0 items-center justify-center rounded-sm px-1.5 py-1">
-            <SuryaChandra pose="together" variant="night" width={64} height={40} />
-          </span>
-          <span className="flex flex-1 flex-col">
-            <span className="type-label text-foreground">Just curious about a match?</span>
-            <span className="type-meta text-muted-foreground">Check one without an account</span>
-          </span>
-          <ChevronRight className="size-4.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+          Try a quick match
         </Link>
-      ) : null}
+      </nav>
 
       <p className="m-0 type-meta text-muted-foreground">
         For adults 18 and over. By continuing you agree to the{" "}
