@@ -1,10 +1,6 @@
 "use server";
 
-import { and, eq } from "drizzle-orm";
-import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
-import { requireSession } from "@/lib/auth/session";
-import { db } from "@/lib/db";
+import { db } from "@repo/db";
 import {
   type ConsentPurpose,
   consentEvent,
@@ -13,7 +9,11 @@ import {
   type Lenses,
   profile,
   user,
-} from "@/lib/db/schema";
+} from "@repo/db/schema";
+import { and, eq } from "drizzle-orm";
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
+import { requireSession } from "@/lib/auth/session";
 import { dobToIso, timeTo24h } from "@/lib/onboarding/format";
 import { APPROX_TIME_OPTIONS, MOCK_PLACES, validateBirthDate } from "@/lib/onboarding/places";
 

@@ -10,9 +10,7 @@ import {
   timestamp,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
-import { user } from "./auth-schema";
-
-export * from "./auth-schema";
+import { user } from "./auth";
 
 export type Language = "en" | "hi" | "hinglish";
 export type Lenses = { vedic: boolean; western: boolean; health: boolean };

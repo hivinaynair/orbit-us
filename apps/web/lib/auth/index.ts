@@ -1,10 +1,10 @@
 import "server-only";
+import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
+import { db } from "@repo/db";
+import * as schema from "@repo/db/schema";
 import { betterAuth } from "better-auth";
-import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { emailOTP, phoneNumber } from "better-auth/plugins";
-import { db } from "@/lib/db";
-import * as schema from "@/lib/db/schema";
 import { deliverEmailOtp, PHONE_EMAIL_DOMAIN } from "./email";
 import { deliverOtp, OTP_CHANNEL_HEADER, type OtpChannel } from "./otp";
 

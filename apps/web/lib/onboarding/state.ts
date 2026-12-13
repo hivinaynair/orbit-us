@@ -1,7 +1,7 @@
 import "server-only";
+import { db } from "@repo/db";
+import { consentEvent, guestPartner, profile } from "@repo/db/schema";
 import { desc, eq } from "drizzle-orm";
-import { db } from "@/lib/db";
-import { consentEvent, guestPartner, profile } from "@/lib/db/schema";
 import { isoToDob, time24hToLabel } from "./format";
 import { APPROX_TIME_OPTIONS, MOCK_PLACES } from "./places";
 
