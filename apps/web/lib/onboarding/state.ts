@@ -3,7 +3,8 @@ import { db } from "@repo/db";
 import { consentEvent, guestPartner, profile } from "@repo/db/schema";
 import { desc, eq } from "drizzle-orm";
 import { isoToDob, time24hToLabel } from "./format";
-import { APPROX_TIME_OPTIONS, MOCK_PLACES } from "./places";
+import { findPlace } from "./place-lookup";
+import { APPROX_TIME_OPTIONS } from "./places";
 
 export interface SavedBirth {
   name: string;
@@ -35,7 +36,7 @@ function toBirth(row: {
 }): SavedBirth | null {
   if (!row.birthDate) return null;
   const window = APPROX_TIME_OPTIONS.find((item) => item.id === row.birthTimeWindow);
-  const place = MOCK_PLACES.find((item) => item.id === row.birthPlaceId);
+  const place = findPlace(row.birthPlaceId);
   return {
     name: row.name ?? "",
     dob: isoToDob(row.birthDate),

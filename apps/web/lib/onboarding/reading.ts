@@ -7,7 +7,8 @@ import {
   type TimeOption,
   unknownTimeOptions,
 } from "@repo/astro";
-import { APPROX_TIME_OPTIONS, MOCK_PLACES } from "./places";
+import { findPlace } from "./place-lookup";
+import { APPROX_TIME_OPTIONS } from "./places";
 
 /** Without a place we assume Indian time; most of our people were born in India. */
 const DEFAULT_TZ = "Asia/Kolkata";
@@ -70,7 +71,7 @@ function minutes(hhmm: string): number {
 
 /** Turn saved birth details into a first reading with real Moon, nakshatra and (when known) Lagna. */
 export function computeReading(input: ReadingInput): Reading {
-  const place = MOCK_PLACES.find((p) => p.id === input.birthPlaceId) ?? null;
+  const place = findPlace(input.birthPlaceId);
   const tz = place?.timezone ?? DEFAULT_TZ;
   const base = {
     firstName: input.firstName ?? "",

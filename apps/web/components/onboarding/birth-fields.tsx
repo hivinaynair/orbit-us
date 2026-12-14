@@ -12,13 +12,10 @@ import {
 import { Input } from "@repo/ui/input";
 import { cn } from "@repo/ui/lib/cn";
 import { AlertTriangle, Calendar, Clock, MapPin, Minus, Plus, RotateCw } from "lucide-react";
-import { useId, useState } from "react";
-import {
-  APPROX_TIME_OPTIONS,
-  type BirthDetails,
-  placeSubtitle,
-  searchPlaces,
-} from "@/lib/mock-onboarding";
+import { useEffect, useId, useState } from "react";
+import { birthTimeHints, searchBirthPlaces } from "@/app/onboarding/place-actions";
+import { APPROX_TIME_OPTIONS, type BirthDetails } from "@/lib/mock-onboarding";
+import type { PlaceHit } from "@/lib/onboarding/place-lookup";
 
 export interface BirthFieldsProps {
   value: BirthDetails;
@@ -72,7 +69,47 @@ export function BirthFields({
   const placeId = `${baseId}-place`;
 
   const query = value.place.trim();
-  const filteredPlaces = searchPlaces(query);
+  const [filteredPlaces, setFilteredPlaces] = useState<PlaceHit[]>([]);
+  const [searching, setSearching] = useState(false);
+  const [searchFailed, setSearchFailed] = useState(false);
+  const [timeNotes, setTimeNotes] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (value.placeSelected || query.length < 2) {
+      setFilteredPlaces([]);
+      return;
+    }
+    let live = true;
+    setSearching(true);
+    const id = window.setTimeout(() => {
+      searchBirthPlaces(query)
+        .then((hits) => {
+          if (!live) return;
+          setFilteredPlaces(hits);
+          setSearchFailed(false);
+        })
+        .catch(() => live && setSearchFailed(true))
+        .finally(() => live && setSearching(false));
+    }, 150);
+    return () => {
+      live = false;
+      window.clearTimeout(id);
+    };
+  }, [query, value.placeSelected]);
+
+  useEffect(() => {
+    if (!value.placeId || !value.placeSelected) {
+      setTimeNotes([]);
+      return;
+    }
+    let live = true;
+    birthTimeHints(value.placeId, value.dob)
+      .then((notes) => live && setTimeNotes(notes))
+      .catch(() => live && setTimeNotes([]));
+    return () => {
+      live = false;
+    };
+  }, [value.placeId, value.placeSelected, value.dob]);
   const approxOption = APPROX_TIME_OPTIONS.find((item) => item.label === value.approxTimeLabel);
 
   const showDropdown =
@@ -168,14 +205,15 @@ export function BirthFields({
             onBlur={() => {
               setTimeout(() => setPlaceFocused(false), 150);
             }}
-            onChange={(e) =>
+            onChange={(e) => {
+              setPlaceFocused(true);
               onChange({
                 ...value,
                 place: e.target.value,
                 placeId: null,
                 placeSelected: false,
-              })
-            }
+              });
+            }}
             className={cn("pl-11", showDropdown && "border-2 border-ring")}
           />
         </span>
@@ -188,7 +226,7 @@ export function BirthFields({
 
       {showDropdown ? (
         <div className="absolute top-21 right-0 left-0 z-20 rounded-md border border-border bg-card p-1.5 shadow-card">
-          {forcePlaceState === "offline" ? (
+          {forcePlaceState === "offline" || searchFailed ? (
             <div className="flex items-start gap-3 p-4">
               <AlertTriangle
                 className="mt-0.5 size-5 shrink-0 text-destructive"
@@ -207,6 +245,8 @@ export function BirthFields({
                 </div>
               </div>
             </div>
+          ) : searching && filteredPlaces.length === 0 ? (
+            <div className="px-3.5 py-3 type-meta text-muted-foreground">Searching…</div>
           ) : forcePlaceState === "none" || filteredPlaces.length === 0 ? (
             <div className="flex flex-col items-center gap-1.5 p-5 text-center">
               <MapPin className="size-6 text-muted-foreground" aria-hidden="true" />
@@ -217,7 +257,7 @@ export function BirthFields({
             </div>
           ) : (
             <>
-              {filteredPlaces.slice(0, 4).map((place, index) => (
+              {filteredPlaces.map((place, index) => (
                 <button
                   key={place.id}
                   type="button"
@@ -239,7 +279,11 @@ export function BirthFields({
                   <MapPin className="size-4.5 shrink-0 text-muted-foreground" aria-hidden="true" />
                   <span className="flex flex-1 flex-col">
                     <span className="font-semibold">{place.city}</span>
-                    <span className="type-meta text-muted-foreground">{placeSubtitle(place)}</span>
+                    <span className="type-meta text-muted-foreground">
+                      {place.alsoCalled
+                        ? `Also called ${place.alsoCalled} · ${place.region}`
+                        : place.region}
+                    </span>
                   </span>
                   {index === 0 ? (
                     <kbd className="inline-flex h-5.5 min-w-5.5 items-center justify-center rounded-sm border border-border bg-card px-1.5 type-meta font-semibold text-muted-foreground">
@@ -250,7 +294,7 @@ export function BirthFields({
               ))}
               <div className="px-3.5 py-2 type-meta text-muted-foreground">
                 Old names and Hindi spellings work too, like Cochin or <span lang="hi">कोच्चि</span>.
-                Not listed? Pick the nearest city.
+                Not listed? Pick the nearest town. Place data © GeoNames, CC BY 4.0.
               </div>
             </>
           )}
@@ -258,6 +302,24 @@ export function BirthFields({
       ) : null}
     </div>
   );
+
+  const timeNoteBox =
+    timeNotes.length > 0 ? (
+      <div
+        role="note"
+        className="flex gap-2.5 rounded-md bg-saffron-tint px-4 py-3 text-sm text-foreground"
+      >
+        <Clock className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        <span className="flex flex-col gap-1">
+          <span className="font-semibold">Check the time on your record</span>
+          {timeNotes.map((n) => (
+            <span key={n} className="text-muted-foreground">
+              {n}
+            </span>
+          ))}
+        </span>
+      </div>
+    ) : null;
 
   return (
     <>
@@ -295,6 +357,7 @@ export function BirthFields({
                 {timeField}
                 {placeField}
               </div>
+              {timeNoteBox}
               {roughLink}
             </>
           ) : null}
@@ -308,6 +371,7 @@ export function BirthFields({
           </div>
           {roughLink}
           {placeField}
+          {timeNoteBox}
         </>
       )}
 

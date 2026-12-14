@@ -114,7 +114,7 @@ export function AuthSplitShell({
 
         <footer className="flex items-center justify-end gap-5 type-meta text-muted-foreground">
           <Link
-            href="/welcome"
+            href="/help"
             className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground"
           >
             Help

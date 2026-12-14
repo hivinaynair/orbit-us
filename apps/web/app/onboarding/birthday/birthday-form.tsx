@@ -155,7 +155,10 @@ export function BirthdayForm({ hasSession }: { hasSession: boolean }) {
         <p className="m-0 leading-5 text-muted-foreground">
           We use your name and birth details only to make your readings. Journal, partner sharing
           and usage stats stay off until you turn them on. Withdraw any time in You › Privacy.{" "}
-          <Link href="/welcome" className="font-semibold text-primary underline underline-offset-3">
+          <Link
+            href="/privacy#what-we-keep"
+            className="font-semibold text-primary underline underline-offset-3"
+          >
             What we keep
           </Link>
           {LANGUAGE_SWITCH_ENABLED ? (

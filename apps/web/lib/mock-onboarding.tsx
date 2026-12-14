@@ -6,10 +6,6 @@ export type AppLanguage = "en" | "hi" | "hinglish";
 
 export {
   APPROX_TIME_OPTIONS,
-  MOCK_PLACES,
-  type PlaceOption,
-  placeSubtitle,
-  searchPlaces,
   validateBirthDate,
 } from "./onboarding/places";
 

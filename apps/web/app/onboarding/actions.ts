@@ -14,7 +14,8 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { requireAccount, requireSession } from "@/lib/auth/session";
 import { dobToIso, timeTo24h } from "@/lib/onboarding/format";
-import { APPROX_TIME_OPTIONS, MOCK_PLACES, validateBirthDate } from "@/lib/onboarding/places";
+import { findPlace } from "@/lib/onboarding/place-lookup";
+import { APPROX_TIME_OPTIONS, validateBirthDate } from "@/lib/onboarding/places";
 
 /** Bump when the consent notice text changes; consent is asked again. */
 const CONSENT_NOTICE_VERSION = "2026-12-13";
@@ -50,7 +51,7 @@ function parseBirth(input: BirthInput): { error: string } | { values: BirthColum
   if (!check.valid || !birthDate) return { error: check.error ?? "Check the date of birth." };
 
   // Place is optional (reading first); without it we assume Indian time and skip Lagna.
-  const place = MOCK_PLACES.find((item) => item.id === input.placeId);
+  const place = findPlace(input.placeId);
   if (input.placeId && !place)
     return { error: "Pick a place from the list so we get the right time zone." };
 

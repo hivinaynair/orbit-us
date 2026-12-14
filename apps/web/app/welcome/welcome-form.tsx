@@ -575,11 +575,11 @@ export function WelcomeForm({
 
       <p className="m-0 type-meta text-muted-foreground">
         For adults 18 and over. By continuing you agree to the{" "}
-        <Link href="/welcome" className="text-primary underline underline-offset-3">
+        <Link href="/terms" className="text-primary underline underline-offset-3">
           Terms
         </Link>{" "}
         and{" "}
-        <Link href="/welcome" className="text-primary underline underline-offset-3">
+        <Link href="/privacy" className="text-primary underline underline-offset-3">
           Privacy notice
         </Link>
         .
