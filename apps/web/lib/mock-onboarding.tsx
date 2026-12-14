@@ -35,16 +35,6 @@ export interface ConsentPreferences {
   usageStats: boolean;
 }
 
-export const MOCK_CHART_RESULT = {
-  nakshatra: "Rohini",
-  pada: 2,
-  headline: "Steady, warm, loves beauty",
-  summary: "Rohini Moons feel safe through routine and small comforts.",
-  moonSign: "Taurus",
-  lagna: "Pisces",
-  manglik: "No",
-};
-
 export const MOCK_QUICK_RESULT = {
   score: 25,
   total: 36,

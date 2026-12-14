@@ -1,13 +1,14 @@
 "use client";
 
 import { Button } from "@repo/ui/button";
+import { DialogTitle } from "@repo/ui/dialog";
 import { Input } from "@repo/ui/input";
 import { cn } from "@repo/ui/lib/cn";
 import { Notice } from "@repo/ui/notice";
 import { AlertTriangle, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { AuthSplitShell } from "@/components/onboarding/auth-split-shell";
 import { authClient } from "@/lib/auth/client";
 import { OTP_CHANNEL_HEADER } from "@/lib/auth/constants";
@@ -39,18 +40,29 @@ function formatIndianPhone(digits: string): string {
   return `${clean.slice(0, 5)} ${clean.slice(5)}`;
 }
 
+function SheetBody({ children }: { children: ReactNode }) {
+  return <div className="flex flex-col gap-5">{children}</div>;
+}
+
 export function WelcomeForm({
   googleEnabled,
   phoneEnabled,
+  mode = "page",
+  returnTo = "/welcome",
 }: {
   googleEnabled: boolean;
   phoneEnabled: boolean;
+  /** "save": inside the Save-your-reading sheet, after an anonymous reading. */
+  mode?: "page" | "save";
+  /** Where to go once signed in. */
+  returnTo?: string;
 }) {
+  const Shell = mode === "page" ? AuthSplitShell : SheetBody;
   const router = useRouter();
   const searchParams = useSearchParams();
   const { phone, setPhone } = useOnboarding();
 
-  const initialParam = searchParams.get("state") as WelcomeStep | null;
+  const initialParam = mode === "page" ? (searchParams.get("state") as WelcomeStep | null) : null;
   const [method, setMethod] = useState<Method>(
     phoneEnabled && searchParams.get("method") !== "email" ? "phone" : "email",
   );
@@ -178,7 +190,7 @@ export function WelcomeForm({
         : await authClient.phoneNumber.verify({ phoneNumber: e164, code });
     if (!error) {
       // The server decides the next step (consent for new people, Today for returning ones).
-      router.replace("/welcome");
+      router.replace(returnTo);
       router.refresh();
       return;
     }
@@ -202,7 +214,7 @@ export function WelcomeForm({
     setAuthError(null);
     const { error } = await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/welcome",
+      callbackURL: returnTo,
     });
     if (error) setAuthError("Google sign-in didn’t work. Try again, or use a code instead.");
   }
@@ -244,7 +256,7 @@ export function WelcomeForm({
   if (isOtpStep) {
     const formattedPhone = formatIndianPhone(digitsOnly(localPhone || phone || "9876543210"));
     return (
-      <AuthSplitShell>
+      <Shell>
         <button
           type="button"
           onClick={() => setStep("welcome")}
@@ -370,7 +382,7 @@ export function WelcomeForm({
             ) : null}
           </>
         ) : null}
-      </AuthSplitShell>
+      </Shell>
     );
   }
 
@@ -379,13 +391,33 @@ export function WelcomeForm({
     "-my-2.75 cursor-pointer border-0 bg-transparent py-2.75 text-sm font-semibold text-primary hover:underline";
 
   return (
-    <AuthSplitShell>
-      <h1 className="m-0 font-display text-4xl leading-11 font-semibold tracking-tight text-foreground">
-        Welcome
-      </h1>
-      <p className="m-0 text-muted-foreground">
-        Sign in or create an account. New here? It takes about two minutes.
-      </p>
+    <Shell>
+      {mode === "page" ? (
+        <>
+          <h1 className="m-0 font-display text-4xl leading-11 font-semibold tracking-tight text-foreground">
+            Welcome back
+          </h1>
+          <p className="m-0 text-muted-foreground">
+            New here?{" "}
+            <Link
+              href="/onboarding/birthday"
+              className="font-semibold text-primary underline-offset-3 hover:underline"
+            >
+              Get your free reading first
+            </Link>
+            . No account needed.
+          </p>
+        </>
+      ) : (
+        <>
+          <DialogTitle className="m-0 font-display text-3xl leading-10 font-semibold tracking-tight text-foreground">
+            Save your reading
+          </DialogTitle>
+          <p className="m-0 text-muted-foreground">
+            Sign in so your reading, your daily updates and your partner match stay with you.
+          </p>
+        </>
+      )}
 
       <div className="flex flex-col gap-1.5">
         <div className="flex items-baseline justify-between gap-3">
@@ -518,23 +550,28 @@ export function WelcomeForm({
         </>
       ) : null}
 
-      <nav aria-label="Other ways in" className="flex items-center justify-center gap-2.5 text-sm">
-        <Link
-          href="/join"
-          className="inline-flex min-h-11 items-center font-semibold text-primary no-underline hover:underline"
+      {mode === "page" ? (
+        <nav
+          aria-label="Other ways in"
+          className="flex items-center justify-center gap-2.5 text-sm"
         >
-          Partner sent you an invite?
-        </Link>
-        <span aria-hidden="true" className="text-muted-foreground">
-          ·
-        </span>
-        <Link
-          href="/quick-match"
-          className="inline-flex min-h-11 items-center font-semibold text-primary no-underline hover:underline"
-        >
-          Try a quick match
-        </Link>
-      </nav>
+          <Link
+            href="/join"
+            className="inline-flex min-h-11 items-center font-semibold text-primary no-underline hover:underline"
+          >
+            Partner sent you an invite?
+          </Link>
+          <span aria-hidden="true" className="text-muted-foreground">
+            ·
+          </span>
+          <Link
+            href="/quick-match"
+            className="inline-flex min-h-11 items-center font-semibold text-primary no-underline hover:underline"
+          >
+            Try a quick match
+          </Link>
+        </nav>
+      ) : null}
 
       <p className="m-0 type-meta text-muted-foreground">
         For adults 18 and over. By continuing you agree to the{" "}
@@ -547,6 +584,6 @@ export function WelcomeForm({
         </Link>
         . Your data is stored securely in Singapore and never sold.
       </p>
-    </AuthSplitShell>
+    </Shell>
   );
 }

@@ -282,7 +282,7 @@ function QuickResultContent() {
               disabled={!saveOkay}
               onClick={() => {
                 setSaveOpen(false);
-                router.push("/onboarding/consent");
+                router.push("/onboarding/birthday");
               }}
             >
               <img src="/logos/google-mark.svg" alt="" width={18} height={18} aria-hidden="true" />

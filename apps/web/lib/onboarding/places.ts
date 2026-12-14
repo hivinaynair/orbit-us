@@ -7,6 +7,8 @@ export interface PlaceOption {
   fullLabel: string;
   /** IANA time zone, used by the chart engine. */
   timezone: string;
+  lat: number;
+  lon: number;
   /** Old names and Hindi spellings people search by. */
   aliases?: string[];
 }
@@ -14,6 +16,8 @@ export interface PlaceOption {
 export const MOCK_PLACES: PlaceOption[] = [
   {
     id: "kochi-in",
+    lat: 9.9312,
+    lon: 76.2673,
     city: "Kochi",
     region: "Kerala, India · IST",
     timezone: "Asia/Kolkata",
@@ -22,27 +26,17 @@ export const MOCK_PLACES: PlaceOption[] = [
   },
   {
     id: "kochi-jp",
+    lat: 33.5597,
+    lon: 133.5311,
     city: "Kochi",
     region: "Kōchi Prefecture, Japan · JST",
     timezone: "Asia/Tokyo",
     fullLabel: "Kōchi, Japan",
   },
   {
-    id: "kochadai",
-    city: "Kochadai",
-    region: "Madurai, Tamil Nadu · IST",
-    timezone: "Asia/Kolkata",
-    fullLabel: "Kochadai, Tamil Nadu, India",
-  },
-  {
-    id: "kocharampatti",
-    city: "Kocharampatti",
-    region: "Tamil Nadu · IST",
-    timezone: "Asia/Kolkata",
-    fullLabel: "Kocharampatti, Tamil Nadu, India",
-  },
-  {
     id: "pune",
+    lat: 18.5204,
+    lon: 73.8567,
     city: "Pune",
     region: "Maharashtra, India · IST",
     timezone: "Asia/Kolkata",
@@ -51,6 +45,8 @@ export const MOCK_PLACES: PlaceOption[] = [
   },
   {
     id: "mumbai",
+    lat: 19.076,
+    lon: 72.8777,
     city: "Mumbai",
     region: "Maharashtra, India · IST",
     timezone: "Asia/Kolkata",
@@ -59,6 +55,8 @@ export const MOCK_PLACES: PlaceOption[] = [
   },
   {
     id: "bengaluru",
+    lat: 12.9716,
+    lon: 77.5946,
     city: "Bengaluru",
     region: "Karnataka, India · IST",
     timezone: "Asia/Kolkata",
@@ -67,6 +65,8 @@ export const MOCK_PLACES: PlaceOption[] = [
   },
   {
     id: "delhi",
+    lat: 28.6139,
+    lon: 77.209,
     city: "New Delhi",
     region: "Delhi, India · IST",
     timezone: "Asia/Kolkata",
@@ -75,6 +75,8 @@ export const MOCK_PLACES: PlaceOption[] = [
   },
   {
     id: "hyderabad",
+    lat: 17.385,
+    lon: 78.4867,
     city: "Hyderabad",
     region: "Telangana, India · IST",
     timezone: "Asia/Kolkata",
@@ -83,6 +85,8 @@ export const MOCK_PLACES: PlaceOption[] = [
   },
   {
     id: "chennai",
+    lat: 13.0827,
+    lon: 80.2707,
     city: "Chennai",
     region: "Tamil Nadu, India · IST",
     timezone: "Asia/Kolkata",

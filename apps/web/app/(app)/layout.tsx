@@ -1,10 +1,10 @@
 import { AppTopBar } from "@/components/app-shell/app-top-bar";
-import { requireSession } from "@/lib/auth/session";
+import { requireAccount } from "@/lib/auth/session";
 import { OnboardingProvider } from "@/lib/mock-onboarding";
 import { loadOnboarding } from "@/lib/onboarding/state";
 
 export default async function AppLayout({ children }: LayoutProps<"/">) {
-  const { user } = await requireSession();
+  const { user } = await requireAccount();
   const saved = await loadOnboarding(user.id);
   return (
     <OnboardingProvider

@@ -13,6 +13,8 @@ export const user = pgTable("user", {
     .notNull(),
   phoneNumber: text("phone_number").unique(),
   phoneNumberVerified: boolean("phone_number_verified"),
+  /** Better Auth anonymous plugin: a reading made before sign-in. */
+  isAnonymous: boolean("is_anonymous").default(false),
 });
 
 export const session = pgTable(

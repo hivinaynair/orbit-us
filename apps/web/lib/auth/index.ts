@@ -4,8 +4,9 @@ import { db } from "@repo/db";
 import * as schema from "@repo/db/schema";
 import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
-import { emailOTP, phoneNumber } from "better-auth/plugins";
-import { deliverEmailOtp, PHONE_EMAIL_DOMAIN } from "./email";
+import { anonymous, emailOTP, phoneNumber } from "better-auth/plugins";
+import { ANON_EMAIL_DOMAIN, deliverEmailOtp, PHONE_EMAIL_DOMAIN } from "./email";
+import { moveReadingToAccount } from "./link";
 import { deliverOtp, OTP_CHANNEL_HEADER, type OtpChannel } from "./otp";
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
@@ -54,6 +55,8 @@ export const auth = betterAuth({
       "/phone-number/verify": { window: 600, max: 10 },
       "/email-otp/send-verification-otp": { window: 600, max: 5 },
       "/sign-in/email-otp": { window: 600, max: 10 },
+      // Each birthday form makes one; stops scripted sign-up floods.
+      "/sign-in/anonymous": { window: 600, max: 10 },
     },
   },
   advanced: {
@@ -87,6 +90,14 @@ export const auth = betterAuth({
         if (type !== "sign-in") return; // passwordless only
         await deliverEmailOtp(email, otp);
       },
+    }),
+    // Reading first: birthday + consent create an anonymous user; signing in later moves
+    // the reading onto the real account and deletes the anonymous one.
+    anonymous({
+      emailDomainName: ANON_EMAIL_DOMAIN,
+      generateName: () => "",
+      onLinkAccount: ({ anonymousUser, newUser }) =>
+        moveReadingToAccount(anonymousUser.user.id, newUser.user.id),
     }),
     nextCookies(), // keep last
   ],

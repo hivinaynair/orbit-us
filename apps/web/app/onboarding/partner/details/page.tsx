@@ -52,7 +52,7 @@ function PartnerDetailsContent() {
 
   return (
     <OnboardingShell
-      step={4}
+      step={3}
       timeLabel="Last step"
       companion={{
         pose: dobError || placeError ? "worried" : "cuddle",

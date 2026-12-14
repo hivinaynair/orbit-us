@@ -96,7 +96,7 @@ function InviteContent() {
 
   return (
     <OnboardingShell
-      step={4}
+      step={3}
       timeLabel="Last step"
       companion={{
         pose: "waving",

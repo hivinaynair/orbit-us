@@ -8,7 +8,10 @@ import { WelcomeForm } from "./welcome-form";
 /** Sign in. Signed-in people go straight to their next step. */
 export default async function WelcomePage() {
   const session = await getSession();
-  if (session) redirect(nextStepPath(await loadOnboarding(session.user.id)));
+  // An anonymous reading still needs saving, so it stays on the sign-in form.
+  if (session && !session.user.isAnonymous) {
+    redirect(nextStepPath(await loadOnboarding(session.user.id)));
+  }
   return (
     <Suspense>
       <WelcomeForm googleEnabled={googleEnabled} phoneEnabled={phoneEnabled} />

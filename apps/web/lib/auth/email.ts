@@ -2,13 +2,16 @@ import "server-only";
 
 /** Placeholder domain for phone-first accounts; never receives mail. */
 export const PHONE_EMAIL_DOMAIN = "phone.orbitus.invalid";
+/** Placeholder domain for anonymous (not yet saved) readings. */
+export const ANON_EMAIL_DOMAIN = "anon.orbitus.invalid";
 
 /**
  * Send a sign-in code by email through Resend.
  * Without RESEND_API_KEY (local dev) the code is printed to the server console.
  */
 export async function deliverEmailOtp(email: string, code: string) {
-  if (email.toLowerCase().endsWith(`@${PHONE_EMAIL_DOMAIN}`)) {
+  const lower = email.toLowerCase();
+  if (lower.endsWith(`@${PHONE_EMAIL_DOMAIN}`) || lower.endsWith(`@${ANON_EMAIL_DOMAIN}`)) {
     throw new Error("Cannot send codes to a placeholder address.");
   }
 

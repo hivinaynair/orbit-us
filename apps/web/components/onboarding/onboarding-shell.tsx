@@ -15,13 +15,13 @@ import Link from "next/link";
 import type * as React from "react";
 import { type AppLanguage, useOnboarding } from "@/lib/mock-onboarding";
 
-export type OnboardingStep = 1 | 2 | 3 | 4 | "done";
+export type OnboardingStep = 1 | 2 | 3 | "done";
 
+/** Reading first: birthday (with consent), reading (then save), partner (optional). */
 const STEPS = [
-  { id: 1, label: "Your data", href: "/onboarding/consent" },
-  { id: 2, label: "Birth details", href: "/onboarding/birth" },
-  { id: 3, label: "Lenses", href: "/onboarding/lenses" },
-  { id: 4, label: "Partner", href: "/onboarding/partner" },
+  { id: 1, label: "Your birthday", href: "/onboarding/birthday" },
+  { id: 2, label: "Your reading", href: "/onboarding/reading" },
+  { id: 3, label: "Your partner", href: "/onboarding/partner" },
 ] as const;
 
 const LANGUAGE_OPTIONS: { id: AppLanguage; label: string; hint: string }[] = [
@@ -41,7 +41,7 @@ export interface OnboardingShellProps {
   contentWidth?: "narrow" | "medium" | "wide";
 }
 
-/** Slim 72px setup top bar with 4-step progress trail, language menu, and optional companion sky card. */
+/** Slim 72px setup top bar with 3-step progress trail, language menu, and optional companion sky card. */
 export function OnboardingShell({
   step,
   timeLabel,
@@ -53,7 +53,7 @@ export function OnboardingShell({
   const currentLangLabel =
     LANGUAGE_OPTIONS.find((item) => item.id === language)?.label ?? "English";
 
-  const numericStep = step === "done" ? 5 : step;
+  const numericStep = step === "done" ? 4 : step;
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
