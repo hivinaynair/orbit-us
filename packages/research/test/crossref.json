@@ -1,0 +1,285 @@
+{
+  "source": "Crossref works/get and works/search via Firecrawl Alexandria, 14 Dec 2026",
+  "works": {
+    "10.1016/j.copsyc.2025.102053": {
+      "title": "Traits and mates: The role of personality in intimate relationships",
+      "year": 2025,
+      "firstAuthor": "Visser",
+      "journal": "Current Opinion in Psychology",
+      "retracted": false
+    },
+    "10.1016/j.jrp.2005.08.007": {
+      "title": "The international personality item pool and the future of public-domain personality measures",
+      "year": 2006,
+      "firstAuthor": "Goldberg",
+      "journal": "Journal of Research in Personality",
+      "retracted": false
+    },
+    "10.1016/j.jrp.2009.09.004": {
+      "title": "The Five-Factor Model of personality and relationship satisfaction of intimate partners: A meta-analysis",
+      "year": 2010,
+      "firstAuthor": "Malouff",
+      "journal": "Journal of Research in Personality",
+      "retracted": false
+    },
+    "10.1016/j.paid.2019.04.037": {
+      "title": "Insecure attachment and relationship satisfaction: A meta-analysis of actor and partner associations",
+      "year": 2019,
+      "firstAuthor": "Candel",
+      "journal": "Personality and Individual Differences",
+      "retracted": false
+    },
+    "10.1037/0022-3514.52.3.511": {
+      "title": "Romantic love conceptualized as an attachment process.",
+      "year": 1987,
+      "firstAuthor": "Hazan",
+      "journal": "Journal of Personality and Social Psychology",
+      "retracted": false
+    },
+    "10.1037/0022-3514.63.2.221": {
+      "title": "Marital processes predictive of later dissolution: Behavior, physiology, and health.",
+      "year": 1992,
+      "firstAuthor": "Gottman",
+      "journal": "Journal of Personality and Social Psychology",
+      "retracted": false
+    },
+    "10.1037/0022-3514.73.5.1092": {
+      "title": "Adult attachment in a nationally representative sample.",
+      "year": 1997,
+      "firstAuthor": "Mickelson",
+      "journal": "Journal of Personality and Social Psychology",
+      "retracted": false
+    },
+    "10.1037/0022-3514.78.2.350": {
+      "title": "An item response theory analysis of self-report measures of adult attachment.",
+      "year": 2000,
+      "firstAuthor": "Fraley",
+      "journal": "Journal of Personality and Social Psychology",
+      "retracted": false
+    },
+    "10.1037/0022-3514.87.2.228": {
+      "title": "What Do You Do When Things Go Right? The Intrapersonal and Interpersonal Benefits of Sharing Positive Events.",
+      "year": 2004,
+      "firstAuthor": "Gable",
+      "journal": "Journal of Personality and Social Psychology",
+      "retracted": false
+    },
+    "10.1037/0893-3200.20.4.690": {
+      "title": "Daily occupational stressors and marital behavior.",
+      "year": 2006,
+      "firstAuthor": "Story",
+      "journal": "Journal of Family Psychology",
+      "retracted": false
+    },
+    "10.1037/0893-3200.21.4.572": {
+      "title": "Testing the ruler with item response theory: Increasing precision of measurement for relationship satisfaction with the Couples Satisfaction Index.",
+      "year": 2007,
+      "firstAuthor": "Funk",
+      "journal": "Journal of Family Psychology",
+      "retracted": false
+    },
+    "10.1037/1040-3590.18.2.192": {
+      "title": "The Mini-IPIP Scales: Tiny-yet-effective measures of the Big Five Factors of Personality.",
+      "year": 2006,
+      "firstAuthor": "Donnellan",
+      "journal": "Psychological Assessment",
+      "retracted": false
+    },
+    "10.1037/a0020385": {
+      "title": "Predicting relationship and life satisfaction from personality in nationally representative samples from three countries: The relative importance of actor, partner, and similarity effects.",
+      "year": 2010,
+      "firstAuthor": "Dyrenforth",
+      "journal": "Journal of Personality and Social Psychology",
+      "retracted": false
+    },
+    "10.1037/a0021557": {
+      "title": "Expressing gratitude to a partner leads to more relationship maintenance behavior.",
+      "year": 2011,
+      "firstAuthor": "Lambert",
+      "journal": "Emotion",
+      "retracted": false
+    },
+    "10.1037/a0028723": {
+      "title": "To have and to hold: Gratitude promotes relationship maintenance in intimate bonds.",
+      "year": 2012,
+      "firstAuthor": "Gordon",
+      "journal": "Journal of Personality and Social Psychology",
+      "retracted": false
+    },
+    "10.1037/ccp0000063": {
+      "title": "A randomized controlled trial of the web-based OurRelationship program: Effects on relationship and individual functioning.",
+      "year": 2016,
+      "firstAuthor": "Doss",
+      "journal": "Journal of Consulting and Clinical Psychology",
+      "retracted": false
+    },
+    "10.1037/ccp0000479": {
+      "title": "Online programs improve relationship functioning for distressed low-income couples: Results from a nationwide randomized controlled trial.",
+      "year": 2020,
+      "firstAuthor": "Doss",
+      "journal": "Journal of Consulting and Clinical Psychology",
+      "retracted": false
+    },
+    "10.1037/pspp0000211": {
+      "title": "Longitudinal actor, partner, and similarity effects of personality on well-being.",
+      "year": 2019,
+      "firstAuthor": "van Scheppingen",
+      "journal": "Journal of Personality and Social Psychology",
+      "retracted": false
+    },
+    "10.1037/t01850-000": {
+      "title": "Couples Satisfaction Index",
+      "year": 2007,
+      "firstAuthor": "Funk",
+      "journal": "PsycTESTS Dataset",
+      "retracted": false
+    },
+    "10.1073/pnas.1400619111": {
+      "title": "Low glucose relates to greater aggression in married couples",
+      "year": 2014,
+      "firstAuthor": "Bushman",
+      "journal": "Proceedings of the National Academy of Sciences",
+      "retracted": false
+    },
+    "10.1073/pnas.1917036117": {
+      "title": "Machine learning uncovers the most robust self-report predictors of relationship quality across 43 longitudinal couples studies",
+      "year": 2020,
+      "firstAuthor": "Joel",
+      "journal": "Proceedings of the National Academy of Sciences",
+      "retracted": false
+    },
+    "10.1080/00223890701268041": {
+      "title": "The Experiences in Close Relationship Scale (ECR)-Short Form: Reliability, Validity, and Factor Structure",
+      "year": 2007,
+      "firstAuthor": "Wei",
+      "journal": "Journal of Personality Assessment",
+      "retracted": false
+    },
+    "10.1080/00223980.1971.9916861": {
+      "title": "Studies of Astrology",
+      "year": 1971,
+      "firstAuthor": "Silverman",
+      "journal": "The Journal of Psychology",
+      "retracted": false
+    },
+    "10.1111/j.1467-6494.1989.tb00759.x": {
+      "title": "Reinterpreting the Myers‐Briggs Type Indicator From the Perspective of the Five‐Factor Model of Personality",
+      "year": 1989,
+      "firstAuthor": "McCrae",
+      "journal": "Journal of Personality",
+      "retracted": false
+    },
+    "10.1111/j.1467-9280.2006.01762.x": {
+      "title": "How Do I Love Thee? Let Me Count the Words",
+      "year": 2006,
+      "firstAuthor": "Slatcher",
+      "journal": "Psychological Science",
+      "retracted": false
+    },
+    "10.1111/j.1545-5300.2002.00659.x": {
+      "title": "Communication, Conflict, and Commitment: Insights on the Foundations of Relationship Success from a National Survey",
+      "year": 2002,
+      "firstAuthor": "Stanley",
+      "journal": "Family Process",
+      "retracted": false
+    },
+    "10.1111/j.1545-5300.2004.00024.x": {
+      "title": "Daily Marital Interactions and Positive Affect During Marital Conflict Among Newlywed Couples",
+      "year": 2004,
+      "firstAuthor": "Driver",
+      "journal": "Family Process",
+      "retracted": false
+    },
+    "10.1111/j.1741-3729.2008.00537.x": {
+      "title": "For Richer, for Poorer: Money as a Topic of Marital Conflict in the Home",
+      "year": 2009,
+      "firstAuthor": "Papp",
+      "journal": "Family Relations",
+      "retracted": false
+    },
+    "10.1111/j.1741-3737.2000.00737.x": {
+      "title": "The Timing of Divorce: Predicting When a Couple Will Divorce Over a 14‐Year Period",
+      "year": 2000,
+      "firstAuthor": "Gottman",
+      "journal": "Journal of Marriage and Family",
+      "retracted": false
+    },
+    "10.1111/jmft.12477": {
+      "title": "Satisfying and stable couple relationships: Attachment similarity across partners can partially buffer the negative effects of attachment insecurity",
+      "year": 2021,
+      "firstAuthor": "Conradi",
+      "journal": "Journal of Marital and Family Therapy",
+      "retracted": false
+    },
+    "10.1145/3613904.3642159": {
+      "title": "Rehearsal: Simulating Conflict to Teach Conflict Resolution",
+      "year": 2024,
+      "firstAuthor": "Shaikh",
+      "journal": "Proceedings of the CHI Conference on Human Factors in Computing Systems",
+      "retracted": false
+    },
+    "10.1176/appi.ps.20250086": {
+      "title": "Evaluation of Alignment Between Large Language Models and Expert Clinicians in Suicide Risk Assessment",
+      "year": 2025,
+      "firstAuthor": "McBain",
+      "journal": "Psychiatric Services",
+      "retracted": false
+    },
+    "10.1177/0042098013498280": {
+      "title": "Til Work Do Us Part: The Social Fallacy of Long-distance Commuting",
+      "year": 2013,
+      "firstAuthor": "Sandow",
+      "journal": "Urban Studies",
+      "retracted": false
+    },
+    "10.1177/0748730402239679": {
+      "title": "Life between Clocks: Daily Temporal Patterns of Human Chronotypes",
+      "year": 2003,
+      "firstAuthor": "Roenneberg",
+      "journal": "Journal of Biological Rhythms",
+      "retracted": false
+    },
+    "10.1177/09727531261491529": {
+      "title": "Relationship Quality Among Married Indian Couples: A Narrative Review",
+      "year": 2026,
+      "firstAuthor": "Mendiratta",
+      "journal": "Annals of Neurosciences",
+      "retracted": false
+    },
+    "10.1177/1948550613488952": {
+      "title": "The Role of Sleep in Interpersonal Conflict",
+      "year": 2013,
+      "firstAuthor": "Gordon",
+      "journal": "Social Psychological and Personality Science",
+      "retracted": false
+    },
+    "10.1177/19485506251411438": {
+      "title": "Novel and Exciting or Tried and True? Tailoring Shared Relationship Experiences to Insecurely Attached Partners",
+      "year": 2026,
+      "firstAuthor": "Schrage",
+      "journal": "Social Psychological and Personality Science",
+      "retracted": false
+    },
+    "10.1186/s41118-020-00103-5": {
+      "title": "The validity of astrological predictions on marriage and divorce: a longitudinal analysis of Swedish register data",
+      "year": 2020,
+      "firstAuthor": "Helgertz",
+      "journal": "Genus",
+      "retracted": false
+    },
+    "10.1371/journal.pone.0213569": {
+      "title": "Machine learning meets partner matching: Predicting the future relationship quality based on personality traits",
+      "year": 2019,
+      "firstAuthor": "Großmann",
+      "journal": "PLOS ONE",
+      "retracted": false
+    },
+    "10.3390/bs16050700": {
+      "title": "Self-Expansion Activities with a Partner as One Path to Well-Being",
+      "year": 2026,
+      "firstAuthor": "Aron",
+      "journal": "Behavioral Sciences",
+      "retracted": false
+    }
+  }
+}

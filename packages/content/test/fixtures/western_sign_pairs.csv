@@ -1,0 +1,145 @@
+sign_a,sign_b,rashi_a,rashi_b,element_a,element_b,element_relation,modality_relation,distance_signs,aspect,traditional_theme,vedic_bhakoot_points,vedic_lord_relation
+Aries,Aries,Mesha,Mesha,Fire,Fire,same,same,0,Conjunction,Same sign,7,same lord
+Aries,Taurus,Mesha,Vrishabha,Fire,Earth,contrasting,different,1,Semi-sextile,Neighbouring,0,neutral/neutral
+Aries,Gemini,Mesha,Mithuna,Fire,Air,complementary,different,2,Sextile,Supportive,7,enemies/neutral
+Aries,Cancer,Mesha,Karka,Fire,Water,contrasting,same,3,Square,Tension,7,friends/neutral
+Aries,Leo,Mesha,Simha,Fire,Fire,same,different,4,Trine,Harmonious,0,friends/friends
+Aries,Virgo,Mesha,Kanya,Fire,Earth,contrasting,different,5,Quincunx,Adjusting,0,enemies/neutral
+Aries,Libra,Mesha,Tula,Fire,Air,complementary,same,6,Opposition,Magnetic polarity,7,neutral/neutral
+Aries,Scorpio,Mesha,Vrischika,Fire,Water,contrasting,different,5,Quincunx,Adjusting,0,same lord
+Aries,Sagittarius,Mesha,Dhanu,Fire,Fire,same,different,4,Trine,Harmonious,0,friends/friends
+Aries,Capricorn,Mesha,Makara,Fire,Earth,contrasting,same,3,Square,Tension,7,neutral/enemies
+Aries,Aquarius,Mesha,Kumbha,Fire,Air,complementary,different,2,Sextile,Supportive,7,neutral/enemies
+Aries,Pisces,Mesha,Meena,Fire,Water,contrasting,different,1,Semi-sextile,Neighbouring,0,friends/friends
+Taurus,Aries,Vrishabha,Mesha,Earth,Fire,contrasting,different,1,Semi-sextile,Neighbouring,0,neutral/neutral
+Taurus,Taurus,Vrishabha,Vrishabha,Earth,Earth,same,same,0,Conjunction,Same sign,7,same lord
+Taurus,Gemini,Vrishabha,Mithuna,Earth,Air,contrasting,different,1,Semi-sextile,Neighbouring,0,friends/friends
+Taurus,Cancer,Vrishabha,Karka,Earth,Water,complementary,different,2,Sextile,Supportive,7,enemies/neutral
+Taurus,Leo,Vrishabha,Simha,Earth,Fire,contrasting,same,3,Square,Tension,7,enemies/enemies
+Taurus,Virgo,Vrishabha,Kanya,Earth,Earth,same,different,4,Trine,Harmonious,0,friends/friends
+Taurus,Libra,Vrishabha,Tula,Earth,Air,contrasting,different,5,Quincunx,Adjusting,0,same lord
+Taurus,Scorpio,Vrishabha,Vrischika,Earth,Water,complementary,same,6,Opposition,Magnetic polarity,7,neutral/neutral
+Taurus,Sagittarius,Vrishabha,Dhanu,Earth,Fire,contrasting,different,5,Quincunx,Adjusting,0,neutral/enemies
+Taurus,Capricorn,Vrishabha,Makara,Earth,Earth,same,different,4,Trine,Harmonious,0,friends/friends
+Taurus,Aquarius,Vrishabha,Kumbha,Earth,Air,contrasting,same,3,Square,Tension,7,friends/friends
+Taurus,Pisces,Vrishabha,Meena,Earth,Water,complementary,different,2,Sextile,Supportive,7,neutral/enemies
+Gemini,Aries,Mithuna,Mesha,Air,Fire,complementary,different,2,Sextile,Supportive,7,neutral/enemies
+Gemini,Taurus,Mithuna,Vrishabha,Air,Earth,contrasting,different,1,Semi-sextile,Neighbouring,0,friends/friends
+Gemini,Gemini,Mithuna,Mithuna,Air,Air,same,same,0,Conjunction,Same sign,7,same lord
+Gemini,Cancer,Mithuna,Karka,Air,Water,contrasting,different,1,Semi-sextile,Neighbouring,0,enemies/friends
+Gemini,Leo,Mithuna,Simha,Air,Fire,complementary,different,2,Sextile,Supportive,7,friends/neutral
+Gemini,Virgo,Mithuna,Kanya,Air,Earth,contrasting,same,3,Square,Tension,7,same lord
+Gemini,Libra,Mithuna,Tula,Air,Air,same,different,4,Trine,Harmonious,0,friends/friends
+Gemini,Scorpio,Mithuna,Vrischika,Air,Water,contrasting,different,5,Quincunx,Adjusting,0,neutral/enemies
+Gemini,Sagittarius,Mithuna,Dhanu,Air,Fire,complementary,same,6,Opposition,Magnetic polarity,7,neutral/enemies
+Gemini,Capricorn,Mithuna,Makara,Air,Earth,contrasting,different,5,Quincunx,Adjusting,0,neutral/friends
+Gemini,Aquarius,Mithuna,Kumbha,Air,Air,same,different,4,Trine,Harmonious,0,neutral/friends
+Gemini,Pisces,Mithuna,Meena,Air,Water,contrasting,same,3,Square,Tension,7,neutral/enemies
+Cancer,Aries,Karka,Mesha,Water,Fire,contrasting,same,3,Square,Tension,7,neutral/friends
+Cancer,Taurus,Karka,Vrishabha,Water,Earth,complementary,different,2,Sextile,Supportive,7,neutral/enemies
+Cancer,Gemini,Karka,Mithuna,Water,Air,contrasting,different,1,Semi-sextile,Neighbouring,0,friends/enemies
+Cancer,Cancer,Karka,Karka,Water,Water,same,same,0,Conjunction,Same sign,7,same lord
+Cancer,Leo,Karka,Simha,Water,Fire,contrasting,different,1,Semi-sextile,Neighbouring,0,friends/friends
+Cancer,Virgo,Karka,Kanya,Water,Earth,complementary,different,2,Sextile,Supportive,7,friends/enemies
+Cancer,Libra,Karka,Tula,Water,Air,contrasting,same,3,Square,Tension,7,neutral/enemies
+Cancer,Scorpio,Karka,Vrischika,Water,Water,same,different,4,Trine,Harmonious,0,neutral/friends
+Cancer,Sagittarius,Karka,Dhanu,Water,Fire,contrasting,different,5,Quincunx,Adjusting,0,neutral/friends
+Cancer,Capricorn,Karka,Makara,Water,Earth,complementary,same,6,Opposition,Magnetic polarity,7,neutral/enemies
+Cancer,Aquarius,Karka,Kumbha,Water,Air,contrasting,different,5,Quincunx,Adjusting,0,neutral/enemies
+Cancer,Pisces,Karka,Meena,Water,Water,same,different,4,Trine,Harmonious,0,neutral/friends
+Leo,Aries,Simha,Mesha,Fire,Fire,same,different,4,Trine,Harmonious,0,friends/friends
+Leo,Taurus,Simha,Vrishabha,Fire,Earth,contrasting,same,3,Square,Tension,7,enemies/enemies
+Leo,Gemini,Simha,Mithuna,Fire,Air,complementary,different,2,Sextile,Supportive,7,neutral/friends
+Leo,Cancer,Simha,Karka,Fire,Water,contrasting,different,1,Semi-sextile,Neighbouring,0,friends/friends
+Leo,Leo,Simha,Simha,Fire,Fire,same,same,0,Conjunction,Same sign,7,same lord
+Leo,Virgo,Simha,Kanya,Fire,Earth,contrasting,different,1,Semi-sextile,Neighbouring,0,neutral/friends
+Leo,Libra,Simha,Tula,Fire,Air,complementary,different,2,Sextile,Supportive,7,enemies/enemies
+Leo,Scorpio,Simha,Vrischika,Fire,Water,contrasting,same,3,Square,Tension,7,friends/friends
+Leo,Sagittarius,Simha,Dhanu,Fire,Fire,same,different,4,Trine,Harmonious,0,friends/friends
+Leo,Capricorn,Simha,Makara,Fire,Earth,contrasting,different,5,Quincunx,Adjusting,0,enemies/enemies
+Leo,Aquarius,Simha,Kumbha,Fire,Air,complementary,same,6,Opposition,Magnetic polarity,7,enemies/enemies
+Leo,Pisces,Simha,Meena,Fire,Water,contrasting,different,5,Quincunx,Adjusting,0,friends/friends
+Virgo,Aries,Kanya,Mesha,Earth,Fire,contrasting,different,5,Quincunx,Adjusting,0,neutral/enemies
+Virgo,Taurus,Kanya,Vrishabha,Earth,Earth,same,different,4,Trine,Harmonious,0,friends/friends
+Virgo,Gemini,Kanya,Mithuna,Earth,Air,contrasting,same,3,Square,Tension,7,same lord
+Virgo,Cancer,Kanya,Karka,Earth,Water,complementary,different,2,Sextile,Supportive,7,enemies/friends
+Virgo,Leo,Kanya,Simha,Earth,Fire,contrasting,different,1,Semi-sextile,Neighbouring,0,friends/neutral
+Virgo,Virgo,Kanya,Kanya,Earth,Earth,same,same,0,Conjunction,Same sign,7,same lord
+Virgo,Libra,Kanya,Tula,Earth,Air,contrasting,different,1,Semi-sextile,Neighbouring,0,friends/friends
+Virgo,Scorpio,Kanya,Vrischika,Earth,Water,complementary,different,2,Sextile,Supportive,7,neutral/enemies
+Virgo,Sagittarius,Kanya,Dhanu,Earth,Fire,contrasting,same,3,Square,Tension,7,neutral/enemies
+Virgo,Capricorn,Kanya,Makara,Earth,Earth,same,different,4,Trine,Harmonious,0,neutral/friends
+Virgo,Aquarius,Kanya,Kumbha,Earth,Air,contrasting,different,5,Quincunx,Adjusting,0,neutral/friends
+Virgo,Pisces,Kanya,Meena,Earth,Water,complementary,same,6,Opposition,Magnetic polarity,7,neutral/enemies
+Libra,Aries,Tula,Mesha,Air,Fire,complementary,same,6,Opposition,Magnetic polarity,7,neutral/neutral
+Libra,Taurus,Tula,Vrishabha,Air,Earth,contrasting,different,5,Quincunx,Adjusting,0,same lord
+Libra,Gemini,Tula,Mithuna,Air,Air,same,different,4,Trine,Harmonious,0,friends/friends
+Libra,Cancer,Tula,Karka,Air,Water,contrasting,same,3,Square,Tension,7,enemies/neutral
+Libra,Leo,Tula,Simha,Air,Fire,complementary,different,2,Sextile,Supportive,7,enemies/enemies
+Libra,Virgo,Tula,Kanya,Air,Earth,contrasting,different,1,Semi-sextile,Neighbouring,0,friends/friends
+Libra,Libra,Tula,Tula,Air,Air,same,same,0,Conjunction,Same sign,7,same lord
+Libra,Scorpio,Tula,Vrischika,Air,Water,contrasting,different,1,Semi-sextile,Neighbouring,0,neutral/neutral
+Libra,Sagittarius,Tula,Dhanu,Air,Fire,complementary,different,2,Sextile,Supportive,7,neutral/enemies
+Libra,Capricorn,Tula,Makara,Air,Earth,contrasting,same,3,Square,Tension,7,friends/friends
+Libra,Aquarius,Tula,Kumbha,Air,Air,same,different,4,Trine,Harmonious,0,friends/friends
+Libra,Pisces,Tula,Meena,Air,Water,contrasting,different,5,Quincunx,Adjusting,0,neutral/enemies
+Scorpio,Aries,Vrischika,Mesha,Water,Fire,contrasting,different,5,Quincunx,Adjusting,0,same lord
+Scorpio,Taurus,Vrischika,Vrishabha,Water,Earth,complementary,same,6,Opposition,Magnetic polarity,7,neutral/neutral
+Scorpio,Gemini,Vrischika,Mithuna,Water,Air,contrasting,different,5,Quincunx,Adjusting,0,enemies/neutral
+Scorpio,Cancer,Vrischika,Karka,Water,Water,same,different,4,Trine,Harmonious,0,friends/neutral
+Scorpio,Leo,Vrischika,Simha,Water,Fire,contrasting,same,3,Square,Tension,7,friends/friends
+Scorpio,Virgo,Vrischika,Kanya,Water,Earth,complementary,different,2,Sextile,Supportive,7,enemies/neutral
+Scorpio,Libra,Vrischika,Tula,Water,Air,contrasting,different,1,Semi-sextile,Neighbouring,0,neutral/neutral
+Scorpio,Scorpio,Vrischika,Vrischika,Water,Water,same,same,0,Conjunction,Same sign,7,same lord
+Scorpio,Sagittarius,Vrischika,Dhanu,Water,Fire,contrasting,different,1,Semi-sextile,Neighbouring,0,friends/friends
+Scorpio,Capricorn,Vrischika,Makara,Water,Earth,complementary,different,2,Sextile,Supportive,7,neutral/enemies
+Scorpio,Aquarius,Vrischika,Kumbha,Water,Air,contrasting,same,3,Square,Tension,7,neutral/enemies
+Scorpio,Pisces,Vrischika,Meena,Water,Water,same,different,4,Trine,Harmonious,0,friends/friends
+Sagittarius,Aries,Dhanu,Mesha,Fire,Fire,same,different,4,Trine,Harmonious,0,friends/friends
+Sagittarius,Taurus,Dhanu,Vrishabha,Fire,Earth,contrasting,different,5,Quincunx,Adjusting,0,enemies/neutral
+Sagittarius,Gemini,Dhanu,Mithuna,Fire,Air,complementary,same,6,Opposition,Magnetic polarity,7,enemies/neutral
+Sagittarius,Cancer,Dhanu,Karka,Fire,Water,contrasting,different,5,Quincunx,Adjusting,0,friends/neutral
+Sagittarius,Leo,Dhanu,Simha,Fire,Fire,same,different,4,Trine,Harmonious,0,friends/friends
+Sagittarius,Virgo,Dhanu,Kanya,Fire,Earth,contrasting,same,3,Square,Tension,7,enemies/neutral
+Sagittarius,Libra,Dhanu,Tula,Fire,Air,complementary,different,2,Sextile,Supportive,7,enemies/neutral
+Sagittarius,Scorpio,Dhanu,Vrischika,Fire,Water,contrasting,different,1,Semi-sextile,Neighbouring,0,friends/friends
+Sagittarius,Sagittarius,Dhanu,Dhanu,Fire,Fire,same,same,0,Conjunction,Same sign,7,same lord
+Sagittarius,Capricorn,Dhanu,Makara,Fire,Earth,contrasting,different,1,Semi-sextile,Neighbouring,0,neutral/neutral
+Sagittarius,Aquarius,Dhanu,Kumbha,Fire,Air,complementary,different,2,Sextile,Supportive,7,neutral/neutral
+Sagittarius,Pisces,Dhanu,Meena,Fire,Water,contrasting,same,3,Square,Tension,7,same lord
+Capricorn,Aries,Makara,Mesha,Earth,Fire,contrasting,same,3,Square,Tension,7,enemies/neutral
+Capricorn,Taurus,Makara,Vrishabha,Earth,Earth,same,different,4,Trine,Harmonious,0,friends/friends
+Capricorn,Gemini,Makara,Mithuna,Earth,Air,contrasting,different,5,Quincunx,Adjusting,0,friends/neutral
+Capricorn,Cancer,Makara,Karka,Earth,Water,complementary,same,6,Opposition,Magnetic polarity,7,enemies/neutral
+Capricorn,Leo,Makara,Simha,Earth,Fire,contrasting,different,5,Quincunx,Adjusting,0,enemies/enemies
+Capricorn,Virgo,Makara,Kanya,Earth,Earth,same,different,4,Trine,Harmonious,0,friends/neutral
+Capricorn,Libra,Makara,Tula,Earth,Air,contrasting,same,3,Square,Tension,7,friends/friends
+Capricorn,Scorpio,Makara,Vrischika,Earth,Water,complementary,different,2,Sextile,Supportive,7,enemies/neutral
+Capricorn,Sagittarius,Makara,Dhanu,Earth,Fire,contrasting,different,1,Semi-sextile,Neighbouring,0,neutral/neutral
+Capricorn,Capricorn,Makara,Makara,Earth,Earth,same,same,0,Conjunction,Same sign,7,same lord
+Capricorn,Aquarius,Makara,Kumbha,Earth,Air,contrasting,different,1,Semi-sextile,Neighbouring,0,same lord
+Capricorn,Pisces,Makara,Meena,Earth,Water,complementary,different,2,Sextile,Supportive,7,neutral/neutral
+Aquarius,Aries,Kumbha,Mesha,Air,Fire,complementary,different,2,Sextile,Supportive,7,enemies/neutral
+Aquarius,Taurus,Kumbha,Vrishabha,Air,Earth,contrasting,same,3,Square,Tension,7,friends/friends
+Aquarius,Gemini,Kumbha,Mithuna,Air,Air,same,different,4,Trine,Harmonious,0,friends/neutral
+Aquarius,Cancer,Kumbha,Karka,Air,Water,contrasting,different,5,Quincunx,Adjusting,0,enemies/neutral
+Aquarius,Leo,Kumbha,Simha,Air,Fire,complementary,same,6,Opposition,Magnetic polarity,7,enemies/enemies
+Aquarius,Virgo,Kumbha,Kanya,Air,Earth,contrasting,different,5,Quincunx,Adjusting,0,friends/neutral
+Aquarius,Libra,Kumbha,Tula,Air,Air,same,different,4,Trine,Harmonious,0,friends/friends
+Aquarius,Scorpio,Kumbha,Vrischika,Air,Water,contrasting,same,3,Square,Tension,7,enemies/neutral
+Aquarius,Sagittarius,Kumbha,Dhanu,Air,Fire,complementary,different,2,Sextile,Supportive,7,neutral/neutral
+Aquarius,Capricorn,Kumbha,Makara,Air,Earth,contrasting,different,1,Semi-sextile,Neighbouring,0,same lord
+Aquarius,Aquarius,Kumbha,Kumbha,Air,Air,same,same,0,Conjunction,Same sign,7,same lord
+Aquarius,Pisces,Kumbha,Meena,Air,Water,contrasting,different,1,Semi-sextile,Neighbouring,0,neutral/neutral
+Pisces,Aries,Meena,Mesha,Water,Fire,contrasting,different,1,Semi-sextile,Neighbouring,0,friends/friends
+Pisces,Taurus,Meena,Vrishabha,Water,Earth,complementary,different,2,Sextile,Supportive,7,enemies/neutral
+Pisces,Gemini,Meena,Mithuna,Water,Air,contrasting,same,3,Square,Tension,7,enemies/neutral
+Pisces,Cancer,Meena,Karka,Water,Water,same,different,4,Trine,Harmonious,0,friends/neutral
+Pisces,Leo,Meena,Simha,Water,Fire,contrasting,different,5,Quincunx,Adjusting,0,friends/friends
+Pisces,Virgo,Meena,Kanya,Water,Earth,complementary,same,6,Opposition,Magnetic polarity,7,enemies/neutral
+Pisces,Libra,Meena,Tula,Water,Air,contrasting,different,5,Quincunx,Adjusting,0,enemies/neutral
+Pisces,Scorpio,Meena,Vrischika,Water,Water,same,different,4,Trine,Harmonious,0,friends/friends
+Pisces,Sagittarius,Meena,Dhanu,Water,Fire,contrasting,same,3,Square,Tension,7,same lord
+Pisces,Capricorn,Meena,Makara,Water,Earth,complementary,different,2,Sextile,Supportive,7,neutral/neutral
+Pisces,Aquarius,Meena,Kumbha,Water,Air,contrasting,different,1,Semi-sextile,Neighbouring,0,neutral/neutral
+Pisces,Pisces,Meena,Meena,Water,Water,same,same,0,Conjunction,Same sign,7,same lord
