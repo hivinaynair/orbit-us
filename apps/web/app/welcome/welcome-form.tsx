@@ -5,7 +5,7 @@ import { DialogTitle } from "@repo/ui/dialog";
 import { Input } from "@repo/ui/input";
 import { cn } from "@repo/ui/lib/cn";
 import { Notice } from "@repo/ui/notice";
-import { AlertTriangle, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { AlertTriangle, ChevronLeft, ChevronRight, Mail, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
@@ -544,37 +544,22 @@ export function WelcomeForm({
       {mode === "page" ? (
         <nav
           aria-label="Other ways in"
-          className="flex items-center justify-center gap-2.5 text-sm"
+          className="flex flex-wrap items-center justify-center gap-3 text-sm"
         >
           <Link
-            href="/join"
-            className="inline-flex min-h-11 items-center font-semibold text-primary no-underline hover:underline"
+            href="/onboarding/birthday"
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-saffron-tint px-4 font-semibold text-foreground no-underline hover:brightness-95"
           >
-            Partner sent you an invite?
+            <Sparkles className="size-4" aria-hidden="true" />
+            Get your free reading
           </Link>
-          <span aria-hidden="true" className="text-muted-foreground">
-            ·
-          </span>
           <Link
-            href="/quick-match"
-            className="inline-flex min-h-11 items-center font-semibold text-primary no-underline hover:underline"
+            href="/join"
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-card px-4 font-semibold text-foreground no-underline hover:bg-secondary"
           >
-            Try a quick match
+            <Mail className="size-4" aria-hidden="true" />I have an invite
           </Link>
         </nav>
-      ) : null}
-
-      {mode === "page" ? (
-        <div className="flex items-center justify-between gap-4 rounded-2xl bg-secondary px-4 py-3">
-          <span className="text-sm text-muted-foreground">New to OrbitUs?</span>
-          <Link
-            href="/onboarding/birthday"
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary no-underline hover:underline"
-          >
-            Get your free reading
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-        </div>
       ) : null}
 
       <p className="m-0 type-meta text-muted-foreground">
