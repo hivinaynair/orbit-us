@@ -6,9 +6,9 @@ server actions, never from a client component.
 ```ts
 import { getPlace, searchPlaces, birthTimeNotes } from "@repo/places";
 
-searchPlaces("Bombay");        // Mumbai first
-searchPlaces("जयपुर", 5);       // Jaipur
-getPlace("gn:1275339");        // Mumbai; legacy onboarding ids like "pune" also work
+searchPlaces("Bombay"); // Mumbai first
+searchPlaces("जयपुर", 5); // Jaipur
+getPlace("gn:1275339"); // Mumbai; legacy onboarding ids like "pune" also work
 birthTimeNotes(place, "1950-03-01"); // e.g. Bombay Time note before 1955
 ```
 
