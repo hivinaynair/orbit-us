@@ -5,6 +5,7 @@ import { DialogTitle } from "@repo/ui/dialog";
 import { Input } from "@repo/ui/input";
 import { cn } from "@repo/ui/lib/cn";
 import { Notice } from "@repo/ui/notice";
+import { SuryaChandra } from "@repo/ui/surya-chandra";
 import { AlertTriangle, ChevronLeft, ChevronRight, Mail, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -95,6 +96,7 @@ export function WelcomeForm({
   const otpRefs = useRef<Array<HTMLInputElement | null>>([]);
   const phoneInputId = useId();
   const emailInputId = useId();
+  const hintId = useId();
 
   useEffect(() => {
     if (step !== "otp") return;
@@ -299,7 +301,7 @@ export function WelcomeForm({
                   }
                 }}
                 className={cn(
-                  "h-16 w-14 rounded-md bg-card text-center font-display text-3xl font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-ring",
+                  "h-16 w-full max-w-14 min-w-0 flex-1 rounded-md bg-card text-center font-display text-3xl font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-ring",
                   isError ? "border-2 border-destructive" : "border border-input",
                 )}
               />
@@ -387,6 +389,8 @@ export function WelcomeForm({
   }
 
   const isError = step === "phone-error";
+  const pillClass =
+    "inline-flex h-11 items-center gap-2 rounded-full px-4 font-semibold text-foreground no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
   const switchLinkClass =
     "-my-2.75 cursor-pointer border-0 bg-transparent py-2.75 text-sm font-semibold text-primary hover:underline";
 
@@ -394,6 +398,13 @@ export function WelcomeForm({
     <Shell>
       {mode === "page" ? (
         <>
+          <SuryaChandra
+            pose="together"
+            variant="day"
+            width={112}
+            height={70}
+            className="-mb-1 lg:hidden"
+          />
           <h1 className="m-0 font-display text-4xl leading-11 font-semibold tracking-tight text-foreground">
             Welcome back
           </h1>
@@ -446,6 +457,7 @@ export function WelcomeForm({
               value={localPhone}
               placeholder="98765 43210"
               aria-invalid={isError ? true : undefined}
+              aria-describedby={hintId}
               onChange={(e) => {
                 const raw = e.target.value;
                 const digits = digitsOnly(raw);
@@ -471,7 +483,9 @@ export function WelcomeForm({
             spellCheck={false}
             value={email}
             placeholder="you@example.com"
+            autoFocus={mode === "page"}
             aria-invalid={isError ? true : undefined}
+            aria-describedby={hintId}
             onChange={(e) => {
               setEmail(e.target.value);
               if (step === "welcome" || isError) setStep("phone");
@@ -487,16 +501,18 @@ export function WelcomeForm({
         )}
 
         {isError ? (
-          <span role="alert" className="type-meta text-destructive">
+          <span id={hintId} role="alert" className="type-meta text-destructive">
             {method === "phone"
               ? `That’s ${phoneDigits.length} digits. Indian mobile numbers have 10.`
-              : "That email doesn’t look complete. Check it and try again."}
+              : cleanEmail
+                ? "That email doesn’t look complete. Check it and try again."
+                : "Enter your email to get a code."}
           </span>
         ) : (
-          <span className="type-meta text-muted-foreground">
+          <span id={hintId} className="type-meta text-muted-foreground">
             {method === "phone"
-              ? "We’ll text a 6-digit code. Press Enter to send."
-              : "We’ll email a 6-digit code. Press Enter to send."}
+              ? "We’ll text you a 6-digit code."
+              : "We’ll email you a 6-digit code."}
           </span>
         )}
       </div>
@@ -510,12 +526,7 @@ export function WelcomeForm({
           Sending code
         </Button>
       ) : (
-        <Button
-          size="lg"
-          className="w-full disabled:bg-primary disabled:text-primary-foreground disabled:opacity-45"
-          disabled={!canSend && !isError}
-          onClick={handleSendCode}
-        >
+        <Button size="lg" className="w-full" onClick={handleSendCode}>
           Send code
         </Button>
       )}
@@ -542,23 +553,23 @@ export function WelcomeForm({
       ) : null}
 
       {mode === "page" ? (
-        <nav
-          aria-label="Other ways in"
-          className="flex flex-wrap items-center justify-center gap-3 text-sm"
-        >
-          <Link
-            href="/onboarding/birthday"
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-saffron-tint px-4 font-semibold text-foreground no-underline hover:brightness-95"
-          >
-            <Sparkles className="size-4" aria-hidden="true" />
-            Get your free reading
-          </Link>
-          <Link
-            href="/join"
-            className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-card px-4 font-semibold text-foreground no-underline hover:bg-secondary"
-          >
-            <Mail className="size-4" aria-hidden="true" />I have an invite
-          </Link>
+        <nav aria-label="New to OrbitUs?" className="flex flex-col gap-2.5 pt-1">
+          <span className="type-meta font-semibold text-muted-foreground">New to OrbitUs?</span>
+          <div className="flex flex-wrap gap-3 text-sm">
+            <Link
+              href="/onboarding/birthday"
+              className={cn(pillClass, "bg-saffron-tint hover:brightness-95")}
+            >
+              <Sparkles className="size-4" aria-hidden="true" />
+              Get your free reading
+            </Link>
+            <Link
+              href="/join"
+              className={cn(pillClass, "border border-border bg-card hover:bg-secondary")}
+            >
+              <Mail className="size-4" aria-hidden="true" />I have an invite
+            </Link>
+          </div>
         </nav>
       ) : null}
 
@@ -571,7 +582,7 @@ export function WelcomeForm({
         <Link href="/welcome" className="text-primary underline underline-offset-3">
           Privacy notice
         </Link>
-        . Your data is stored securely in Singapore and never sold.
+        .
       </p>
     </Shell>
   );

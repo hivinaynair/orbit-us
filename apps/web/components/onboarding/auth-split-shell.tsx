@@ -92,7 +92,7 @@ export function AuthSplitShell({
                   aria-pressed={active}
                   onClick={() => setLanguage(item.id)}
                   className={cn(
-                    "pressable h-8 cursor-pointer rounded-full px-3 text-sm font-semibold transition-colors",
+                    "pressable h-11 cursor-pointer rounded-full px-3 lg:h-8 text-sm font-semibold transition-colors",
                     active
                       ? "bg-saffron-tint text-foreground"
                       : "bg-transparent text-foreground hover:bg-secondary/60",
@@ -109,9 +109,11 @@ export function AuthSplitShell({
           <div className="flex w-full max-w-100 flex-col gap-5">{children}</div>
         </div>
 
-        <footer className="flex items-center justify-between gap-5 type-meta text-muted-foreground">
-          <span>iPhone and Android apps coming soon</span>
-          <Link href="/welcome" className="text-muted-foreground hover:text-foreground">
+        <footer className="flex items-center justify-end gap-5 type-meta text-muted-foreground">
+          <Link
+            href="/welcome"
+            className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground"
+          >
             Help
           </Link>
         </footer>
