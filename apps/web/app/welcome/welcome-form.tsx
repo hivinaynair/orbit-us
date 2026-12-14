@@ -5,7 +5,7 @@ import { DialogTitle } from "@repo/ui/dialog";
 import { Input } from "@repo/ui/input";
 import { cn } from "@repo/ui/lib/cn";
 import { Notice } from "@repo/ui/notice";
-import { AlertTriangle, ChevronLeft, ChevronRight } from "lucide-react";
+import { AlertTriangle, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
@@ -397,16 +397,7 @@ export function WelcomeForm({
           <h1 className="m-0 font-display text-4xl leading-11 font-semibold tracking-tight text-foreground">
             Welcome back
           </h1>
-          <p className="m-0 text-muted-foreground">
-            New here?{" "}
-            <Link
-              href="/onboarding/birthday"
-              className="font-semibold text-primary underline-offset-3 hover:underline"
-            >
-              Get your free reading first
-            </Link>
-            . No account needed.
-          </p>
+          <p className="m-0 text-muted-foreground">Sign in to see today’s reading.</p>
         </>
       ) : (
         <>
@@ -571,6 +562,19 @@ export function WelcomeForm({
             Try a quick match
           </Link>
         </nav>
+      ) : null}
+
+      {mode === "page" ? (
+        <div className="flex items-center justify-between gap-4 rounded-2xl bg-secondary px-4 py-3">
+          <span className="text-sm text-muted-foreground">New to OrbitUs?</span>
+          <Link
+            href="/onboarding/birthday"
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary no-underline hover:underline"
+          >
+            Get your free reading
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
       ) : null}
 
       <p className="m-0 type-meta text-muted-foreground">
