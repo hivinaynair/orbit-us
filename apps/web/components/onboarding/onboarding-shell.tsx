@@ -13,6 +13,7 @@ import { SuryaChandra, type SuryaChandraPose } from "@repo/ui/surya-chandra";
 import { Check, ChevronDown, Globe } from "lucide-react";
 import Link from "next/link";
 import type * as React from "react";
+import { LANGUAGE_SWITCH_ENABLED } from "@/lib/features";
 import { type AppLanguage, useOnboarding } from "@/lib/mock-onboarding";
 
 export type OnboardingStep = 1 | 2 | 3 | "done";
@@ -123,47 +124,49 @@ export function OnboardingShell({
         <div className="flex items-center gap-4 justify-self-end">
           <span className="hidden type-meta text-muted-foreground sm:inline">{timeLabel}</span>
 
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                aria-label={`Language: ${currentLangLabel}`}
-                className="pressable inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-background pr-2.5 pl-3 text-sm font-semibold text-foreground hover:border-input"
-              >
-                <Globe className="size-4 shrink-0" aria-hidden="true" />
-                <span>{currentLangLabel}</span>
-                <ChevronDown className="size-3.5 shrink-0" aria-hidden="true" />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-70 p-2">
-              {LANGUAGE_OPTIONS.map((item) => {
-                const selected = language === item.id;
-                return (
-                  <DropdownMenuItem
-                    key={item.id}
-                    onSelect={() => setLanguage(item.id)}
-                    className={cn(selected && "bg-secondary")}
-                  >
-                    <span className="flex flex-col">
-                      <span
-                        className={cn(
-                          "type-label text-foreground",
-                          item.id === "hi" && "font-hindi",
-                        )}
-                      >
-                        {item.label}
+          {LANGUAGE_SWITCH_ENABLED ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  aria-label={`Language: ${currentLangLabel}`}
+                  className="pressable inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-background pr-2.5 pl-3 text-sm font-semibold text-foreground hover:border-input"
+                >
+                  <Globe className="size-4 shrink-0" aria-hidden="true" />
+                  <span>{currentLangLabel}</span>
+                  <ChevronDown className="size-3.5 shrink-0" aria-hidden="true" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-70 p-2">
+                {LANGUAGE_OPTIONS.map((item) => {
+                  const selected = language === item.id;
+                  return (
+                    <DropdownMenuItem
+                      key={item.id}
+                      onSelect={() => setLanguage(item.id)}
+                      className={cn(selected && "bg-secondary")}
+                    >
+                      <span className="flex flex-col">
+                        <span
+                          className={cn(
+                            "type-label text-foreground",
+                            item.id === "hi" && "font-hindi",
+                          )}
+                        >
+                          {item.label}
+                        </span>
+                        <span className="type-meta text-muted-foreground">{item.hint}</span>
                       </span>
-                      <span className="type-meta text-muted-foreground">{item.hint}</span>
-                    </span>
-                    {selected ? <Check className="size-4 shrink-0 text-primary" /> : null}
-                  </DropdownMenuItem>
-                );
-              })}
-              <p className="mx-3 mt-1 mb-1.5 type-meta text-muted-foreground">
-                Switch any time, even mid-chat with Guru.
-              </p>
-            </DropdownMenuContent>
-          </DropdownMenu>
+                      {selected ? <Check className="size-4 shrink-0 text-primary" /> : null}
+                    </DropdownMenuItem>
+                  );
+                })}
+                <p className="mx-3 mt-1 mb-1.5 type-meta text-muted-foreground">
+                  Switch any time, even mid-chat with Guru.
+                </p>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : null}
 
           <Link
             href="/today"

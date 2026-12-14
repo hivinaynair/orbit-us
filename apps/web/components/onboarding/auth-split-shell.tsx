@@ -7,6 +7,7 @@ import { SuryaChandra } from "@repo/ui/surya-chandra";
 import { Heart, Sparkles, Sun } from "lucide-react";
 import Link from "next/link";
 import type * as React from "react";
+import { LANGUAGE_SWITCH_ENABLED } from "@/lib/features";
 import { type AppLanguage, useOnboarding } from "@/lib/mock-onboarding";
 
 export interface AuthSplitShellProps {
@@ -82,27 +83,29 @@ export function AuthSplitShell({
           <Link href="/welcome" className="inline-flex items-center no-underline lg:hidden">
             <OrbitLogo size="sm" />
           </Link>
-          <fieldset className="m-0 flex items-center gap-1 border-0 p-0" aria-label="Language">
-            {LANGUAGES.map((item) => {
-              const active = language === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setLanguage(item.id)}
-                  className={cn(
-                    "pressable h-11 cursor-pointer rounded-full px-3 lg:h-8 text-sm font-semibold transition-colors",
-                    active
-                      ? "bg-saffron-tint text-foreground"
-                      : "bg-transparent text-foreground hover:bg-secondary/60",
-                  )}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </fieldset>
+          {LANGUAGE_SWITCH_ENABLED ? (
+            <fieldset className="m-0 flex items-center gap-1 border-0 p-0" aria-label="Language">
+              {LANGUAGES.map((item) => {
+                const active = language === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setLanguage(item.id)}
+                    className={cn(
+                      "pressable h-11 cursor-pointer rounded-full px-3 lg:h-8 text-sm font-semibold transition-colors",
+                      active
+                        ? "bg-saffron-tint text-foreground"
+                        : "bg-transparent text-foreground hover:bg-secondary/60",
+                    )}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </fieldset>
+          ) : null}
         </div>
 
         <div className="flex flex-1 items-center justify-center py-8">

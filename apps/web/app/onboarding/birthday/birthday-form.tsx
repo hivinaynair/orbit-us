@@ -10,6 +10,7 @@ import { AuthSplitShell } from "@/components/onboarding/auth-split-shell";
 import { BirthFields } from "@/components/onboarding/birth-fields";
 import { OnboardingShell } from "@/components/onboarding/onboarding-shell";
 import { authClient } from "@/lib/auth/client";
+import { LANGUAGE_SWITCH_ENABLED } from "@/lib/features";
 import {
   type BirthDetails,
   EMPTY_BIRTH,
@@ -156,16 +157,21 @@ export function BirthdayForm({ hasSession }: { hasSession: boolean }) {
           and usage stats stay off until you turn them on. Withdraw any time in You › Privacy.{" "}
           <Link href="/welcome" className="font-semibold text-primary underline underline-offset-3">
             What we keep
-          </Link>{" "}
-          ·{" "}
-          <button
-            type="button"
-            lang="hi"
-            onClick={() => setLanguage("hi")}
-            className="cursor-pointer border-0 bg-transparent p-0 font-semibold text-primary underline underline-offset-3"
-          >
-            हिंदी में पढ़ें
-          </button>
+          </Link>
+          {LANGUAGE_SWITCH_ENABLED ? (
+            <>
+              {" "}
+              ·{" "}
+              <button
+                type="button"
+                lang="hi"
+                onClick={() => setLanguage("hi")}
+                className="cursor-pointer border-0 bg-transparent p-0 font-semibold text-primary underline underline-offset-3"
+              >
+                हिंदी में पढ़ें
+              </button>
+            </>
+          ) : null}
         </p>
       </section>
 
