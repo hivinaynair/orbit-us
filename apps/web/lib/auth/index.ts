@@ -24,7 +24,12 @@ export const googleEnabled = Boolean(googleClientId && googleClientSecret);
  */
 export const auth = betterAuth({
   appName: "OrbitUs",
-  baseURL: process.env.BETTER_AUTH_URL,
+  // Preview URLs change every deploy, so resolve the base URL from the request host.
+  // Google sign-in still only works on localhost:3000 and orbitus-web.vercel.app (no wildcard redirects).
+  baseURL: {
+    allowedHosts: ["localhost:*", "orbitus-web.vercel.app", "orbitus-web-*.vercel.app"],
+    fallback: process.env.BETTER_AUTH_URL,
+  },
   secret: process.env.BETTER_AUTH_SECRET,
   database: drizzleAdapter(db, { provider: "pg", schema }),
   session: {
