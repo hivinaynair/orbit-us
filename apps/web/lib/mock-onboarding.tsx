@@ -6,10 +6,6 @@ export type AppLanguage = "en" | "hi" | "hinglish";
 
 export {
   APPROX_TIME_OPTIONS,
-  MOCK_PLACES,
-  type PlaceOption,
-  placeSubtitle,
-  searchPlaces,
   validateBirthDate,
 } from "./onboarding/places";
 
@@ -34,16 +30,6 @@ export interface ConsentPreferences {
   shareWithPartner: boolean;
   usageStats: boolean;
 }
-
-export const MOCK_CHART_RESULT = {
-  nakshatra: "Rohini",
-  pada: 2,
-  headline: "Steady, warm, loves beauty",
-  summary: "Rohini Moons feel safe through routine and small comforts.",
-  moonSign: "Taurus",
-  lagna: "Pisces",
-  manglik: "No",
-};
 
 export const MOCK_QUICK_RESULT = {
   score: 25,

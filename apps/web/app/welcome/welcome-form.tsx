@@ -1,13 +1,15 @@
 "use client";
 
 import { Button } from "@repo/ui/button";
+import { DialogTitle } from "@repo/ui/dialog";
 import { Input } from "@repo/ui/input";
 import { cn } from "@repo/ui/lib/cn";
 import { Notice } from "@repo/ui/notice";
-import { AlertTriangle, ChevronLeft, ChevronRight } from "lucide-react";
+import { SuryaChandra } from "@repo/ui/surya-chandra";
+import { AlertTriangle, ChevronLeft, ChevronRight, Mail, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { AuthSplitShell } from "@/components/onboarding/auth-split-shell";
 import { authClient } from "@/lib/auth/client";
 import { OTP_CHANNEL_HEADER } from "@/lib/auth/constants";
@@ -39,14 +41,31 @@ function formatIndianPhone(digits: string): string {
   return `${clean.slice(0, 5)} ${clean.slice(5)}`;
 }
 
-export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
+function SheetBody({ children }: { children: ReactNode }) {
+  return <div className="flex flex-col gap-5">{children}</div>;
+}
+
+export function WelcomeForm({
+  googleEnabled,
+  phoneEnabled,
+  mode = "page",
+  returnTo = "/welcome",
+}: {
+  googleEnabled: boolean;
+  phoneEnabled: boolean;
+  /** "save": inside the Save-your-reading sheet, after an anonymous reading. */
+  mode?: "page" | "save";
+  /** Where to go once signed in. */
+  returnTo?: string;
+}) {
+  const Shell = mode === "page" ? AuthSplitShell : SheetBody;
   const router = useRouter();
   const searchParams = useSearchParams();
   const { phone, setPhone } = useOnboarding();
 
-  const initialParam = searchParams.get("state") as WelcomeStep | null;
+  const initialParam = mode === "page" ? (searchParams.get("state") as WelcomeStep | null) : null;
   const [method, setMethod] = useState<Method>(
-    searchParams.get("method") === "email" ? "email" : "phone",
+    phoneEnabled && searchParams.get("method") !== "email" ? "phone" : "email",
   );
   const [email, setEmail] = useState(
     initialParam === "phone-error"
@@ -77,6 +96,7 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
   const otpRefs = useRef<Array<HTMLInputElement | null>>([]);
   const phoneInputId = useId();
   const emailInputId = useId();
+  const hintId = useId();
 
   useEffect(() => {
     if (step !== "otp") return;
@@ -172,7 +192,7 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
         : await authClient.phoneNumber.verify({ phoneNumber: e164, code });
     if (!error) {
       // The server decides the next step (consent for new people, Today for returning ones).
-      router.replace("/welcome");
+      router.replace(returnTo);
       router.refresh();
       return;
     }
@@ -196,7 +216,7 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
     setAuthError(null);
     const { error } = await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/welcome",
+      callbackURL: returnTo,
     });
     if (error) setAuthError("Google sign-in didn’t work. Try again, or use a code instead.");
   }
@@ -238,7 +258,7 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
   if (isOtpStep) {
     const formattedPhone = formatIndianPhone(digitsOnly(localPhone || phone || "9876543210"));
     return (
-      <AuthSplitShell>
+      <Shell>
         <button
           type="button"
           onClick={() => setStep("welcome")}
@@ -281,7 +301,7 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
                   }
                 }}
                 className={cn(
-                  "h-16 w-14 rounded-md bg-card text-center font-display text-3xl font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-ring",
+                  "h-16 w-full max-w-14 min-w-0 flex-1 rounded-md bg-card text-center font-display text-3xl font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-ring",
                   isError ? "border-2 border-destructive" : "border border-input",
                 )}
               />
@@ -364,22 +384,42 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
             ) : null}
           </>
         ) : null}
-      </AuthSplitShell>
+      </Shell>
     );
   }
 
   const isError = step === "phone-error";
+  const pillClass =
+    "inline-flex h-11 items-center gap-2 rounded-full px-4 font-semibold text-foreground no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
   const switchLinkClass =
     "-my-2.75 cursor-pointer border-0 bg-transparent py-2.75 text-sm font-semibold text-primary hover:underline";
 
   return (
-    <AuthSplitShell>
-      <h1 className="m-0 font-display text-4xl leading-11 font-semibold tracking-tight text-foreground">
-        Welcome
-      </h1>
-      <p className="m-0 text-muted-foreground">
-        Sign in or create an account. New here? It takes about two minutes.
-      </p>
+    <Shell>
+      {mode === "page" ? (
+        <>
+          <SuryaChandra
+            pose="together"
+            variant="day"
+            width={112}
+            height={70}
+            className="-mb-1 lg:hidden"
+          />
+          <h1 className="m-0 font-display text-4xl leading-11 font-semibold tracking-tight text-foreground">
+            Welcome back
+          </h1>
+          <p className="m-0 text-muted-foreground">Sign in to see today’s reading.</p>
+        </>
+      ) : (
+        <>
+          <DialogTitle className="m-0 font-display text-3xl leading-10 font-semibold tracking-tight text-foreground">
+            Save your reading
+          </DialogTitle>
+          <p className="m-0 text-muted-foreground">
+            Sign in so your reading, your daily updates and your partner match stay with you.
+          </p>
+        </>
+      )}
 
       <div className="flex flex-col gap-1.5">
         <div className="flex items-baseline justify-between gap-3">
@@ -389,13 +429,15 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
           >
             {method === "phone" ? "Mobile number" : "Email"}
           </label>
-          <button
-            type="button"
-            className={switchLinkClass}
-            onClick={() => switchMethod(method === "phone" ? "email" : "phone")}
-          >
-            {method === "phone" ? "Use email instead" : "Use mobile instead"}
-          </button>
+          {phoneEnabled ? (
+            <button
+              type="button"
+              className={switchLinkClass}
+              onClick={() => switchMethod(method === "phone" ? "email" : "phone")}
+            >
+              {method === "phone" ? "Use email instead" : "Use mobile instead"}
+            </button>
+          ) : null}
         </div>
 
         {method === "phone" ? (
@@ -415,6 +457,7 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
               value={localPhone}
               placeholder="98765 43210"
               aria-invalid={isError ? true : undefined}
+              aria-describedby={hintId}
               onChange={(e) => {
                 const raw = e.target.value;
                 const digits = digitsOnly(raw);
@@ -440,7 +483,9 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
             spellCheck={false}
             value={email}
             placeholder="you@example.com"
+            autoFocus={mode === "page"}
             aria-invalid={isError ? true : undefined}
+            aria-describedby={hintId}
             onChange={(e) => {
               setEmail(e.target.value);
               if (step === "welcome" || isError) setStep("phone");
@@ -456,16 +501,18 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
         )}
 
         {isError ? (
-          <span role="alert" className="type-meta text-destructive">
+          <span id={hintId} role="alert" className="type-meta text-destructive">
             {method === "phone"
               ? `That’s ${phoneDigits.length} digits. Indian mobile numbers have 10.`
-              : "That email doesn’t look complete. Check it and try again."}
+              : cleanEmail
+                ? "That email doesn’t look complete. Check it and try again."
+                : "Enter your email to get a code."}
           </span>
         ) : (
-          <span className="type-meta text-muted-foreground">
+          <span id={hintId} className="type-meta text-muted-foreground">
             {method === "phone"
-              ? "We’ll text a 6-digit code. Press Enter to send."
-              : "We’ll email a 6-digit code. Press Enter to send."}
+              ? "We’ll text you a 6-digit code."
+              : "We’ll email you a 6-digit code."}
           </span>
         )}
       </div>
@@ -479,12 +526,7 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
           Sending code
         </Button>
       ) : (
-        <Button
-          size="lg"
-          className="w-full disabled:bg-primary disabled:text-primary-foreground disabled:opacity-45"
-          disabled={!canSend && !isError}
-          onClick={handleSendCode}
-        >
+        <Button size="lg" className="w-full" onClick={handleSendCode}>
           Send code
         </Button>
       )}
@@ -510,35 +552,38 @@ export function WelcomeForm({ googleEnabled }: { googleEnabled: boolean }) {
         </>
       ) : null}
 
-      <nav aria-label="Other ways in" className="flex items-center justify-center gap-2.5 text-sm">
-        <Link
-          href="/join"
-          className="inline-flex min-h-11 items-center font-semibold text-primary no-underline hover:underline"
-        >
-          Partner sent you an invite?
-        </Link>
-        <span aria-hidden="true" className="text-muted-foreground">
-          ·
-        </span>
-        <Link
-          href="/quick-match"
-          className="inline-flex min-h-11 items-center font-semibold text-primary no-underline hover:underline"
-        >
-          Try a quick match
-        </Link>
-      </nav>
+      {mode === "page" ? (
+        <nav aria-label="New to OrbitUs?" className="flex flex-col gap-2.5 pt-1">
+          <span className="type-meta font-semibold text-muted-foreground">New to OrbitUs?</span>
+          <div className="flex flex-wrap gap-3 text-sm">
+            <Link
+              href="/onboarding/birthday"
+              className={cn(pillClass, "bg-saffron-tint hover:brightness-95")}
+            >
+              <Sparkles className="size-4" aria-hidden="true" />
+              Get your free reading
+            </Link>
+            <Link
+              href="/join"
+              className={cn(pillClass, "border border-border bg-card hover:bg-secondary")}
+            >
+              <Mail className="size-4" aria-hidden="true" />I have an invite
+            </Link>
+          </div>
+        </nav>
+      ) : null}
 
       <p className="m-0 type-meta text-muted-foreground">
         For adults 18 and over. By continuing you agree to the{" "}
-        <Link href="/welcome" className="text-primary underline underline-offset-3">
+        <Link href="/terms" className="text-primary underline underline-offset-3">
           Terms
         </Link>{" "}
         and{" "}
-        <Link href="/welcome" className="text-primary underline underline-offset-3">
+        <Link href="/privacy" className="text-primary underline underline-offset-3">
           Privacy notice
         </Link>
-        . Your data is stored securely in Singapore and never sold.
+        .
       </p>
-    </AuthSplitShell>
+    </Shell>
   );
 }

@@ -1,9 +1,10 @@
 import "server-only";
+import { db } from "@repo/db";
+import { consentEvent, guestPartner, profile } from "@repo/db/schema";
 import { desc, eq } from "drizzle-orm";
-import { db } from "@/lib/db";
-import { consentEvent, guestPartner, profile } from "@/lib/db/schema";
 import { isoToDob, time24hToLabel } from "./format";
-import { APPROX_TIME_OPTIONS, MOCK_PLACES } from "./places";
+import { findPlace } from "./place-lookup";
+import { APPROX_TIME_OPTIONS } from "./places";
 
 export interface SavedBirth {
   name: string;
@@ -35,7 +36,7 @@ function toBirth(row: {
 }): SavedBirth | null {
   if (!row.birthDate) return null;
   const window = APPROX_TIME_OPTIONS.find((item) => item.id === row.birthTimeWindow);
-  const place = MOCK_PLACES.find((item) => item.id === row.birthPlaceId);
+  const place = findPlace(row.birthPlaceId);
   return {
     name: row.name ?? "",
     dob: isoToDob(row.birthDate),
@@ -78,10 +79,16 @@ export async function loadOnboarding(userId: string): Promise<SavedOnboarding> {
   };
 }
 
-/** Where a signed-in person should land next. */
-export function nextStepPath(state: SavedOnboarding): string {
-  if (!state.consentGiven) return "/onboarding/consent";
-  if (!state.birth) return "/onboarding/birth";
-  if (!state.onboarded) return "/onboarding/lenses";
+/** Where a signed-in person should land next (reading first: birthday, reading, partner). */
+export function nextStepPath(state: SavedOnboarding, isAnonymous = false): string {
+  if (!state.consentGiven || !state.birth) return "/onboarding/birthday";
+  if (isAnonymous) return "/onboarding/reading";
+  if (!state.onboarded) return "/onboarding/partner";
   return "/today";
+}
+
+/** Raw birth columns for the chart engine. */
+export async function loadBirthRow(userId: string) {
+  const [me] = await db.select().from(profile).where(eq(profile.userId, userId));
+  return me ?? null;
 }

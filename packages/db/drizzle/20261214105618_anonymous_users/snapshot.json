@@ -1,0 +1,37 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "fe3233f7-019e-438a-9b9c-3abc416f25f3",
+  "prevIds": ["e9d275ce-e33c-45ee-abd8-0cb75913603d"],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "user", "is_anonymous"],
+      "writes": [
+        "s|col|public.user.is_anonymous",
+        "n|col|public.user.is_anonymous",
+        "e|col|public.user.is_anonymous"
+      ],
+      "reads": ["n|tbl|public.user", "n|sch|public"]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user",
+        "name": "is_anonymous",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

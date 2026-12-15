@@ -1,0 +1,1001 @@
+[
+  {
+    "id": 1,
+    "name": "Ashwini",
+    "lord": "Ketu",
+    "gana": "Deva",
+    "yoni": "Horse",
+    "yoni_gender": "M",
+    "nadi": "Aadi",
+    "start_deg_sidereal": 0.0,
+    "end_deg_sidereal": 13.3333,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 0.0,
+        "rashi_id": 1,
+        "rashi": "Mesha"
+      },
+      {
+        "pada": 2,
+        "start_deg": 3.3333,
+        "rashi_id": 1,
+        "rashi": "Mesha"
+      },
+      {
+        "pada": 3,
+        "start_deg": 6.6667,
+        "rashi_id": 1,
+        "rashi": "Mesha"
+      },
+      {
+        "pada": 4,
+        "start_deg": 10.0,
+        "rashi_id": 1,
+        "rashi": "Mesha"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Bharani",
+    "lord": "Venus",
+    "gana": "Manushya",
+    "yoni": "Elephant",
+    "yoni_gender": "M",
+    "nadi": "Madhya",
+    "start_deg_sidereal": 13.3333,
+    "end_deg_sidereal": 26.6667,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 13.3333,
+        "rashi_id": 1,
+        "rashi": "Mesha"
+      },
+      {
+        "pada": 2,
+        "start_deg": 16.6667,
+        "rashi_id": 1,
+        "rashi": "Mesha"
+      },
+      {
+        "pada": 3,
+        "start_deg": 20.0,
+        "rashi_id": 1,
+        "rashi": "Mesha"
+      },
+      {
+        "pada": 4,
+        "start_deg": 23.3333,
+        "rashi_id": 1,
+        "rashi": "Mesha"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Krittika",
+    "lord": "Sun",
+    "gana": "Rakshasa",
+    "yoni": "Sheep",
+    "yoni_gender": "F",
+    "nadi": "Antya",
+    "start_deg_sidereal": 26.6667,
+    "end_deg_sidereal": 40.0,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 26.6667,
+        "rashi_id": 1,
+        "rashi": "Mesha"
+      },
+      {
+        "pada": 2,
+        "start_deg": 30.0,
+        "rashi_id": 2,
+        "rashi": "Vrishabha"
+      },
+      {
+        "pada": 3,
+        "start_deg": 33.3333,
+        "rashi_id": 2,
+        "rashi": "Vrishabha"
+      },
+      {
+        "pada": 4,
+        "start_deg": 36.6667,
+        "rashi_id": 2,
+        "rashi": "Vrishabha"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Rohini",
+    "lord": "Moon",
+    "gana": "Manushya",
+    "yoni": "Serpent",
+    "yoni_gender": "M",
+    "nadi": "Antya",
+    "start_deg_sidereal": 40.0,
+    "end_deg_sidereal": 53.3333,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 40.0,
+        "rashi_id": 2,
+        "rashi": "Vrishabha"
+      },
+      {
+        "pada": 2,
+        "start_deg": 43.3333,
+        "rashi_id": 2,
+        "rashi": "Vrishabha"
+      },
+      {
+        "pada": 3,
+        "start_deg": 46.6667,
+        "rashi_id": 2,
+        "rashi": "Vrishabha"
+      },
+      {
+        "pada": 4,
+        "start_deg": 50.0,
+        "rashi_id": 2,
+        "rashi": "Vrishabha"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Mrigashira",
+    "lord": "Mars",
+    "gana": "Deva",
+    "yoni": "Serpent",
+    "yoni_gender": "F",
+    "nadi": "Madhya",
+    "start_deg_sidereal": 53.3333,
+    "end_deg_sidereal": 66.6667,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 53.3333,
+        "rashi_id": 2,
+        "rashi": "Vrishabha"
+      },
+      {
+        "pada": 2,
+        "start_deg": 56.6667,
+        "rashi_id": 2,
+        "rashi": "Vrishabha"
+      },
+      {
+        "pada": 3,
+        "start_deg": 60.0,
+        "rashi_id": 3,
+        "rashi": "Mithuna"
+      },
+      {
+        "pada": 4,
+        "start_deg": 63.3333,
+        "rashi_id": 3,
+        "rashi": "Mithuna"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Ardra",
+    "lord": "Rahu",
+    "gana": "Manushya",
+    "yoni": "Dog",
+    "yoni_gender": "F",
+    "nadi": "Aadi",
+    "start_deg_sidereal": 66.6667,
+    "end_deg_sidereal": 80.0,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 66.6667,
+        "rashi_id": 3,
+        "rashi": "Mithuna"
+      },
+      {
+        "pada": 2,
+        "start_deg": 70.0,
+        "rashi_id": 3,
+        "rashi": "Mithuna"
+      },
+      {
+        "pada": 3,
+        "start_deg": 73.3333,
+        "rashi_id": 3,
+        "rashi": "Mithuna"
+      },
+      {
+        "pada": 4,
+        "start_deg": 76.6667,
+        "rashi_id": 3,
+        "rashi": "Mithuna"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Punarvasu",
+    "lord": "Jupiter",
+    "gana": "Deva",
+    "yoni": "Cat",
+    "yoni_gender": "F",
+    "nadi": "Aadi",
+    "start_deg_sidereal": 80.0,
+    "end_deg_sidereal": 93.3333,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 80.0,
+        "rashi_id": 3,
+        "rashi": "Mithuna"
+      },
+      {
+        "pada": 2,
+        "start_deg": 83.3333,
+        "rashi_id": 3,
+        "rashi": "Mithuna"
+      },
+      {
+        "pada": 3,
+        "start_deg": 86.6667,
+        "rashi_id": 3,
+        "rashi": "Mithuna"
+      },
+      {
+        "pada": 4,
+        "start_deg": 90.0,
+        "rashi_id": 4,
+        "rashi": "Karka"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Pushya",
+    "lord": "Saturn",
+    "gana": "Deva",
+    "yoni": "Sheep",
+    "yoni_gender": "M",
+    "nadi": "Madhya",
+    "start_deg_sidereal": 93.3333,
+    "end_deg_sidereal": 106.6667,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 93.3333,
+        "rashi_id": 4,
+        "rashi": "Karka"
+      },
+      {
+        "pada": 2,
+        "start_deg": 96.6667,
+        "rashi_id": 4,
+        "rashi": "Karka"
+      },
+      {
+        "pada": 3,
+        "start_deg": 100.0,
+        "rashi_id": 4,
+        "rashi": "Karka"
+      },
+      {
+        "pada": 4,
+        "start_deg": 103.3333,
+        "rashi_id": 4,
+        "rashi": "Karka"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Ashlesha",
+    "lord": "Mercury",
+    "gana": "Rakshasa",
+    "yoni": "Cat",
+    "yoni_gender": "M",
+    "nadi": "Antya",
+    "start_deg_sidereal": 106.6667,
+    "end_deg_sidereal": 120.0,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 106.6667,
+        "rashi_id": 4,
+        "rashi": "Karka"
+      },
+      {
+        "pada": 2,
+        "start_deg": 110.0,
+        "rashi_id": 4,
+        "rashi": "Karka"
+      },
+      {
+        "pada": 3,
+        "start_deg": 113.3333,
+        "rashi_id": 4,
+        "rashi": "Karka"
+      },
+      {
+        "pada": 4,
+        "start_deg": 116.6667,
+        "rashi_id": 4,
+        "rashi": "Karka"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Magha",
+    "lord": "Ketu",
+    "gana": "Rakshasa",
+    "yoni": "Rat",
+    "yoni_gender": "M",
+    "nadi": "Antya",
+    "start_deg_sidereal": 120.0,
+    "end_deg_sidereal": 133.3333,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 120.0,
+        "rashi_id": 5,
+        "rashi": "Simha"
+      },
+      {
+        "pada": 2,
+        "start_deg": 123.3333,
+        "rashi_id": 5,
+        "rashi": "Simha"
+      },
+      {
+        "pada": 3,
+        "start_deg": 126.6667,
+        "rashi_id": 5,
+        "rashi": "Simha"
+      },
+      {
+        "pada": 4,
+        "start_deg": 130.0,
+        "rashi_id": 5,
+        "rashi": "Simha"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Purva Phalguni",
+    "lord": "Venus",
+    "gana": "Manushya",
+    "yoni": "Rat",
+    "yoni_gender": "F",
+    "nadi": "Madhya",
+    "start_deg_sidereal": 133.3333,
+    "end_deg_sidereal": 146.6667,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 133.3333,
+        "rashi_id": 5,
+        "rashi": "Simha"
+      },
+      {
+        "pada": 2,
+        "start_deg": 136.6667,
+        "rashi_id": 5,
+        "rashi": "Simha"
+      },
+      {
+        "pada": 3,
+        "start_deg": 140.0,
+        "rashi_id": 5,
+        "rashi": "Simha"
+      },
+      {
+        "pada": 4,
+        "start_deg": 143.3333,
+        "rashi_id": 5,
+        "rashi": "Simha"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Uttara Phalguni",
+    "lord": "Sun",
+    "gana": "Manushya",
+    "yoni": "Cow",
+    "yoni_gender": "M",
+    "nadi": "Aadi",
+    "start_deg_sidereal": 146.6667,
+    "end_deg_sidereal": 160.0,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 146.6667,
+        "rashi_id": 5,
+        "rashi": "Simha"
+      },
+      {
+        "pada": 2,
+        "start_deg": 150.0,
+        "rashi_id": 6,
+        "rashi": "Kanya"
+      },
+      {
+        "pada": 3,
+        "start_deg": 153.3333,
+        "rashi_id": 6,
+        "rashi": "Kanya"
+      },
+      {
+        "pada": 4,
+        "start_deg": 156.6667,
+        "rashi_id": 6,
+        "rashi": "Kanya"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Hasta",
+    "lord": "Moon",
+    "gana": "Deva",
+    "yoni": "Buffalo",
+    "yoni_gender": "F",
+    "nadi": "Aadi",
+    "start_deg_sidereal": 160.0,
+    "end_deg_sidereal": 173.3333,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 160.0,
+        "rashi_id": 6,
+        "rashi": "Kanya"
+      },
+      {
+        "pada": 2,
+        "start_deg": 163.3333,
+        "rashi_id": 6,
+        "rashi": "Kanya"
+      },
+      {
+        "pada": 3,
+        "start_deg": 166.6667,
+        "rashi_id": 6,
+        "rashi": "Kanya"
+      },
+      {
+        "pada": 4,
+        "start_deg": 170.0,
+        "rashi_id": 6,
+        "rashi": "Kanya"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Chitra",
+    "lord": "Mars",
+    "gana": "Rakshasa",
+    "yoni": "Tiger",
+    "yoni_gender": "F",
+    "nadi": "Madhya",
+    "start_deg_sidereal": 173.3333,
+    "end_deg_sidereal": 186.6667,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 173.3333,
+        "rashi_id": 6,
+        "rashi": "Kanya"
+      },
+      {
+        "pada": 2,
+        "start_deg": 176.6667,
+        "rashi_id": 6,
+        "rashi": "Kanya"
+      },
+      {
+        "pada": 3,
+        "start_deg": 180.0,
+        "rashi_id": 7,
+        "rashi": "Tula"
+      },
+      {
+        "pada": 4,
+        "start_deg": 183.3333,
+        "rashi_id": 7,
+        "rashi": "Tula"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Swati",
+    "lord": "Rahu",
+    "gana": "Deva",
+    "yoni": "Buffalo",
+    "yoni_gender": "M",
+    "nadi": "Antya",
+    "start_deg_sidereal": 186.6667,
+    "end_deg_sidereal": 200.0,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 186.6667,
+        "rashi_id": 7,
+        "rashi": "Tula"
+      },
+      {
+        "pada": 2,
+        "start_deg": 190.0,
+        "rashi_id": 7,
+        "rashi": "Tula"
+      },
+      {
+        "pada": 3,
+        "start_deg": 193.3333,
+        "rashi_id": 7,
+        "rashi": "Tula"
+      },
+      {
+        "pada": 4,
+        "start_deg": 196.6667,
+        "rashi_id": 7,
+        "rashi": "Tula"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Vishakha",
+    "lord": "Jupiter",
+    "gana": "Rakshasa",
+    "yoni": "Tiger",
+    "yoni_gender": "M",
+    "nadi": "Antya",
+    "start_deg_sidereal": 200.0,
+    "end_deg_sidereal": 213.3333,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 200.0,
+        "rashi_id": 7,
+        "rashi": "Tula"
+      },
+      {
+        "pada": 2,
+        "start_deg": 203.3333,
+        "rashi_id": 7,
+        "rashi": "Tula"
+      },
+      {
+        "pada": 3,
+        "start_deg": 206.6667,
+        "rashi_id": 7,
+        "rashi": "Tula"
+      },
+      {
+        "pada": 4,
+        "start_deg": 210.0,
+        "rashi_id": 8,
+        "rashi": "Vrischika"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Anuradha",
+    "lord": "Saturn",
+    "gana": "Deva",
+    "yoni": "Deer",
+    "yoni_gender": "F",
+    "nadi": "Madhya",
+    "start_deg_sidereal": 213.3333,
+    "end_deg_sidereal": 226.6667,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 213.3333,
+        "rashi_id": 8,
+        "rashi": "Vrischika"
+      },
+      {
+        "pada": 2,
+        "start_deg": 216.6667,
+        "rashi_id": 8,
+        "rashi": "Vrischika"
+      },
+      {
+        "pada": 3,
+        "start_deg": 220.0,
+        "rashi_id": 8,
+        "rashi": "Vrischika"
+      },
+      {
+        "pada": 4,
+        "start_deg": 223.3333,
+        "rashi_id": 8,
+        "rashi": "Vrischika"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Jyeshtha",
+    "lord": "Mercury",
+    "gana": "Rakshasa",
+    "yoni": "Deer",
+    "yoni_gender": "M",
+    "nadi": "Aadi",
+    "start_deg_sidereal": 226.6667,
+    "end_deg_sidereal": 240.0,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 226.6667,
+        "rashi_id": 8,
+        "rashi": "Vrischika"
+      },
+      {
+        "pada": 2,
+        "start_deg": 230.0,
+        "rashi_id": 8,
+        "rashi": "Vrischika"
+      },
+      {
+        "pada": 3,
+        "start_deg": 233.3333,
+        "rashi_id": 8,
+        "rashi": "Vrischika"
+      },
+      {
+        "pada": 4,
+        "start_deg": 236.6667,
+        "rashi_id": 8,
+        "rashi": "Vrischika"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Mula",
+    "lord": "Ketu",
+    "gana": "Rakshasa",
+    "yoni": "Dog",
+    "yoni_gender": "M",
+    "nadi": "Aadi",
+    "start_deg_sidereal": 240.0,
+    "end_deg_sidereal": 253.3333,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 240.0,
+        "rashi_id": 9,
+        "rashi": "Dhanu"
+      },
+      {
+        "pada": 2,
+        "start_deg": 243.3333,
+        "rashi_id": 9,
+        "rashi": "Dhanu"
+      },
+      {
+        "pada": 3,
+        "start_deg": 246.6667,
+        "rashi_id": 9,
+        "rashi": "Dhanu"
+      },
+      {
+        "pada": 4,
+        "start_deg": 250.0,
+        "rashi_id": 9,
+        "rashi": "Dhanu"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Purva Ashadha",
+    "lord": "Venus",
+    "gana": "Manushya",
+    "yoni": "Monkey",
+    "yoni_gender": "M",
+    "nadi": "Madhya",
+    "start_deg_sidereal": 253.3333,
+    "end_deg_sidereal": 266.6667,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 253.3333,
+        "rashi_id": 9,
+        "rashi": "Dhanu"
+      },
+      {
+        "pada": 2,
+        "start_deg": 256.6667,
+        "rashi_id": 9,
+        "rashi": "Dhanu"
+      },
+      {
+        "pada": 3,
+        "start_deg": 260.0,
+        "rashi_id": 9,
+        "rashi": "Dhanu"
+      },
+      {
+        "pada": 4,
+        "start_deg": 263.3333,
+        "rashi_id": 9,
+        "rashi": "Dhanu"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Uttara Ashadha",
+    "lord": "Sun",
+    "gana": "Manushya",
+    "yoni": "Mongoose",
+    "yoni_gender": "M",
+    "nadi": "Antya",
+    "start_deg_sidereal": 266.6667,
+    "end_deg_sidereal": 280.0,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 266.6667,
+        "rashi_id": 9,
+        "rashi": "Dhanu"
+      },
+      {
+        "pada": 2,
+        "start_deg": 270.0,
+        "rashi_id": 10,
+        "rashi": "Makara"
+      },
+      {
+        "pada": 3,
+        "start_deg": 273.3333,
+        "rashi_id": 10,
+        "rashi": "Makara"
+      },
+      {
+        "pada": 4,
+        "start_deg": 276.6667,
+        "rashi_id": 10,
+        "rashi": "Makara"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Shravana",
+    "lord": "Moon",
+    "gana": "Deva",
+    "yoni": "Monkey",
+    "yoni_gender": "F",
+    "nadi": "Antya",
+    "start_deg_sidereal": 280.0,
+    "end_deg_sidereal": 293.3333,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 280.0,
+        "rashi_id": 10,
+        "rashi": "Makara"
+      },
+      {
+        "pada": 2,
+        "start_deg": 283.3333,
+        "rashi_id": 10,
+        "rashi": "Makara"
+      },
+      {
+        "pada": 3,
+        "start_deg": 286.6667,
+        "rashi_id": 10,
+        "rashi": "Makara"
+      },
+      {
+        "pada": 4,
+        "start_deg": 290.0,
+        "rashi_id": 10,
+        "rashi": "Makara"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Dhanishta",
+    "lord": "Mars",
+    "gana": "Rakshasa",
+    "yoni": "Lion",
+    "yoni_gender": "F",
+    "nadi": "Madhya",
+    "start_deg_sidereal": 293.3333,
+    "end_deg_sidereal": 306.6667,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 293.3333,
+        "rashi_id": 10,
+        "rashi": "Makara"
+      },
+      {
+        "pada": 2,
+        "start_deg": 296.6667,
+        "rashi_id": 10,
+        "rashi": "Makara"
+      },
+      {
+        "pada": 3,
+        "start_deg": 300.0,
+        "rashi_id": 11,
+        "rashi": "Kumbha"
+      },
+      {
+        "pada": 4,
+        "start_deg": 303.3333,
+        "rashi_id": 11,
+        "rashi": "Kumbha"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Shatabhisha",
+    "lord": "Rahu",
+    "gana": "Rakshasa",
+    "yoni": "Horse",
+    "yoni_gender": "F",
+    "nadi": "Aadi",
+    "start_deg_sidereal": 306.6667,
+    "end_deg_sidereal": 320.0,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 306.6667,
+        "rashi_id": 11,
+        "rashi": "Kumbha"
+      },
+      {
+        "pada": 2,
+        "start_deg": 310.0,
+        "rashi_id": 11,
+        "rashi": "Kumbha"
+      },
+      {
+        "pada": 3,
+        "start_deg": 313.3333,
+        "rashi_id": 11,
+        "rashi": "Kumbha"
+      },
+      {
+        "pada": 4,
+        "start_deg": 316.6667,
+        "rashi_id": 11,
+        "rashi": "Kumbha"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Purva Bhadrapada",
+    "lord": "Jupiter",
+    "gana": "Manushya",
+    "yoni": "Lion",
+    "yoni_gender": "M",
+    "nadi": "Aadi",
+    "start_deg_sidereal": 320.0,
+    "end_deg_sidereal": 333.3333,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 320.0,
+        "rashi_id": 11,
+        "rashi": "Kumbha"
+      },
+      {
+        "pada": 2,
+        "start_deg": 323.3333,
+        "rashi_id": 11,
+        "rashi": "Kumbha"
+      },
+      {
+        "pada": 3,
+        "start_deg": 326.6667,
+        "rashi_id": 11,
+        "rashi": "Kumbha"
+      },
+      {
+        "pada": 4,
+        "start_deg": 330.0,
+        "rashi_id": 12,
+        "rashi": "Meena"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Uttara Bhadrapada",
+    "lord": "Saturn",
+    "gana": "Manushya",
+    "yoni": "Cow",
+    "yoni_gender": "F",
+    "nadi": "Madhya",
+    "start_deg_sidereal": 333.3333,
+    "end_deg_sidereal": 346.6667,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 333.3333,
+        "rashi_id": 12,
+        "rashi": "Meena"
+      },
+      {
+        "pada": 2,
+        "start_deg": 336.6667,
+        "rashi_id": 12,
+        "rashi": "Meena"
+      },
+      {
+        "pada": 3,
+        "start_deg": 340.0,
+        "rashi_id": 12,
+        "rashi": "Meena"
+      },
+      {
+        "pada": 4,
+        "start_deg": 343.3333,
+        "rashi_id": 12,
+        "rashi": "Meena"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Revati",
+    "lord": "Mercury",
+    "gana": "Deva",
+    "yoni": "Elephant",
+    "yoni_gender": "F",
+    "nadi": "Antya",
+    "start_deg_sidereal": 346.6667,
+    "end_deg_sidereal": 360.0,
+    "padas": [
+      {
+        "pada": 1,
+        "start_deg": 346.6667,
+        "rashi_id": 12,
+        "rashi": "Meena"
+      },
+      {
+        "pada": 2,
+        "start_deg": 350.0,
+        "rashi_id": 12,
+        "rashi": "Meena"
+      },
+      {
+        "pada": 3,
+        "start_deg": 353.3333,
+        "rashi_id": 12,
+        "rashi": "Meena"
+      },
+      {
+        "pada": 4,
+        "start_deg": 356.6667,
+        "rashi_id": 12,
+        "rashi": "Meena"
+      }
+    ]
+  }
+]

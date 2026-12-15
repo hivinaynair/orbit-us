@@ -13,15 +13,16 @@ import { SuryaChandra, type SuryaChandraPose } from "@repo/ui/surya-chandra";
 import { Check, ChevronDown, Globe } from "lucide-react";
 import Link from "next/link";
 import type * as React from "react";
+import { LANGUAGE_SWITCH_ENABLED } from "@/lib/features";
 import { type AppLanguage, useOnboarding } from "@/lib/mock-onboarding";
 
-export type OnboardingStep = 1 | 2 | 3 | 4 | "done";
+export type OnboardingStep = 1 | 2 | 3 | "done";
 
+/** Reading first: birthday (with consent), reading (then save), partner (optional). */
 const STEPS = [
-  { id: 1, label: "Your data", href: "/onboarding/consent" },
-  { id: 2, label: "Birth details", href: "/onboarding/birth" },
-  { id: 3, label: "Lenses", href: "/onboarding/lenses" },
-  { id: 4, label: "Partner", href: "/onboarding/partner" },
+  { id: 1, label: "Your birthday", href: "/onboarding/birthday" },
+  { id: 2, label: "Your reading", href: "/onboarding/reading" },
+  { id: 3, label: "Your partner", href: "/onboarding/partner" },
 ] as const;
 
 const LANGUAGE_OPTIONS: { id: AppLanguage; label: string; hint: string }[] = [
@@ -41,7 +42,7 @@ export interface OnboardingShellProps {
   contentWidth?: "narrow" | "medium" | "wide";
 }
 
-/** Slim 72px setup top bar with 4-step progress trail, language menu, and optional companion sky card. */
+/** Slim 72px setup top bar with 3-step progress trail, language menu, and optional companion sky card. */
 export function OnboardingShell({
   step,
   timeLabel,
@@ -53,7 +54,7 @@ export function OnboardingShell({
   const currentLangLabel =
     LANGUAGE_OPTIONS.find((item) => item.id === language)?.label ?? "English";
 
-  const numericStep = step === "done" ? 5 : step;
+  const numericStep = step === "done" ? 4 : step;
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -123,47 +124,49 @@ export function OnboardingShell({
         <div className="flex items-center gap-4 justify-self-end">
           <span className="hidden type-meta text-muted-foreground sm:inline">{timeLabel}</span>
 
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                aria-label={`Language: ${currentLangLabel}`}
-                className="pressable inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-background pr-2.5 pl-3 text-sm font-semibold text-foreground hover:border-input"
-              >
-                <Globe className="size-4 shrink-0" aria-hidden="true" />
-                <span>{currentLangLabel}</span>
-                <ChevronDown className="size-3.5 shrink-0" aria-hidden="true" />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-70 p-2">
-              {LANGUAGE_OPTIONS.map((item) => {
-                const selected = language === item.id;
-                return (
-                  <DropdownMenuItem
-                    key={item.id}
-                    onSelect={() => setLanguage(item.id)}
-                    className={cn(selected && "bg-secondary")}
-                  >
-                    <span className="flex flex-col">
-                      <span
-                        className={cn(
-                          "type-label text-foreground",
-                          item.id === "hi" && "font-hindi",
-                        )}
-                      >
-                        {item.label}
+          {LANGUAGE_SWITCH_ENABLED ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  aria-label={`Language: ${currentLangLabel}`}
+                  className="pressable inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-background pr-2.5 pl-3 text-sm font-semibold text-foreground hover:border-input"
+                >
+                  <Globe className="size-4 shrink-0" aria-hidden="true" />
+                  <span>{currentLangLabel}</span>
+                  <ChevronDown className="size-3.5 shrink-0" aria-hidden="true" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-70 p-2">
+                {LANGUAGE_OPTIONS.map((item) => {
+                  const selected = language === item.id;
+                  return (
+                    <DropdownMenuItem
+                      key={item.id}
+                      onSelect={() => setLanguage(item.id)}
+                      className={cn(selected && "bg-secondary")}
+                    >
+                      <span className="flex flex-col">
+                        <span
+                          className={cn(
+                            "type-label text-foreground",
+                            item.id === "hi" && "font-hindi",
+                          )}
+                        >
+                          {item.label}
+                        </span>
+                        <span className="type-meta text-muted-foreground">{item.hint}</span>
                       </span>
-                      <span className="type-meta text-muted-foreground">{item.hint}</span>
-                    </span>
-                    {selected ? <Check className="size-4 shrink-0 text-primary" /> : null}
-                  </DropdownMenuItem>
-                );
-              })}
-              <p className="mx-3 mt-1 mb-1.5 type-meta text-muted-foreground">
-                Switch any time, even mid-chat with Guru.
-              </p>
-            </DropdownMenuContent>
-          </DropdownMenu>
+                      {selected ? <Check className="size-4 shrink-0 text-primary" /> : null}
+                    </DropdownMenuItem>
+                  );
+                })}
+                <p className="mx-3 mt-1 mb-1.5 type-meta text-muted-foreground">
+                  Switch any time, even mid-chat with Guru.
+                </p>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : null}
 
           <Link
             href="/today"
@@ -174,9 +177,14 @@ export function OnboardingShell({
         </div>
       </header>
 
-      <main className="flex flex-1 items-center justify-center px-6 py-10 lg:px-8 lg:py-12">
+      <main
+        className={cn(
+          "flex flex-1 items-start justify-center px-6 pt-10 lg:px-8 lg:pt-24",
+          companion ? "pb-12" : "pb-14",
+        )}
+      >
         {companion ? (
-          <div className="grid w-full max-w-280 grid-cols-1 items-stretch gap-12 lg:grid-cols-[560px_minmax(0,1fr)] lg:gap-18">
+          <div className="grid w-full max-w-280 grid-cols-1 items-start gap-12 lg:grid-cols-[560px_minmax(0,1fr)] lg:gap-18">
             <div className="flex w-full max-w-140 flex-col gap-5">{children}</div>
             <aside className="hidden lg:block">
               <HeroSky className="h-full rounded-xl">

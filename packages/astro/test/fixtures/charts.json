@@ -1,0 +1,498 @@
+{
+  "charts": [
+    {
+      "input": {
+        "date": "1990-08-15",
+        "time": "06:40",
+        "tz": "Asia/Kolkata",
+        "lat": 19.076,
+        "lon": 72.8777
+      },
+      "chart": {
+        "utc": "1990-08-15T01:10:00+00:00",
+        "ayanamsa": 23.726,
+        "moon_sidereal": 46.6561,
+        "rashi_id": 2,
+        "rashi": "Vrishabha",
+        "nakshatra_id": 4,
+        "nakshatra": "Rohini",
+        "pada": 2,
+        "deg_to_nak_boundary": 6.656,
+        "minutes_to_nak_change": 727,
+        "mars_sidereal": 27.399,
+        "venus_sidereal": 97.652,
+        "jupiter_sidereal": 95.576,
+        "lagna_sidereal": 122.132,
+        "lagna": "Simha",
+        "manglik": {
+          "house_from": {
+            "lagna": 9,
+            "moon": 12,
+            "venus": 10
+          },
+          "flagged_from": ["moon"],
+          "level": "mild",
+          "cancellations": ["Mars in own sign or exalted", "Mars is yogakaraka for this lagna"],
+          "effective": false
+        }
+      }
+    },
+    {
+      "input": {
+        "date": "1943-05-01",
+        "time": "06:00",
+        "tz": "Asia/Kolkata",
+        "lat": 22.5726,
+        "lon": 88.3639
+      },
+      "chart": {
+        "utc": "1943-04-30T23:30:00+00:00",
+        "ayanamsa": 23.0655,
+        "moon_sidereal": 333.9915,
+        "rashi_id": 12,
+        "rashi": "Meena",
+        "nakshatra_id": 26,
+        "nakshatra": "Uttara Bhadrapada",
+        "pada": 1,
+        "deg_to_nak_boundary": 0.658,
+        "minutes_to_nak_change": 72,
+        "mars_sidereal": 317.154,
+        "venus_sidereal": 54.768,
+        "jupiter_sidereal": 85.792,
+        "lagna_sidereal": 14.08,
+        "lagna": "Mesha",
+        "manglik": {
+          "house_from": {
+            "lagna": 11,
+            "moon": 12,
+            "venus": 10
+          },
+          "flagged_from": ["moon"],
+          "level": "mild",
+          "cancellations": ["Jupiter conjoins or aspects Mars"],
+          "effective": false
+        }
+      }
+    },
+    {
+      "input": {
+        "date": "1985-01-26",
+        "time": "23:55",
+        "tz": "Asia/Kolkata",
+        "lat": 28.6139,
+        "lon": 77.209
+      },
+      "chart": {
+        "utc": "1985-01-26T18:25:00+00:00",
+        "ayanamsa": 23.6485,
+        "moon_sidereal": 347.4193,
+        "rashi_id": 12,
+        "rashi": "Meena",
+        "nakshatra_id": 27,
+        "nakshatra": "Revati",
+        "pada": 1,
+        "deg_to_nak_boundary": 0.753,
+        "minutes_to_nak_change": 82,
+        "mars_sidereal": 331.1,
+        "venus_sidereal": 330.072,
+        "jupiter_sidereal": 273.833,
+        "lagna_sidereal": 182.172,
+        "lagna": "Tula",
+        "manglik": {
+          "house_from": {
+            "lagna": 6,
+            "moon": 1,
+            "venus": 1
+          },
+          "flagged_from": ["moon", "venus"],
+          "level": "strong",
+          "cancellations": ["Moon with Mars (Chandra-Mangala)"],
+          "effective": false
+        }
+      }
+    },
+    {
+      "input": {
+        "date": "2001-11-03",
+        "time": "14:20",
+        "tz": "Asia/Kolkata",
+        "lat": 13.0827,
+        "lon": 80.2707
+      },
+      "chart": {
+        "utc": "2001-11-03T08:50:00+00:00",
+        "ayanamsa": 23.8827,
+        "moon_sidereal": 42.4325,
+        "rashi_id": 2,
+        "rashi": "Vrishabha",
+        "nakshatra_id": 4,
+        "nakshatra": "Rohini",
+        "pada": 1,
+        "deg_to_nak_boundary": 2.432,
+        "minutes_to_nak_change": 266,
+        "mars_sidereal": 280.699,
+        "venus_sidereal": 179.622,
+        "jupiter_sidereal": 81.809,
+        "lagna_sidereal": 318.595,
+        "lagna": "Kumbha",
+        "manglik": {
+          "house_from": {
+            "lagna": 12,
+            "moon": 9,
+            "venus": 5
+          },
+          "flagged_from": ["lagna"],
+          "level": "mild",
+          "cancellations": ["Mars in own sign or exalted"],
+          "effective": false
+        }
+      }
+    },
+    {
+      "input": {
+        "date": "1972-03-10",
+        "time": "04:05",
+        "tz": "Asia/Kolkata",
+        "lat": 17.385,
+        "lon": 78.4867
+      },
+      "chart": {
+        "utc": "1972-03-09T22:35:00+00:00",
+        "ayanamsa": 23.4686,
+        "moon_sidereal": 254.783,
+        "rashi_id": 9,
+        "rashi": "Dhanu",
+        "nakshatra_id": 20,
+        "nakshatra": "Purva Ashadha",
+        "pada": 1,
+        "deg_to_nak_boundary": 1.45,
+        "minutes_to_nak_change": 158,
+        "mars_sidereal": 25.227,
+        "venus_sidereal": 9.692,
+        "jupiter_sidereal": 251.711,
+        "lagna_sidereal": 283.021,
+        "lagna": "Makara",
+        "manglik": {
+          "house_from": {
+            "lagna": 4,
+            "moon": 5,
+            "venus": 1
+          },
+          "flagged_from": ["lagna", "venus"],
+          "level": "strong",
+          "cancellations": [
+            "Mars in own sign or exalted",
+            "Exempt house/sign pair",
+            "Jupiter conjoins or aspects Mars"
+          ],
+          "effective": false
+        }
+      }
+    },
+    {
+      "input": {
+        "date": "1995-06-21",
+        "time": "12:00",
+        "tz": "Europe/London",
+        "lat": 51.5074,
+        "lon": -0.1278
+      },
+      "chart": {
+        "utc": "1995-06-21T11:00:00+00:00",
+        "ayanamsa": 23.7938,
+        "moon_sidereal": 353.7144,
+        "rashi_id": 12,
+        "rashi": "Meena",
+        "nakshatra_id": 27,
+        "nakshatra": "Revati",
+        "pada": 3,
+        "deg_to_nak_boundary": 6.286,
+        "minutes_to_nak_change": 687,
+        "mars_sidereal": 139.417,
+        "venus_sidereal": 49.332,
+        "jupiter_sidereal": 224.29,
+        "lagna_sidereal": 144.962,
+        "lagna": "Simha",
+        "manglik": {
+          "house_from": {
+            "lagna": 1,
+            "moon": 6,
+            "venus": 4
+          },
+          "flagged_from": ["lagna", "venus"],
+          "level": "strong",
+          "cancellations": ["Mars is yogakaraka for this lagna"],
+          "effective": false
+        }
+      }
+    },
+    {
+      "input": {
+        "date": "1988-12-31",
+        "time": "18:30",
+        "tz": "America/New_York",
+        "lat": 40.7128,
+        "lon": -74.006
+      },
+      "chart": {
+        "utc": "1988-12-31T23:30:00+00:00",
+        "ayanamsa": 23.7034,
+        "moon_sidereal": 175.232,
+        "rashi_id": 6,
+        "rashi": "Kanya",
+        "nakshatra_id": 14,
+        "nakshatra": "Chitra",
+        "pada": 1,
+        "deg_to_nak_boundary": 1.899,
+        "minutes_to_nak_change": 208,
+        "mars_sidereal": 356.49,
+        "venus_sidereal": 234.065,
+        "jupiter_sidereal": 33.025,
+        "lagna_sidereal": 100.509,
+        "lagna": "Karka",
+        "manglik": {
+          "house_from": {
+            "lagna": 9,
+            "moon": 7,
+            "venus": 5
+          },
+          "flagged_from": ["moon"],
+          "level": "mild",
+          "cancellations": ["Mars is yogakaraka for this lagna"],
+          "effective": false
+        }
+      }
+    },
+    {
+      "input": {
+        "date": "2004-02-29",
+        "time": "09:15",
+        "tz": "Asia/Kolkata",
+        "lat": 12.9716,
+        "lon": 77.5946
+      },
+      "chart": {
+        "utc": "2004-02-29T03:45:00+00:00",
+        "ayanamsa": 23.9152,
+        "moon_sidereal": 56.9499,
+        "rashi_id": 2,
+        "rashi": "Vrishabha",
+        "nakshatra_id": 5,
+        "nakshatra": "Mrigashira",
+        "pada": 2,
+        "deg_to_nak_boundary": 3.617,
+        "minutes_to_nak_change": 395,
+        "mars_sidereal": 22.522,
+        "venus_sidereal": 359.806,
+        "jupiter_sidereal": 140.579,
+        "lagna_sidereal": 2.523,
+        "lagna": "Mesha",
+        "manglik": {
+          "house_from": {
+            "lagna": 1,
+            "moon": 12,
+            "venus": 2
+          },
+          "flagged_from": ["lagna", "moon", "venus"],
+          "level": "strong",
+          "cancellations": [
+            "Mars in own sign or exalted",
+            "Exempt house/sign pair",
+            "Jupiter conjoins or aspects Mars"
+          ],
+          "effective": false
+        }
+      }
+    },
+    {
+      "input": {
+        "date": "1960-07-04",
+        "time": "02:30",
+        "tz": "Asia/Kolkata",
+        "lat": 26.9124,
+        "lon": 75.7873
+      },
+      "chart": {
+        "utc": "1960-07-03T21:00:00+00:00",
+        "ayanamsa": 23.3054,
+        "moon_sidereal": 190.0636,
+        "rashi_id": 7,
+        "rashi": "Tula",
+        "nakshatra_id": 15,
+        "nakshatra": "Swati",
+        "pada": 2,
+        "deg_to_nak_boundary": 3.397,
+        "minutes_to_nak_change": 371,
+        "mars_sidereal": 16.444,
+        "venus_sidereal": 81.671,
+        "jupiter_sidereal": 243.706,
+        "lagna_sidereal": 31.804,
+        "lagna": "Vrishabha",
+        "manglik": {
+          "house_from": {
+            "lagna": 12,
+            "moon": 7,
+            "venus": 11
+          },
+          "flagged_from": ["lagna", "moon"],
+          "level": "strong",
+          "cancellations": ["Mars in own sign or exalted", "Jupiter conjoins or aspects Mars"],
+          "effective": false
+        }
+      }
+    },
+    {
+      "input": {
+        "date": "2010-10-10",
+        "time": "10:10",
+        "tz": 5.5,
+        "lat": 23.0225,
+        "lon": 72.5714
+      },
+      "chart": {
+        "utc": "2010-10-10T04:40:00+00:00",
+        "ayanamsa": 24.0075,
+        "moon_sidereal": 205.7881,
+        "rashi_id": 7,
+        "rashi": "Tula",
+        "nakshatra_id": 16,
+        "nakshatra": "Vishakha",
+        "pada": 2,
+        "deg_to_nak_boundary": 5.788,
+        "minutes_to_nak_change": 633,
+        "mars_sidereal": 203.214,
+        "venus_sidereal": 199.151,
+        "jupiter_sidereal": 331.992,
+        "lagna_sidereal": 219.897,
+        "lagna": "Vrischika",
+        "manglik": {
+          "house_from": {
+            "lagna": 12,
+            "moon": 1,
+            "venus": 1
+          },
+          "flagged_from": ["lagna", "moon", "venus"],
+          "level": "strong",
+          "cancellations": ["Exempt house/sign pair", "Moon with Mars (Chandra-Mangala)"],
+          "effective": false
+        }
+      }
+    }
+  ],
+  "unknownTime": [
+    {
+      "date": "1990-08-15",
+      "tz": "Asia/Kolkata",
+      "options": [
+        {
+          "nakshatra": "Rohini",
+          "pada": 1,
+          "rashi": "Vrishabha",
+          "share_of_day": 0.05
+        },
+        {
+          "nakshatra": "Rohini",
+          "pada": 2,
+          "rashi": "Vrishabha",
+          "share_of_day": 0.24
+        },
+        {
+          "nakshatra": "Rohini",
+          "pada": 3,
+          "rashi": "Vrishabha",
+          "share_of_day": 0.23
+        },
+        {
+          "nakshatra": "Rohini",
+          "pada": 4,
+          "rashi": "Vrishabha",
+          "share_of_day": 0.23
+        },
+        {
+          "nakshatra": "Mrigashira",
+          "pada": 1,
+          "rashi": "Vrishabha",
+          "share_of_day": 0.24
+        },
+        {
+          "nakshatra": "Mrigashira",
+          "pada": 2,
+          "rashi": "Vrishabha",
+          "share_of_day": 0.02
+        }
+      ]
+    },
+    {
+      "date": "1943-05-01",
+      "tz": "Asia/Kolkata",
+      "options": [
+        {
+          "nakshatra": "Purva Bhadrapada",
+          "pada": 4,
+          "rashi": "Meena",
+          "share_of_day": 0.2
+        },
+        {
+          "nakshatra": "Uttara Bhadrapada",
+          "pada": 1,
+          "rashi": "Meena",
+          "share_of_day": 0.24
+        },
+        {
+          "nakshatra": "Uttara Bhadrapada",
+          "pada": 2,
+          "rashi": "Meena",
+          "share_of_day": 0.24
+        },
+        {
+          "nakshatra": "Uttara Bhadrapada",
+          "pada": 3,
+          "rashi": "Meena",
+          "share_of_day": 0.24
+        },
+        {
+          "nakshatra": "Uttara Bhadrapada",
+          "pada": 4,
+          "rashi": "Meena",
+          "share_of_day": 0.07
+        }
+      ]
+    },
+    {
+      "date": "1985-01-26",
+      "tz": "Asia/Kolkata",
+      "options": [
+        {
+          "nakshatra": "Uttara Bhadrapada",
+          "pada": 1,
+          "rashi": "Meena",
+          "share_of_day": 0.09
+        },
+        {
+          "nakshatra": "Uttara Bhadrapada",
+          "pada": 2,
+          "rashi": "Meena",
+          "share_of_day": 0.28
+        },
+        {
+          "nakshatra": "Uttara Bhadrapada",
+          "pada": 3,
+          "rashi": "Meena",
+          "share_of_day": 0.28
+        },
+        {
+          "nakshatra": "Uttara Bhadrapada",
+          "pada": 4,
+          "rashi": "Meena",
+          "share_of_day": 0.28
+        },
+        {
+          "nakshatra": "Revati",
+          "pada": 1,
+          "rashi": "Meena",
+          "share_of_day": 0.07
+        }
+      ]
+    }
+  ]
+}

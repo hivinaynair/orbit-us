@@ -32,7 +32,7 @@ function PartnerChoiceContent() {
   }
 
   return (
-    <OnboardingShell step={4} timeLabel="Last step" contentWidth="medium">
+    <OnboardingShell step={3} timeLabel="Last step" contentWidth="medium">
       <div className="flex flex-col gap-5 py-2">
         <h1 className="m-0 font-display text-4xl leading-11 font-semibold tracking-tight text-foreground">
           Who’s in your orbit?
@@ -139,7 +139,7 @@ function PartnerChoiceContent() {
 
         <div className="flex items-center gap-3 pt-2">
           <Link
-            href="/onboarding/chart"
+            href="/onboarding/reading"
             className="inline-flex items-center gap-1.5 font-semibold text-muted-foreground no-underline hover:text-foreground"
           >
             <ChevronLeft className="size-4 shrink-0" aria-hidden="true" />

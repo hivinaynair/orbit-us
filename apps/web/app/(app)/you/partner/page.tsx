@@ -20,11 +20,11 @@ import { useOnboarding } from "@/lib/mock-onboarding";
 const SETTINGS_NAV = [
   { label: "Profile", href: "/you/partner", current: false },
   { label: "Partner", href: "/you/partner", current: true },
-  { label: "Birth details", href: "/onboarding/birth", current: false },
-  { label: "Language and lenses", href: "/onboarding/lenses", current: false },
+  { label: "Birth details", href: "/onboarding/birthday", current: false },
+  { label: "Language and lenses", href: "/you/partner", current: false },
   { label: "Reminders", href: "/onboarding/notify", current: false },
   { label: "Streak and rest days", href: "/you/partner", current: false },
-  { label: "Privacy and data", href: "/onboarding/consent", current: false },
+  { label: "Privacy and data", href: "/you/partner", current: false },
   { label: "Safety", href: "/you/partner", current: false },
   { label: "Plan", href: "/you/partner", current: false },
 ] as const;

@@ -1,11 +1,15 @@
-import { requireSession } from "@/lib/auth/session";
+import { getSession } from "@/lib/auth/session";
 import { OnboardingProvider } from "@/lib/mock-onboarding";
 import { loadOnboarding } from "@/lib/onboarding/state";
 
-/** Onboarding needs a signed-in person; forms open with what they saved before. */
+/**
+ * Reading first: the birthday step works without a session (it creates an anonymous one).
+ * Each later page checks what it needs; forms open with what was saved before.
+ */
 export default async function OnboardingLayout({ children }: LayoutProps<"/onboarding">) {
-  const { user } = await requireSession();
-  const saved = await loadOnboarding(user.id);
+  const session = await getSession();
+  if (!session) return <OnboardingProvider>{children}</OnboardingProvider>;
+  const saved = await loadOnboarding(session.user.id);
   return (
     <OnboardingProvider
       initial={{

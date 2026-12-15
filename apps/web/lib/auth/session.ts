@@ -13,3 +13,10 @@ export async function requireSession() {
   if (!session) redirect("/welcome");
   return session;
 }
+
+/** A saved (not anonymous) account; an anonymous reading is asked to save first. */
+export async function requireAccount() {
+  const session = await requireSession();
+  if (session.user.isAnonymous) redirect("/onboarding/reading?save=1");
+  return session;
+}

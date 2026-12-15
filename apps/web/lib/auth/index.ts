@@ -1,15 +1,19 @@
 import "server-only";
+import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
+import { db } from "@repo/db";
+import * as schema from "@repo/db/schema";
 import { betterAuth } from "better-auth";
-import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
-import { emailOTP, phoneNumber } from "better-auth/plugins";
-import { db } from "@/lib/db";
-import * as schema from "@/lib/db/schema";
-import { deliverEmailOtp, PHONE_EMAIL_DOMAIN } from "./email";
+import { anonymous, emailOTP, phoneNumber } from "better-auth/plugins";
+import { ANON_EMAIL_DOMAIN, deliverEmailOtp, PHONE_EMAIL_DOMAIN } from "./email";
+import { moveReadingToAccount } from "./link";
 import { deliverOtp, OTP_CHANNEL_HEADER, type OtpChannel } from "./otp";
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
+
+/** Phone sign-in waits on MSG91 + DLT approval; off unless AUTH_PHONE_ENABLED=true. */
+export const phoneEnabled = process.env.AUTH_PHONE_ENABLED === "true";
 
 /** Google sign-in shows only when its OAuth client is configured. */
 export const googleEnabled = Boolean(googleClientId && googleClientSecret);
@@ -20,7 +24,12 @@ export const googleEnabled = Boolean(googleClientId && googleClientSecret);
  */
 export const auth = betterAuth({
   appName: "OrbitUs",
-  baseURL: process.env.BETTER_AUTH_URL,
+  // Preview URLs change every deploy, so resolve the base URL from the request host.
+  // Google sign-in still only works on localhost:3000 and orbitus-web.vercel.app (no wildcard redirects).
+  baseURL: {
+    allowedHosts: ["localhost:*", "orbitus-web.vercel.app", "orbitus-web-*.vercel.app"],
+    fallback: process.env.BETTER_AUTH_URL,
+  },
   secret: process.env.BETTER_AUTH_SECRET,
   database: drizzleAdapter(db, { provider: "pg", schema }),
   session: {
@@ -51,6 +60,8 @@ export const auth = betterAuth({
       "/phone-number/verify": { window: 600, max: 10 },
       "/email-otp/send-verification-otp": { window: 600, max: 5 },
       "/sign-in/email-otp": { window: 600, max: 10 },
+      // Each birthday form makes one; stops scripted sign-up floods.
+      "/sign-in/anonymous": { window: 600, max: 10 },
     },
   },
   advanced: {
@@ -64,6 +75,7 @@ export const auth = betterAuth({
       allowedAttempts: 3,
       phoneNumberValidator: (value) => /^\+91[6-9]\d{9}$/.test(value),
       sendOTP: async ({ phoneNumber: to, code }, ctx) => {
+        if (!phoneEnabled) throw new Error("Phone sign-in is turned off.");
         const requested = ctx?.headers?.get(OTP_CHANNEL_HEADER);
         const channel: OtpChannel = requested === "whatsapp" ? "whatsapp" : "sms";
         await deliverOtp(to, code, channel);
@@ -83,6 +95,14 @@ export const auth = betterAuth({
         if (type !== "sign-in") return; // passwordless only
         await deliverEmailOtp(email, otp);
       },
+    }),
+    // Reading first: birthday + consent create an anonymous user; signing in later moves
+    // the reading onto the real account and deletes the anonymous one.
+    anonymous({
+      emailDomainName: ANON_EMAIL_DOMAIN,
+      generateName: () => "",
+      onLinkAccount: ({ anonymousUser, newUser }) =>
+        moveReadingToAccount(anonymousUser.user.id, newUser.user.id),
     }),
     nextCookies(), // keep last
   ],
