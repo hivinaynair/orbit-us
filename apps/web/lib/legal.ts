@@ -1,4 +1,4 @@
-/** Contact for privacy requests, grievances and help. Fill in before launch. */
-export const SUPPORT_EMAIL = "";
+/** Contact for privacy requests, grievances and help. */
+export const SUPPORT_EMAIL = "hi@vinaynair.dev";
 
 export const LEGAL_UPDATED = "14 December 2026";
