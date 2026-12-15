@@ -66,7 +66,7 @@ export function HeroSky({ children, className, ...props }: HeroSkyProps) {
           ))}
         </svg>
       </span>
-      <div className="relative z-10 flex h-full flex-col">{children}</div>
+      <div className="relative z-10 flex h-full w-full flex-col">{children}</div>
     </div>
   );
 }
