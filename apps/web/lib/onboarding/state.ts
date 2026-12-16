@@ -2,6 +2,7 @@ import "server-only";
 import { db } from "@repo/db";
 import { consentEvent, guestPartner, profile } from "@repo/db/schema";
 import { desc, eq } from "drizzle-orm";
+import { linkedPartnerId } from "../invites";
 import { isoToDob, time24hToLabel } from "./format";
 import { findPlace } from "./place-lookup";
 import { APPROX_TIME_OPTIONS } from "./places";
@@ -23,6 +24,8 @@ export interface SavedOnboarding {
   birth: SavedBirth | null;
   lenses: { vedic: boolean; western: boolean; health: boolean };
   partner: SavedBirth | null;
+  /** True when the partner is a linked account (their birth time stays private). */
+  partnerLinked: boolean;
   onboarded: boolean;
 }
 
@@ -61,6 +64,17 @@ export async function loadOnboarding(userId: string): Promise<SavedOnboarding> {
     .from(guestPartner)
     .where(eq(guestPartner.ownerUserId, userId));
 
+  let linked: SavedBirth | null = null;
+  if (!partner) {
+    const partnerId = await linkedPartnerId(userId);
+    const [row] = partnerId
+      ? await db.select().from(profile).where(eq(profile.userId, partnerId))
+      : [];
+    const birth = row ? toBirth({ ...row, name: row.firstName }) : null;
+    // Never shared with a linked partner: the exact birth time.
+    linked = birth ? { ...birth, time: "", approxTimeLabel: null } : null;
+  }
+
   const latest = (purpose: string, fallback: boolean) =>
     consents.find((row) => row.purpose === purpose)?.granted ?? fallback;
 
@@ -74,7 +88,8 @@ export async function loadOnboarding(userId: string): Promise<SavedOnboarding> {
     },
     birth: me ? toBirth({ ...me, name: me.firstName }) : null,
     lenses: me?.lenses ?? { vedic: true, western: false, health: true },
-    partner: partner ? toBirth({ ...partner, name: partner.nickname }) : null,
+    partner: partner ? toBirth({ ...partner, name: partner.nickname }) : linked,
+    partnerLinked: Boolean(linked),
     onboarded: Boolean(me?.onboardedAt),
   };
 }

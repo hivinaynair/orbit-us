@@ -11,7 +11,7 @@ import { useOnboarding } from "@/lib/mock-onboarding";
 export default function NotifyPage() {
   const router = useRouter();
   const { partnerBirth } = useOnboarding();
-  const partnerName = partnerBirth.name.trim() || "Arjun";
+  const partnerName = partnerBirth.name.trim();
 
   return (
     <OnboardingShell
@@ -35,8 +35,11 @@ export default function NotifyPage() {
         One gentle nudge a day
       </h1>
       <p className="m-0 type-body-lg text-muted-foreground">
-        Your reading at sunrise, and a note when {partnerName} finishes their orbit. Never more than
-        2 a day.
+        Your reading at sunrise
+        {partnerName
+          ? `, and a note when ${partnerName} finishes their orbit`
+          : ", and a note if your partner joins"}
+        . Never more than 2 a day.
       </p>
 
       <Card className="p-4">
@@ -51,15 +54,15 @@ export default function NotifyPage() {
         </div>
       </Card>
 
-      <div className="flex flex-wrap gap-2">
-        <Button size="lg" onClick={() => router.push("/today")}>
+      <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap">
+        <Button size="lg" className="px-4" onClick={() => router.push("/today")}>
           <Bell className="size-4.5" aria-hidden="true" />
           Turn on browser notifications
         </Button>
-        <Button variant="outline" size="lg" onClick={() => router.push("/today")}>
+        <Button variant="outline" size="lg" className="px-4" onClick={() => router.push("/today")}>
           Email me instead
         </Button>
-        <Button variant="ghost" size="lg" onClick={() => router.push("/today")}>
+        <Button variant="ghost" size="lg" className="px-3" onClick={() => router.push("/today")}>
           Maybe later
         </Button>
       </div>

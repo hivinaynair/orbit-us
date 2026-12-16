@@ -85,3 +85,25 @@ export const guestPartner = pgTable(
   // One added partner at a time.
   (table) => [uniqueIndex("guest_partner_owner_idx").on(table.ownerUserId)],
 );
+
+/** A code one person shares so their partner can join and link with them. */
+export const invite = pgTable(
+  "invite",
+  {
+    /** Shown as ABC-123: letters and digits that can't be misread. */
+    code: text("code").primaryKey(),
+    inviterUserId: text("inviter_user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    claimedByUserId: text("claimed_by_user_id").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    claimedAt: timestamp("claimed_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index("invite_inviter_idx").on(table.inviterUserId),
+    index("invite_claimed_by_idx").on(table.claimedByUserId),
+  ],
+);

@@ -18,6 +18,7 @@ import {
   useOnboarding,
   validateBirthDate,
 } from "@/lib/mock-onboarding";
+import { dobComplete } from "@/lib/onboarding/format";
 
 export function BirthdayForm({ hasSession }: { hasSession: boolean }) {
   const router = useRouter();
@@ -34,6 +35,7 @@ export function BirthdayForm({ hasSession }: { hasSession: boolean }) {
     return userBirth;
   });
   const [submitted, setSubmitted] = useState(false);
+  const [dobTouched, setDobTouched] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [under18, setUnder18] = useState(preview === "under18");
@@ -50,7 +52,7 @@ export function BirthdayForm({ hasSession }: { hasSession: boolean }) {
         <p className="m-0 type-body-lg text-muted-foreground">
           You need to be 18 or older to use OrbitUs. We haven’t saved your details.
         </p>
-        <Button asChild variant="outline" size="lg" className="w-fit">
+        <Button asChild variant="outline" size="lg" className="w-full">
           <Link href="/onboarding/birthday?state=empty">Back to start</Link>
         </Button>
       </AuthSplitShell>
@@ -59,9 +61,13 @@ export function BirthdayForm({ hasSession }: { hasSession: boolean }) {
 
   const dob = validateBirthDate(draft.dob);
   const placeTypedNotPicked = draft.place.trim().length > 0 && !draft.placeSelected;
-  const dobError = submitted ? dob.error : null;
-  const placeError =
-    submitted && placeTypedNotPicked ? "Pick a place from the list, or clear it to skip." : null;
+  // Show date problems as soon as the date is complete or the field is left, not only on submit.
+  const showDobError =
+    submitted || (draft.dob.trim().length > 0 && (dobTouched || dobComplete(draft.dob)));
+  const dobError = showDobError ? dob.error : null;
+  const placeError = placeTypedNotPicked
+    ? "Pick a place from the list, or clear it to skip."
+    : null;
   const ready = draft.name.trim().length > 0 && (dob.valid || dob.under18) && !placeTypedNotPicked;
 
   async function handleAgree() {
@@ -109,7 +115,7 @@ export function BirthdayForm({ hasSession }: { hasSession: boolean }) {
       step={1}
       timeLabel="Under a minute left"
       companion={{
-        pose: dobError || placeError ? "worried" : "reading",
+        pose: dobError || (submitted && placeError) ? "worried" : "reading",
         notes: [
           {
             title: "Why just your birthday?",
@@ -139,6 +145,7 @@ export function BirthdayForm({ hasSession }: { hasSession: boolean }) {
         unknownTimeLinkLabel="I only know roughly"
         dobError={dobError}
         placeError={placeError}
+        onDobBlur={() => setDobTouched(true)}
       />
 
       <section
@@ -157,7 +164,7 @@ export function BirthdayForm({ hasSession }: { hasSession: boolean }) {
           and usage stats stay off until you turn them on. Withdraw any time in You › Privacy.{" "}
           <Link
             href="/privacy#what-we-keep"
-            className="font-semibold text-primary underline underline-offset-3"
+            className="font-semibold whitespace-nowrap text-primary underline underline-offset-3"
           >
             What we keep
           </Link>

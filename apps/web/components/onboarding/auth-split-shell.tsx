@@ -79,7 +79,7 @@ export function AuthSplitShell({
       </HeroSky>
 
       <div className="flex min-h-screen min-w-0 flex-col px-6 py-8 lg:px-14 lg:py-10">
-        <div className="flex items-center justify-between lg:justify-end">
+        <div className="flex min-h-11 items-center justify-between lg:justify-end">
           <Link href="/welcome" className="inline-flex items-center no-underline lg:hidden">
             <OrbitLogo size="sm" />
           </Link>

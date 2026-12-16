@@ -44,3 +44,21 @@ export function time24hToLabel(value: string | null | undefined): string {
   const hour = h % 12 === 0 ? 12 : h % 12;
   return `${String(hour).padStart(2, "0")}:${String(m).padStart(2, "0")} ${meridiem}`;
 }
+
+/**
+ * Keeps a typed date as "DD / MM / YYYY": digits only, slashes added as you type.
+ * "29021997" and "11-04-1997" both become "29 / 02 / 1997". Backspace over a slash
+ * removes the digit before it.
+ */
+export function formatDobInput(next: string, prev: string): string {
+  let digits = next.replace(/\D/g, "").slice(0, 8);
+  const prevDigits = prev.replace(/\D/g, "");
+  if (next.length < prev.length && digits === prevDigits) digits = digits.slice(0, -1);
+  const parts = [digits.slice(0, 2), digits.slice(2, 4), digits.slice(4)].filter(Boolean);
+  return parts.join(" / ");
+}
+
+/** True once all eight digits of a date are typed. */
+export function dobComplete(dob: string): boolean {
+  return dob.replace(/\D/g, "").length === 8;
+}

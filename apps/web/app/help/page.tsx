@@ -52,6 +52,20 @@ export default function HelpPage() {
         </p>
       </Section>
 
+      <Section title="Where do the place names come from?">
+        <p className="m-0">
+          Towns and cities come from{" "}
+          <a href="https://www.geonames.org/" rel="noopener noreferrer">
+            GeoNames
+          </a>
+          , used under the{" "}
+          <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">
+            CC BY 4.0
+          </a>{" "}
+          licence. If your town isn’t listed, pick the nearest one.
+        </p>
+      </Section>
+
       <Section title="Something else">
         <p className="m-0">
           Write to <Contact />. We reply within 2 working days.

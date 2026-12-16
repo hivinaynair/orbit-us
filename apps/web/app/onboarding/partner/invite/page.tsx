@@ -14,9 +14,10 @@ import { SuryaChandra } from "@repo/ui/surya-chandra";
 import { ChevronLeft, Copy, Info, Share, User } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { OnboardingShell } from "@/components/onboarding/onboarding-shell";
-import { MOCK_INVITE_CODE, useOnboarding } from "@/lib/mock-onboarding";
+import { useOnboarding } from "@/lib/mock-onboarding";
+import { myInvite, newInvite } from "./actions";
 
 function InviteContent() {
   const router = useRouter();
@@ -26,16 +27,43 @@ function InviteContent() {
   const [waiting, setWaiting] = useState(searchParams.get("state") === "waiting");
   const [soloModalOpen, setSoloModalOpen] = useState(searchParams.get("confirm") === "solo");
   const [copiedType, setCopiedType] = useState<"link" | "code" | null>(null);
-  const [inviteCode, setInviteCode] = useState(MOCK_INVITE_CODE);
-  const [reminderSent, setReminderSent] = useState(false);
+  const [inviteCode, setInviteCode] = useState<string | null>(null);
+  const [codeError, setCodeError] = useState(false);
+  const [newCodeBusy, setNewCodeBusy] = useState(false);
 
-  const partnerName = partnerBirth.name.trim() || "Arjun";
+  const partnerName = partnerBirth.name.trim() || "your partner";
+
+  useEffect(() => {
+    myInvite()
+      .then((res) => setInviteCode(res.code))
+      .catch(() => setCodeError(true));
+  }, []);
+
+  const joinLink = inviteCode
+    ? `${window.location.origin}/join?code=${encodeURIComponent(inviteCode)}`
+    : "";
+  const shareText = `Join me on OrbitUs so we can see our match. Use code ${inviteCode ?? ""} or open ${joinLink}`;
+
+  function shareOnWhatsApp() {
+    if (!inviteCode) return;
+    window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank", "noopener");
+    setWaiting(true);
+  }
+
+  async function freshCode() {
+    setNewCodeBusy(true);
+    try {
+      const res = await newInvite();
+      setInviteCode(res.code);
+    } catch {
+      setCodeError(true);
+    }
+    setNewCodeBusy(false);
+  }
 
   function handleCopy(type: "link" | "code") {
-    const text =
-      type === "code"
-        ? inviteCode
-        : `https://orbitus.app/join?code=${encodeURIComponent(inviteCode)}`;
+    if (!inviteCode) return;
+    const text = type === "code" ? inviteCode : joinLink;
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText(text).catch(() => {});
     }
@@ -59,7 +87,8 @@ function InviteContent() {
                 Invite sent
               </h1>
               <p className="m-0 type-body-lg text-muted-foreground">
-                Sent on WhatsApp 2 hours ago. We’ll let you know the moment {partnerName} joins.
+                Your code is {inviteCode ?? "on its way"}. We’ll let you know the moment{" "}
+                {partnerName} joins.
               </p>
             </div>
           </div>
@@ -82,10 +111,10 @@ function InviteContent() {
             <Button size="lg" onClick={() => router.push("/today")}>
               Go to Today
             </Button>
-            <Button variant="outline" size="lg" onClick={() => setReminderSent(true)}>
-              {reminderSent ? "Reminder sent" : "Send a reminder"}
+            <Button variant="outline" size="lg" disabled={!inviteCode} onClick={shareOnWhatsApp}>
+              Send it again
             </Button>
-            <Button variant="ghost" size="lg" onClick={() => setInviteCode("MRA-9P4")}>
+            <Button variant="ghost" size="lg" disabled={newCodeBusy} onClick={freshCode}>
               New code
             </Button>
           </div>
@@ -118,8 +147,11 @@ function InviteContent() {
       <HeroSky className="h-55 rounded-xl">
         <div className="flex flex-col items-start gap-1.5 px-8 py-7">
           <span className="text-sm font-semibold text-card-foreground">Your invite code</span>
-          <span className="font-display text-5xl leading-16 font-semibold tracking-widest text-card-foreground">
-            {inviteCode}
+          <span
+            aria-live="polite"
+            className="font-display text-5xl leading-16 font-semibold tracking-widest text-card-foreground"
+          >
+            {inviteCode ?? (codeError ? "Try again" : "······")}
           </span>
           <span className="type-meta text-muted-foreground">
             Works for 7 days. One partner only.
@@ -127,32 +159,43 @@ function InviteContent() {
         </div>
       </HeroSky>
 
-      <div className="flex flex-wrap gap-2">
-        <Button size="lg" onClick={() => setWaiting(true)}>
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+        <Button
+          size="lg"
+          disabled={!inviteCode}
+          onClick={shareOnWhatsApp}
+          className="col-span-2 bg-[#1F7A4D] text-white hover:bg-[#1a6942] disabled:bg-[#1F7A4D]/45 disabled:text-white"
+        >
           <Share className="size-4.5" aria-hidden="true" />
           Share on WhatsApp
         </Button>
-        <Button variant="outline" size="lg" onClick={() => handleCopy("link")}>
+        <Button
+          variant="outline"
+          size="lg"
+          disabled={!inviteCode}
+          onClick={() => handleCopy("link")}
+        >
           <Copy className="size-4.5" aria-hidden="true" />
           {copiedType === "link" ? "Link copied" : "Copy link"}
         </Button>
-        <Button variant="ghost" size="lg" onClick={() => handleCopy("code")}>
+        <Button variant="ghost" size="lg" disabled={!inviteCode} onClick={() => handleCopy("code")}>
           {copiedType === "code" ? "Code copied" : "Copy code"}
         </Button>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 pt-2">
+      <div className="grid grid-cols-2 items-center gap-3 pt-2 sm:flex sm:flex-wrap">
         <Link
           href="/onboarding/partner"
-          className="inline-flex items-center gap-1.5 font-semibold text-muted-foreground no-underline hover:text-foreground"
+          className="inline-flex justify-self-start items-center gap-1.5 font-semibold text-muted-foreground no-underline hover:text-foreground"
         >
           <ChevronLeft className="size-4 shrink-0" aria-hidden="true" />
           Back
         </Link>
-        <span className="flex-1" />
+        <span className="hidden flex-1 sm:block" />
         <Button
           variant="outline"
           size="lg"
+          className="col-span-2 row-start-1 sm:col-auto sm:row-auto"
           onClick={() => router.push("/onboarding/partner/details")}
         >
           Add their details myself

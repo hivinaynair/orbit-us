@@ -13,7 +13,7 @@ import { and, eq } from "drizzle-orm";
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { requireAccount, requireSession } from "@/lib/auth/session";
-import { dobToIso, timeTo24h } from "@/lib/onboarding/format";
+import { dobToIso, isoToDob, timeTo24h } from "@/lib/onboarding/format";
 import { findPlace } from "@/lib/onboarding/place-lookup";
 import { APPROX_TIME_OPTIONS, validateBirthDate } from "@/lib/onboarding/places";
 
@@ -112,6 +112,25 @@ export async function saveBirthday(
         rows.map((row) => ({ ...row, userId: me.id, noticeVersion: CONSENT_NOTICE_VERSION })),
       );
   });
+  return { ok: true };
+}
+
+/** "Sharpen your reading": add or change birth time and place, keeping name and date. */
+export async function sharpenBirth(input: {
+  time: string;
+  approxTimeLabel: string | null;
+  placeId: string | null;
+}): Promise<Result> {
+  const { user: me } = await requireSession();
+  const [row] = await db.select().from(profile).where(eq(profile.userId, me.id));
+  if (!row?.birthDate) return { ok: false, error: "Add your birthday first." };
+  const parsed = parseBirth({
+    name: row.firstName ?? "",
+    dob: isoToDob(row.birthDate),
+    ...input,
+  });
+  if ("error" in parsed) return { ok: false, error: parsed.error };
+  await db.update(profile).set(parsed.values).where(eq(profile.userId, me.id));
   return { ok: true };
 }
 
