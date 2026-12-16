@@ -1,15 +1,29 @@
-"use client";
-
+import { db } from "@repo/db";
+import { profile } from "@repo/db/schema";
 import { Button } from "@repo/ui/button";
 import { Card } from "@repo/ui/card";
 import { SuryaChandra } from "@repo/ui/surya-chandra";
+import { eq } from "drizzle-orm";
 import Link from "next/link";
-import { useOnboarding } from "@/lib/mock-onboarding";
+import { redirect } from "next/navigation";
+import { requireAccount } from "@/lib/auth/session";
+import { linkedPartnerId } from "@/lib/invites";
+import { personFromRow, quickMatch } from "@/lib/onboarding/quick-match";
 
-export default function LinkedPage() {
-  const { userBirth, partnerBirth } = useOnboarding();
-  const userName = userBirth.name.trim() || "Meera";
-  const partnerName = partnerBirth.name.trim() || "Arjun";
+const R = 31;
+const CIRC = 2 * Math.PI * R;
+
+export default async function LinkedPage() {
+  const { user } = await requireAccount();
+  const partnerId = await linkedPartnerId(user.id);
+  if (!partnerId) redirect("/today");
+  const [me] = await db.select().from(profile).where(eq(profile.userId, user.id));
+  const [them] = await db.select().from(profile).where(eq(profile.userId, partnerId));
+  const a = me ? personFromRow({ ...me, name: me.firstName }) : null;
+  const b = them ? personFromRow({ ...them, name: them.firstName }) : null;
+  const match = a && b ? quickMatch(a, b) : null;
+  const userName = me?.firstName?.trim() || "You";
+  const partnerName = them?.firstName?.trim() || "your partner";
 
   return (
     <div className="flex min-h-180 flex-col items-center justify-center gap-5 text-center animate-surface-enter">
@@ -35,57 +49,62 @@ export default function LinkedPage() {
 
       <h1 className="m-0 font-display type-display text-foreground">You’re in orbit together</h1>
       <p className="m-0 text-lg text-muted-foreground">
-        {userName} and {partnerName} are linked. Your first match is ready.
+        {userName} and {partnerName} are linked.
+        {match ? " Your first match is ready." : ""}
       </p>
 
-      <Card className="p-5 shadow-none">
-        <div className="flex items-center gap-4">
-          <svg
-            width="72"
-            height="72"
-            viewBox="0 0 72 72"
-            role="img"
-            aria-label="25 of 36"
-            className="shrink-0"
-          >
-            <circle
-              cx="36"
-              cy="36"
-              r="31"
-              fill="none"
-              strokeWidth="8"
-              className="stroke-secondary"
-            />
-            <circle
-              cx="36"
-              cy="36"
-              r="31"
-              fill="none"
-              strokeWidth="8"
-              strokeLinecap="round"
-              strokeDasharray="194.8"
-              strokeDashoffset="59.5"
-              transform="rotate(-90 36 36)"
-              className="stroke-primary"
-            />
-            <text
-              x="36"
-              y="46.1"
-              textAnchor="middle"
-              className="fill-foreground font-numeral text-3xl"
+      {match ? (
+        <Card className="p-5 shadow-none">
+          <div className="flex items-center gap-4">
+            <svg
+              width="72"
+              height="72"
+              viewBox="0 0 72 72"
+              role="img"
+              aria-label={`${match.score} of ${match.total}`}
+              className="shrink-0"
             >
-              25
-            </text>
-          </svg>
-          <div className="flex flex-col text-left">
-            <span className="text-lg font-semibold text-foreground">25 of 36 gunas</span>
-            <span className="text-muted-foreground">A good match. Strong in temperament.</span>
+              <circle
+                cx="36"
+                cy="36"
+                r={R}
+                fill="none"
+                strokeWidth="8"
+                className="stroke-secondary"
+              />
+              <circle
+                cx="36"
+                cy="36"
+                r={R}
+                fill="none"
+                strokeWidth="8"
+                strokeLinecap="round"
+                strokeDasharray={CIRC.toFixed(1)}
+                strokeDashoffset={(CIRC * (1 - match.score / match.total)).toFixed(1)}
+                transform="rotate(-90 36 36)"
+                className="stroke-primary"
+              />
+              <text
+                x="36"
+                y="46.1"
+                textAnchor="middle"
+                className="fill-foreground font-numeral text-3xl"
+              >
+                {match.score}
+              </text>
+            </svg>
+            <div className="flex flex-col text-left">
+              <span className="text-lg font-semibold text-foreground">
+                {match.score} of {match.total} gunas
+              </span>
+              <span className="text-muted-foreground">{match.headline}.</span>
+            </div>
           </div>
-        </div>
-      </Card>
+        </Card>
+      ) : null}
 
       <Button asChild size="lg">
-        <Link href="/today">See our match</Link>
+        <Link href="/today">{match ? "See our match" : "Go to today"}</Link>
       </Button>
     </div>
   );

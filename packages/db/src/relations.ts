@@ -9,10 +9,14 @@ export const relations = defineRelations(schema, (r) => ({
     profile: r.one.profile(),
     guestPartner: r.one.guestPartner(),
     consentEvents: r.many.consentEvent(),
+    invites: r.many.invite({ from: r.user.id, to: r.invite.inviterUserId }),
   },
   session: { user: r.one.user({ from: r.session.userId, to: r.user.id }) },
   account: { user: r.one.user({ from: r.account.userId, to: r.user.id }) },
   profile: { user: r.one.user({ from: r.profile.userId, to: r.user.id }) },
   guestPartner: { owner: r.one.user({ from: r.guestPartner.ownerUserId, to: r.user.id }) },
   consentEvent: { user: r.one.user({ from: r.consentEvent.userId, to: r.user.id }) },
+  invite: {
+    inviter: r.one.user({ from: r.invite.inviterUserId, to: r.user.id }),
+  },
 }));

@@ -50,6 +50,10 @@ export function WelcomeForm({
   phoneEnabled,
   mode = "page",
   returnTo = "/welcome",
+  title = "Save your reading",
+  description = "Sign in so your reading, your daily updates and your partner match stay with you.",
+  extra,
+  blocked = false,
 }: {
   googleEnabled: boolean;
   phoneEnabled: boolean;
@@ -57,6 +61,13 @@ export function WelcomeForm({
   mode?: "page" | "save";
   /** Where to go once signed in. */
   returnTo?: string;
+  /** Save-sheet heading and line under it. */
+  title?: string;
+  description?: string;
+  /** Rendered under the email field in the save sheet (e.g. a permission box). */
+  extra?: ReactNode;
+  /** Sign-in stays off until the sheet's own condition is met. */
+  blocked?: boolean;
 }) {
   const Shell = mode === "page" ? AuthSplitShell : SheetBody;
   const router = useRouter();
@@ -163,6 +174,7 @@ export function WelcomeForm({
   }
 
   async function handleSendCode() {
+    if (blocked) return;
     if (!canSend) {
       setStep("phone-error");
       return;
@@ -371,7 +383,13 @@ export function WelcomeForm({
               For your safety, wait 10 minutes before asking for a new code.
             </Notice>
             {googleEnabled ? (
-              <Button variant="outline" size="lg" className="w-full" onClick={signInWithGoogle}>
+              <Button
+                variant="outline"
+                size="lg"
+                className="w-full"
+                disabled={blocked}
+                onClick={signInWithGoogle}
+              >
                 <img
                   src="/logos/google-mark.svg"
                   alt=""
@@ -413,11 +431,9 @@ export function WelcomeForm({
       ) : (
         <>
           <DialogTitle className="m-0 font-display text-3xl leading-10 font-semibold tracking-tight text-foreground">
-            Save your reading
+            {title}
           </DialogTitle>
-          <p className="m-0 text-muted-foreground">
-            Sign in so your reading, your daily updates and your partner match stay with you.
-          </p>
+          <p className="m-0 text-muted-foreground">{description}</p>
         </>
       )}
 
@@ -512,10 +528,14 @@ export function WelcomeForm({
           <span id={hintId} className="type-meta text-muted-foreground">
             {method === "phone"
               ? "We’ll text you a 6-digit code."
-              : "We’ll email you a 6-digit code."}
+              : mode === "save"
+                ? "We’ll email a 6-digit code. Press Enter to send."
+                : "We’ll email you a 6-digit code."}
           </span>
         )}
       </div>
+
+      {extra}
 
       {step === "phone-sending" ? (
         <Button size="lg" className="w-full opacity-85" disabled aria-busy="true">
@@ -526,7 +546,7 @@ export function WelcomeForm({
           Sending code
         </Button>
       ) : (
-        <Button size="lg" className="w-full" onClick={handleSendCode}>
+        <Button size="lg" className="w-full" disabled={blocked} onClick={handleSendCode}>
           Send code
         </Button>
       )}
@@ -545,7 +565,13 @@ export function WelcomeForm({
             <span className="h-px flex-1 bg-border" />
           </div>
 
-          <Button variant="outline" size="lg" className="w-full" onClick={signInWithGoogle}>
+          <Button
+            variant="outline"
+            size="lg"
+            className="w-full"
+            disabled={blocked}
+            onClick={signInWithGoogle}
+          >
             <img src="/logos/google-mark.svg" alt="" width={18} height={18} aria-hidden="true" />
             Continue with Google
           </Button>
@@ -582,7 +608,7 @@ export function WelcomeForm({
         <Link href="/privacy" className="text-primary underline underline-offset-3">
           Privacy notice
         </Link>
-        .
+        .{mode === "save" ? " Your data is stored securely in Singapore and never sold." : null}
       </p>
     </Shell>
   );

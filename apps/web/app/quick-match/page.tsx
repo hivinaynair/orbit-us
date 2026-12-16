@@ -2,15 +2,21 @@
 
 import { Button } from "@repo/ui/button";
 import { Card } from "@repo/ui/card";
-import { Input } from "@repo/ui/input";
 import { cn } from "@repo/ui/lib/cn";
 import { OrbitLogo } from "@repo/ui/orbit-logo";
-import { SuryaChandra } from "@repo/ui/surya-chandra";
-import { Calendar, CheckCircle2, Clock, Heart, Lock, MapPin } from "lucide-react";
+import { CheckCircle2, Heart, Lock } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useId } from "react";
-import { type BirthDetails, type LensSelection, useOnboarding } from "@/lib/mock-onboarding";
+import { useState } from "react";
+import { BirthFields } from "@/components/onboarding/birth-fields";
+import {
+  type BirthDetails,
+  type LensSelection,
+  useOnboarding,
+  validateBirthDate,
+} from "@/lib/mock-onboarding";
+import { dobComplete } from "@/lib/onboarding/format";
+import { runQuickMatch } from "./actions";
 
 function PersonBirthCard({
   initial,
@@ -20,6 +26,7 @@ function PersonBirthCard({
   onChange,
   unknownLabel,
   namePlaceholder,
+  error,
 }: {
   initial: string;
   title: string;
@@ -28,12 +35,12 @@ function PersonBirthCard({
   onChange: (next: BirthDetails) => void;
   unknownLabel: string;
   namePlaceholder: string;
+  error: string | null;
 }) {
-  const baseId = useId();
-  const nameId = `${baseId}-name`;
-  const dobId = `${baseId}-dob`;
-  const timeId = `${baseId}-time`;
-  const placeId = `${baseId}-place`;
+  const [dobTouched, setDobTouched] = useState(false);
+  const dob = validateBirthDate(value.dob);
+  const showDob = value.dob.trim().length > 0 && (dobTouched || dobComplete(value.dob));
+  const placeUnpicked = value.place.trim().length > 0 && !value.placeSelected;
 
   return (
     <Card className="flex flex-1 flex-col gap-4.5 rounded-xl p-7">
@@ -49,86 +56,86 @@ function PersonBirthCard({
         <h2 className="m-0 font-display type-title-3 text-foreground">{title}</h2>
       </div>
 
-      <label htmlFor={nameId} className="flex flex-col gap-1.5">
-        <span className="text-sm leading-5 font-semibold text-foreground">
-          First name or nickname
+      <BirthFields
+        value={value}
+        onChange={onChange}
+        nameLabel="First name or nickname"
+        namePlaceholder={namePlaceholder}
+        timeHint=""
+        timePlaceholder="Optional"
+        unknownTimeLinkLabel={unknownLabel}
+        placeLabel="City of birth"
+        dobError={showDob ? dob.error : null}
+        onDobBlur={() => setDobTouched(true)}
+        placeError={placeUnpicked ? "Pick the city from the list, or clear it." : null}
+      />
+
+      {error ? (
+        <span role="alert" className="type-meta text-destructive">
+          {error}
         </span>
-        <Input
-          id={nameId}
-          value={value.name}
-          placeholder={namePlaceholder}
-          onChange={(e) => onChange({ ...value, name: e.target.value })}
-        />
-      </label>
-
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-        <label htmlFor={dobId} className="flex flex-col gap-1.5">
-          <span className="text-sm leading-5 font-semibold text-foreground">Date of birth</span>
-          <span className="relative block">
-            <Calendar
-              className="pointer-events-none absolute top-3.5 left-3.5 size-5 text-muted-foreground"
-              aria-hidden="true"
-            />
-            <Input
-              id={dobId}
-              value={value.dob}
-              placeholder="DD / MM / YYYY"
-              onChange={(e) => onChange({ ...value, dob: e.target.value })}
-              className="pl-11"
-            />
-          </span>
-        </label>
-
-        <label htmlFor={timeId} className="flex flex-col gap-1.5">
-          <span className="text-sm leading-5 font-semibold text-foreground">Time of birth</span>
-          <span className="relative block">
-            <Clock
-              className="pointer-events-none absolute top-3.5 left-3.5 size-5 text-muted-foreground"
-              aria-hidden="true"
-            />
-            <Input
-              id={timeId}
-              value={value.time}
-              placeholder="Optional"
-              onChange={(e) => onChange({ ...value, time: e.target.value })}
-              className="pl-11"
-            />
-          </span>
-        </label>
-      </div>
-
-      <button
-        type="button"
-        onClick={() => onChange({ ...value, time: "", approxTimeLabel: "Unknown" })}
-        className="-mt-2 cursor-pointer self-end text-sm font-semibold text-primary hover:underline"
-      >
-        {unknownLabel}
-      </button>
-
-      <label htmlFor={placeId} className="flex flex-col gap-1.5">
-        <span className="text-sm leading-5 font-semibold text-foreground">City of birth</span>
-        <span className="relative block">
-          <MapPin
-            className="pointer-events-none absolute top-3.5 left-3.5 size-5 text-muted-foreground"
-            aria-hidden="true"
-          />
-          <Input
-            id={placeId}
-            value={value.place}
-            placeholder="Start typing a town or city"
-            onChange={(e) => onChange({ ...value, place: e.target.value })}
-            className="pl-11"
-          />
-        </span>
-      </label>
+      ) : null}
     </Card>
   );
 }
 
 export default function QuickCheckPage() {
   const router = useRouter();
-  const { quickYou, setQuickYou, quickThem, setQuickThem, quickLenses, setQuickLenses } =
-    useOnboarding();
+  const {
+    quickYou,
+    setQuickYou,
+    quickThem,
+    setQuickThem,
+    quickLenses,
+    setQuickLenses,
+    setQuickResult,
+  } = useOnboarding();
+  const [checking, setChecking] = useState(false);
+  const [errors, setErrors] = useState<{ you: string | null; them: string | null }>({
+    you: null,
+    them: null,
+  });
+  const [failed, setFailed] = useState(false);
+
+  const youDob = validateBirthDate(quickYou.dob);
+  const themDob = validateBirthDate(quickThem.dob);
+  const ready =
+    quickYou.name.trim().length > 0 &&
+    quickThem.name.trim().length > 0 &&
+    youDob.valid &&
+    themDob.valid &&
+    !(quickYou.place.trim() && !quickYou.placeSelected) &&
+    !(quickThem.place.trim() && !quickThem.placeSelected);
+
+  function person(p: BirthDetails) {
+    return {
+      name: p.name,
+      dob: p.dob,
+      time: p.time,
+      approxTimeLabel: p.approxTimeLabel,
+      place: p.placeSelected ? p.place : "",
+      placeId: p.placeSelected ? p.placeId : null,
+    };
+  }
+
+  async function handleSee() {
+    setChecking(true);
+    setFailed(false);
+    try {
+      const res = await runQuickMatch(person(quickYou), person(quickThem));
+      if (!res.ok) {
+        setErrors({ you: res.you, them: res.them });
+        setChecking(false);
+        return;
+      }
+      setErrors({ you: null, them: null });
+      setQuickResult(res.result);
+      router.push("/quick-match/result");
+    } catch {
+      setFailed(true);
+      setChecking(false);
+    }
+  }
 
   function toggleLens(key: keyof LensSelection) {
     setQuickLenses({ ...quickLenses, [key]: !quickLenses[key] });
@@ -163,7 +170,14 @@ export default function QuickCheckPage() {
           </div>
 
           <div className="hidden shrink-0 md:block">
-            <SuryaChandra pose="together" variant="day" width={208} height={130} />
+            {/* A softer halo than the shared art: the board keeps this corner quiet. */}
+            <img
+              src="/illustrations/surya-chandra-soft-day.svg"
+              alt=""
+              width={208}
+              height={130}
+              className="block h-auto max-w-full select-none"
+            />
           </div>
         </div>
 
@@ -176,6 +190,7 @@ export default function QuickCheckPage() {
             onChange={setQuickYou}
             unknownLabel="I don’t know my birth time"
             namePlaceholder="Meera"
+            error={errors.you}
           />
           <PersonBirthCard
             initial="A"
@@ -185,6 +200,7 @@ export default function QuickCheckPage() {
             onChange={setQuickThem}
             unknownLabel="They don’t know their birth time"
             namePlaceholder="Arjun"
+            error={errors.them}
           />
         </div>
 
@@ -238,13 +254,22 @@ export default function QuickCheckPage() {
             </button>
           </div>
 
-          <Button
-            size="lg"
-            className="h-13 px-7"
-            onClick={() => router.push("/quick-match/result")}
-          >
-            See our match
-          </Button>
+          <div className="flex flex-col items-end gap-1.5">
+            <Button
+              size="lg"
+              className="h-13 px-7"
+              disabled={!ready || checking}
+              aria-busy={checking || undefined}
+              onClick={handleSee}
+            >
+              {checking ? "Working it out" : "See our match"}
+            </Button>
+            {failed ? (
+              <span role="alert" className="type-meta text-destructive">
+                We couldn’t work it out. Check your connection and try again.
+              </span>
+            ) : null}
+          </div>
         </div>
 
         <p className="m-0 flex items-center gap-2 type-meta text-muted-foreground">

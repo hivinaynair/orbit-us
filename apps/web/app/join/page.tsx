@@ -7,50 +7,33 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { AuthSplitShell } from "@/components/onboarding/auth-split-shell";
-import { MOCK_INVITE_CODE } from "@/lib/mock-onboarding";
+import { lookupInvite } from "./actions";
 
-type JoinState = "idle" | "checking" | "invalid" | "expired" | "taken";
+type JoinState = "idle" | "checking" | "error";
 
 function JoinContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const paramState = searchParams.get("state") as JoinState | null;
+  const [code, setCode] = useState(() => searchParams.get("code")?.toUpperCase() ?? "");
+  const [state, setState] = useState<JoinState>("idle");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const hasError = state === "error";
 
-  const [code, setCode] = useState(() => {
-    if (paramState === "invalid") return "MRA-7K3";
-    return MOCK_INVITE_CODE;
-  });
-  const [state, setState] = useState<JoinState>(paramState ?? "idle");
-
-  const hasError = state === "invalid" || state === "expired" || state === "taken";
-  const errorMessage =
-    state === "expired"
-      ? "This code expired on 1 Dec. Ask Meera to send a new one."
-      : state === "taken"
-        ? "Meera is already linked with someone. If that’s wrong, they can unlink in You › Partner."
-        : state === "invalid"
-          ? "We can’t find that code. Check the letters, or ask for a fresh one."
-          : null;
-
-  function handleJoin() {
+  async function handleJoin() {
     const normalized = code.trim().toUpperCase();
     if (!normalized) return;
     setState("checking");
-    window.setTimeout(() => {
-      if (normalized === MOCK_INVITE_CODE || normalized === "ORBIT7") {
-        router.push("/join/consent");
+    try {
+      const res = await lookupInvite(normalized);
+      if (res.ok) {
+        router.push(`/join/consent?code=${encodeURIComponent(res.code)}`);
         return;
       }
-      if (normalized === "EXPIRE") {
-        setState("expired");
-        return;
-      }
-      if (normalized === "LINKED") {
-        setState("taken");
-        return;
-      }
-      setState("invalid");
-    }, 550);
+      setErrorMessage(res.message);
+    } catch {
+      setErrorMessage("We couldn’t check the code. Check your connection and try again.");
+    }
+    setState("error");
   }
 
   return (
@@ -74,10 +57,17 @@ function JoinContent() {
         value={code}
         aria-label="Invite code"
         placeholder="ABC-123"
+        maxLength={8}
+        autoComplete="off"
+        autoCapitalize="characters"
+        spellCheck={false}
         aria-invalid={hasError ? true : undefined}
         onChange={(e) => {
           setCode(e.target.value.toUpperCase());
-          if (state !== "idle") setState("idle");
+          if (state !== "idle") {
+            setState("idle");
+            setErrorMessage(null);
+          }
         }}
         onKeyDown={(e) => {
           if (e.key === "Enter") {
@@ -86,7 +76,7 @@ function JoinContent() {
           }
         }}
         className={cn(
-          "h-18 rounded-md bg-card text-center font-display text-3xl font-semibold tracking-widest text-foreground uppercase focus-visible:outline-none",
+          "h-18 rounded-md bg-card text-center font-display text-3xl font-semibold tracking-[0.3em] text-foreground uppercase indent-[0.3em] focus-visible:outline-none",
           hasError ? "border-2 border-destructive" : "border-2 border-ring",
         )}
       />
@@ -109,7 +99,7 @@ function JoinContent() {
         <Button
           size="lg"
           className="w-full"
-          disabled={hasError || code.trim().length < 4}
+          disabled={hasError || code.replace(/[^A-Za-z0-9]/g, "").length < 6}
           onClick={handleJoin}
         >
           Join

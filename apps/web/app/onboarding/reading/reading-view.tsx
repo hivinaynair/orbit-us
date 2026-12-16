@@ -3,14 +3,24 @@
 import { Badge } from "@repo/ui/badge";
 import { Button } from "@repo/ui/button";
 import { Card } from "@repo/ui/card";
-import { Dialog, DialogContent } from "@repo/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@repo/ui/dialog";
 import { usePrefersReducedMotion } from "@repo/ui/motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { preload } from "react-dom";
+import { sharpenBirth } from "@/app/onboarding/actions";
 import { WelcomeForm } from "@/app/welcome/welcome-form";
+import { BirthFields } from "@/components/onboarding/birth-fields";
 import { OnboardingShell } from "@/components/onboarding/onboarding-shell";
+import { type BirthDetails, EMPTY_BIRTH } from "@/lib/mock-onboarding";
 import type { Reading } from "@/lib/onboarding/reading";
 
 /** "1997-04-11" -> "11 April 1997". */
@@ -36,11 +46,13 @@ const MANGLIK_LABEL = {
 
 export function ReadingView({
   reading,
+  birth,
   isAnonymous,
   googleEnabled,
   phoneEnabled,
 }: {
   reading: Reading;
+  birth: BirthDetails | null;
   isAnonymous: boolean;
   googleEnabled: boolean;
   phoneEnabled: boolean;
@@ -54,6 +66,37 @@ export function ReadingView({
   const [saveTo, setSaveTo] = useState<string | null>(
     searchParams.get("save") && isAnonymous ? "/onboarding/partner" : null,
   );
+
+  // Fetch the companion art while the chart is computing so the card isn't empty after.
+  preload("/illustrations/surya-chandra-reading-night.svg", { as: "image" });
+
+  const [sharpenOpen, setSharpenOpen] = useState(false);
+  // "No idea at all" isn't worth showing back in a box that asks for the time.
+  const [sharpenDraft, setSharpenDraft] = useState<BirthDetails>(() =>
+    birth && birth.approxTimeLabel === "No idea at all"
+      ? { ...birth, approxTimeLabel: null }
+      : (birth ?? EMPTY_BIRTH),
+  );
+  const [sharpenSaving, setSharpenSaving] = useState(false);
+  const [sharpenError, setSharpenError] = useState<string | null>(null);
+  const sharpenPlaceUnpicked = sharpenDraft.place.trim().length > 0 && !sharpenDraft.placeSelected;
+
+  async function handleSharpen() {
+    setSharpenSaving(true);
+    setSharpenError(null);
+    const result = await sharpenBirth({
+      time: sharpenDraft.time,
+      approxTimeLabel: sharpenDraft.approxTimeLabel,
+      placeId: sharpenDraft.placeSelected ? sharpenDraft.placeId : null,
+    });
+    setSharpenSaving(false);
+    if (!result.ok) {
+      setSharpenError(result.error);
+      return;
+    }
+    setSharpenOpen(false);
+    router.refresh();
+  }
 
   useEffect(() => {
     if (!computing || searchParams.get("state") === "computing") return;
@@ -111,11 +154,11 @@ export function ReadingView({
       step={2}
       timeLabel="Your chart is ready"
       companion={{
-        pose: "together",
+        pose: "reading",
         notes: [
           {
             title: "Made from your birthday",
-            body: "Your date gives your Moon sign. Your birth time narrows it to one nakshatra and, with the place, adds your Lagna.",
+            body: "Your date gives your Moon sign. Your birth time narrows it to one nakshatra and adds your Lagna.",
           },
           {
             title: "New every morning",
@@ -125,7 +168,7 @@ export function ReadingView({
       }}
     >
       <Badge variant="secondary" className="w-fit">
-        From your chart
+        From your charts today
       </Badge>
       <h1 className="m-0 font-display text-4xl leading-11 font-semibold tracking-tight text-foreground">
         {reading.firstName ? `${reading.firstName}, your` : "Your"} Moon is in {joinOr(moon)}
@@ -152,9 +195,9 @@ export function ReadingView({
           <span className="type-meta text-muted-foreground">
             {reading.pada
               ? `Pada ${reading.pada}`
-              : reading.exact
-                ? ""
-                : "Add your birth time to narrow it"}
+              : !reading.exact && naks.length === 1
+                ? "Pada needs an exact time"
+                : ""}
           </span>
         </Card>
         {reading.lagna ? (
@@ -172,15 +215,16 @@ export function ReadingView({
       </div>
 
       {!reading.exact || !reading.lagna ? (
-        <Link
-          href="/onboarding/birthday"
-          className="inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-semibold text-primary no-underline hover:underline"
+        <button
+          type="button"
+          onClick={() => setSharpenOpen(true)}
+          className="inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 text-sm font-semibold text-primary hover:underline"
         >
           {reading.exact
             ? "Add your birth place for your Lagna"
             : "Add your birth time for a sharper reading"}
           <ArrowRight className="size-4" aria-hidden="true" />
-        </Link>
+        </button>
       ) : null}
       {reading.tzAssumed && reading.exact ? (
         <p className="m-0 type-meta text-muted-foreground">
@@ -197,6 +241,48 @@ export function ReadingView({
           Continue
         </Button>
       </div>
+
+      <Dialog open={sharpenOpen} onOpenChange={setSharpenOpen}>
+        <DialogContent className="max-w-115">
+          <DialogHeader>
+            <DialogTitle>Sharpen your reading</DialogTitle>
+            <DialogDescription>
+              Time and place settle your nakshatra and add your Lagna. Your reading updates straight
+              away.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex flex-col gap-5 pt-4">
+            <BirthFields
+              variant="timePlace"
+              value={sharpenDraft}
+              onChange={setSharpenDraft}
+              nameLabel="Your first name"
+              timeHint="From your birth certificate if you have it."
+              unknownTimeLinkLabel="I only know roughly"
+              placeError={
+                sharpenPlaceUnpicked ? "Pick a place from the list, or clear it to skip." : null
+              }
+            />
+            {sharpenError ? (
+              <span role="alert" className="type-meta text-destructive">
+                {sharpenError}
+              </span>
+            ) : null}
+          </div>
+          <DialogFooter>
+            <Button variant="ghost" onClick={() => setSharpenOpen(false)}>
+              Not now
+            </Button>
+            <Button
+              disabled={sharpenSaving || sharpenPlaceUnpicked}
+              aria-busy={sharpenSaving || undefined}
+              onClick={handleSharpen}
+            >
+              Update my reading
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={saveTo !== null} onOpenChange={(open) => !open && setSaveTo(null)}>
         <DialogContent className="max-w-120">

@@ -15,6 +15,7 @@ import { AlertTriangle, Calendar, Clock, MapPin, Minus, Plus, RotateCw } from "l
 import { useEffect, useId, useState } from "react";
 import { birthTimeHints, searchBirthPlaces } from "@/app/onboarding/place-actions";
 import { APPROX_TIME_OPTIONS, type BirthDetails } from "@/lib/mock-onboarding";
+import { formatDobInput } from "@/lib/onboarding/format";
 import type { PlaceHit } from "@/lib/onboarding/place-lookup";
 
 export interface BirthFieldsProps {
@@ -30,11 +31,15 @@ export interface BirthFieldsProps {
   timePlaceholder?: string;
   dobError?: string | null;
   placeError?: string | null;
+  onDobBlur?: () => void;
   forcePlaceState?: "normal" | "search" | "none" | "offline";
   initialDialogOpen?: boolean;
   onRetryOffline?: () => void;
-  /** "birthday": name + date first, time and place behind an optional expander. */
-  variant?: "full" | "birthday";
+  /**
+   * "birthday": name + date first, time and place behind an optional expander.
+   * "timePlace": only time and place, for sharpening a saved reading.
+   */
+  variant?: "full" | "birthday" | "timePlace";
 }
 
 /** Reusable birth details fields with city search dropdown and approximate-time dialog. */
@@ -51,6 +56,7 @@ export function BirthFields({
   timePlaceholder = "e.g. 06:40 AM",
   dobError,
   placeError,
+  onDobBlur,
   forcePlaceState = "normal",
   initialDialogOpen = false,
   onRetryOffline,
@@ -141,8 +147,11 @@ export function BirthFields({
           id={dobId}
           value={value.dob}
           placeholder={dobPlaceholder}
+          inputMode="numeric"
+          autoComplete="bday"
           aria-invalid={dobError ? true : undefined}
-          onChange={(e) => onChange({ ...value, dob: e.target.value })}
+          onBlur={onDobBlur}
+          onChange={(e) => onChange({ ...value, dob: formatDobInput(e.target.value, value.dob) })}
           className="pl-11"
         />
       </span>
@@ -173,9 +182,11 @@ export function BirthFields({
           className="pl-11"
         />
       </span>
-      <span className="type-meta text-muted-foreground">
-        {approxOption ? "Approximate. Type a time to replace it." : timeHint}
-      </span>
+      {approxOption || timeHint ? (
+        <span className="type-meta text-muted-foreground">
+          {approxOption ? "Approximate. Type a time to replace it." : timeHint}
+        </span>
+      ) : null}
     </label>
   );
   const roughLink = (
@@ -217,7 +228,7 @@ export function BirthFields({
             className={cn("pl-11", showDropdown && "border-2 border-ring")}
           />
         </span>
-        {placeError && !showDropdown ? (
+        {placeError && !showDropdown && !placeFocused ? (
           <span role="alert" className="type-meta text-destructive">
             {placeError}
           </span>
@@ -294,7 +305,7 @@ export function BirthFields({
               ))}
               <div className="px-3.5 py-2 type-meta text-muted-foreground">
                 Old names and Hindi spellings work too, like Cochin or <span lang="hi">कोच्चि</span>.
-                Not listed? Pick the nearest town. Place data © GeoNames, CC BY 4.0.
+                Not listed? Pick the nearest city.
               </div>
             </>
           )}
@@ -323,7 +334,20 @@ export function BirthFields({
 
   return (
     <>
-      {variant === "birthday" ? (
+      {variant === "timePlace" ? (
+        <>
+          {timeField}
+          {timeNoteBox}
+          {placeField}
+          <button
+            type="button"
+            onClick={() => setDialogOpen(true)}
+            className="cursor-pointer self-start text-sm font-semibold text-primary hover:underline"
+          >
+            {unknownTimeLinkLabel}
+          </button>
+        </>
+      ) : variant === "birthday" ? (
         <>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {nameField}
@@ -376,7 +400,7 @@ export function BirthFields({
       )}
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent showClose={false}>
+        <DialogContent showClose={false} className="max-w-140">
           <DialogHeader>
             <div className="flex items-center justify-between gap-4">
               <DialogTitle>Roughly when were you born?</DialogTitle>
@@ -392,9 +416,9 @@ export function BirthFields({
 
           <fieldset
             aria-label="Approximate birth time"
-            className="m-0 flex flex-col gap-2 border-0 p-0"
+            className="m-0 grid grid-cols-1 gap-2 border-0 p-0 sm:grid-cols-2"
           >
-            {APPROX_TIME_OPTIONS.map((option) => {
+            {APPROX_TIME_OPTIONS.map((option, index) => {
               const checked = selectedBand === option.label;
               return (
                 <button
@@ -403,7 +427,8 @@ export function BirthFields({
                   aria-pressed={checked}
                   onClick={() => setSelectedBand(option.label)}
                   className={cn(
-                    "pressable flex cursor-pointer items-center justify-between rounded-md bg-card px-4 py-3 text-left text-foreground",
+                    "pressable flex cursor-pointer items-center justify-between gap-3 rounded-md bg-card px-4 py-3 text-left text-foreground",
+                    index === APPROX_TIME_OPTIONS.length - 1 && "sm:col-span-2",
                     checked ? "border-2 border-primary" : "border border-border hover:bg-muted/40",
                   )}
                 >

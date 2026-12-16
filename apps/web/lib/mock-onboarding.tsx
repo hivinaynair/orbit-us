@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, type ReactNode, useContext, useState } from "react";
+import type { QuickMatchResult } from "./onboarding/quick-match";
 
 export type AppLanguage = "en" | "hi" | "hinglish";
 
@@ -31,36 +32,6 @@ export interface ConsentPreferences {
   usageStats: boolean;
 }
 
-export const MOCK_QUICK_RESULT = {
-  score: 25,
-  total: 36,
-  band: "A good match, strong in temperament",
-  summary:
-    "Higher than about 7 in 10 pairs; 18 is the usual bar. Bhakoot is the one area tradition flags, and many traditions cancel it for you two.",
-  cards: [
-    {
-      badge: "Tradition" as const,
-      badgeVariant: "vedic" as const,
-      title: "Where you click",
-      body: "Gana and Nadi score full marks: a similar temperament and, by tradition, good health together.",
-    },
-    {
-      badge: "Tradition" as const,
-      badgeVariant: "vedic" as const,
-      title: "Worth a talk",
-      body: "Bhakoot scores 0 here. Many astrologers set it aside when the Moon sign lords are friends, as yours are.",
-    },
-    {
-      badge: "Research-backed" as const,
-      badgeVariant: "health" as const,
-      title: "Scores aren’t destiny",
-      body: "How couples repair after a disagreement predicts more than any match score. That part is yours to practise.",
-    },
-  ],
-};
-
-export const MOCK_INVITE_CODE = "MRA-7K2";
-
 export interface OnboardingState {
   language: AppLanguage;
   setLanguage: (lang: AppLanguage) => void;
@@ -86,6 +57,8 @@ export interface OnboardingState {
   setQuickThem: (next: BirthDetails) => void;
   quickLenses: LensSelection;
   setQuickLenses: (next: LensSelection) => void;
+  quickResult: QuickMatchResult | null;
+  setQuickResult: (next: QuickMatchResult | null) => void;
 }
 
 export const EMPTY_BIRTH: BirthDetails = {
@@ -161,9 +134,10 @@ export function OnboardingProvider({
   const [quickThem, setQuickThem] = useState<BirthDetails>(EMPTY_BIRTH);
   const [quickLenses, setQuickLenses] = useState<LensSelection>({
     vedic: true,
-    western: true,
-    health: false,
+    western: false,
+    health: true,
   });
+  const [quickResult, setQuickResult] = useState<QuickMatchResult | null>(null);
 
   return (
     <OnboardingContext.Provider
@@ -192,6 +166,8 @@ export function OnboardingProvider({
         setQuickThem,
         quickLenses,
         setQuickLenses,
+        quickResult,
+        setQuickResult,
       }}
     >
       {children}

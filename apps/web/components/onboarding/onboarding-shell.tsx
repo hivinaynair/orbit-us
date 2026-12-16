@@ -58,12 +58,12 @@ export function OnboardingShell({
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <header className="grid h-18 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-border bg-background px-6 lg:px-8">
+      <header className="flex h-18 shrink-0 items-center justify-between gap-4 border-b border-border bg-background px-6 md:grid md:grid-cols-[1fr_auto_1fr] lg:px-8">
         <Link href="/welcome" className="inline-flex items-center justify-self-start no-underline">
           <OrbitLogo size="sm" />
         </Link>
 
-        <nav aria-label="Setup steps" className="hidden md:block">
+        <nav aria-label="Setup steps" className={cn("hidden", step !== "done" && "md:block")}>
           <ol className="m-0 flex list-none items-center gap-1 p-0">
             {STEPS.map((item, idx) => {
               const completed = numericStep > item.id;
@@ -122,7 +122,10 @@ export function OnboardingShell({
         </nav>
 
         <div className="flex items-center gap-4 justify-self-end">
-          <span className="hidden type-meta text-muted-foreground sm:inline">{timeLabel}</span>
+          <span className="hidden type-meta text-muted-foreground lg:inline">{timeLabel}</span>
+          <span className="type-meta text-muted-foreground md:hidden">
+            {step === "done" ? timeLabel : `Step ${step} of 3`}
+          </span>
 
           {LANGUAGE_SWITCH_ENABLED ? (
             <DropdownMenu>
@@ -184,7 +187,7 @@ export function OnboardingShell({
         )}
       >
         {companion ? (
-          <div className="grid w-full max-w-280 grid-cols-1 items-start gap-12 lg:grid-cols-[560px_minmax(0,1fr)] lg:gap-18">
+          <div className="grid w-full max-w-280 grid-cols-1 items-start gap-12 lg:items-stretch lg:grid-cols-[560px_minmax(0,1fr)] lg:gap-18">
             <div className="flex w-full max-w-140 flex-col gap-5">{children}</div>
             <aside className="hidden lg:block">
               <HeroSky className="h-full rounded-xl">
