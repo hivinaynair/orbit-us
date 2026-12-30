@@ -1,0 +1,1 @@
+ALTER TABLE "daily_entry" ADD COLUMN "remind_at" timestamp with time zone;

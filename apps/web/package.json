@@ -14,8 +14,10 @@
   "dependencies": {
     "@better-auth/drizzle-adapter": "1.7.30",
     "@repo/astro": "workspace:*",
-    "@repo/places": "workspace:*",
+    "@repo/daily": "workspace:*",
     "@repo/db": "workspace:*",
+    "@repo/panchang": "workspace:*",
+    "@repo/places": "workspace:*",
     "@repo/ui": "workspace:*",
     "better-auth": "1.7.30",
     "class-variance-authority": "^0.7.1",

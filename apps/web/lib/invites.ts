@@ -46,8 +46,8 @@ export async function getOrCreateInvite(userId: string) {
   throw new Error("Could not create an invite code");
 }
 
-/** Who the person is linked with through a claimed invite, either way round. */
-export async function linkedPartnerId(userId: string): Promise<string | null> {
+/** Who the person is linked with through a claimed invite, either way round, and since when. */
+export async function linkedPartner(userId: string): Promise<{ id: string; since: Date } | null> {
   const [row] = await db
     .select()
     .from(invite)
@@ -59,8 +59,12 @@ export async function linkedPartnerId(userId: string): Promise<string | null> {
     )
     .orderBy(desc(invite.claimedAt))
     .limit(1);
-  if (!row) return null;
-  return row.inviterUserId === userId ? row.claimedByUserId : row.inviterUserId;
+  const id = row?.inviterUserId === userId ? row?.claimedByUserId : row?.inviterUserId;
+  return row && id ? { id, since: row.claimedAt ?? row.createdAt } : null;
+}
+
+export async function linkedPartnerId(userId: string): Promise<string | null> {
+  return (await linkedPartner(userId))?.id ?? null;
 }
 
 export type InviteCheck =

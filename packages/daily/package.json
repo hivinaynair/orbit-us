@@ -1,0 +1,27 @@
+{
+  "name": "@repo/daily",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./streak": "./src/streak.ts",
+    "./zones": "./src/zones.ts"
+  },
+  "scripts": {
+    "test": "bun test",
+    "lint": "biome lint .",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@repo/astro": "workspace:*",
+    "@repo/content": "workspace:*",
+    "@repo/panchang": "workspace:*",
+    "@repo/research": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/bun": "latest",
+    "typescript": "7.0.2"
+  }
+}

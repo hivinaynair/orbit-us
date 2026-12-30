@@ -86,9 +86,9 @@ export default async function LinkedPage() {
               />
               <text
                 x="36"
-                y="46.1"
+                y={Number.isInteger(match.score) ? 46.1 : 42.5}
                 textAnchor="middle"
-                className="fill-foreground font-numeral text-3xl"
+                className={`fill-foreground font-numeral ${Number.isInteger(match.score) ? "text-3xl" : "text-xl"}`}
               >
                 {match.score}
               </text>
