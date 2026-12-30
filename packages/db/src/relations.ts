@@ -9,6 +9,7 @@ export const relations = defineRelations(schema, (r) => ({
     profile: r.one.profile(),
     guestPartner: r.one.guestPartner(),
     consentEvents: r.many.consentEvent(),
+    dailyEntries: r.many.dailyEntry(),
     invites: r.many.invite({ from: r.user.id, to: r.invite.inviterUserId }),
   },
   session: { user: r.one.user({ from: r.session.userId, to: r.user.id }) },
@@ -16,6 +17,7 @@ export const relations = defineRelations(schema, (r) => ({
   profile: { user: r.one.user({ from: r.profile.userId, to: r.user.id }) },
   guestPartner: { owner: r.one.user({ from: r.guestPartner.ownerUserId, to: r.user.id }) },
   consentEvent: { user: r.one.user({ from: r.consentEvent.userId, to: r.user.id }) },
+  dailyEntry: { user: r.one.user({ from: r.dailyEntry.userId, to: r.user.id }) },
   invite: {
     inviter: r.one.user({ from: r.invite.inviterUserId, to: r.user.id }),
   },

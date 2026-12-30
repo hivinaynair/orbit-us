@@ -3,8 +3,10 @@ import {
   boolean,
   date,
   index,
+  integer,
   jsonb,
   pgTable,
+  primaryKey,
   text,
   time,
   timestamp,
@@ -14,6 +16,7 @@ import { user } from "./auth";
 
 export type Language = "en" | "hi" | "hinglish";
 export type Lenses = { vedic: boolean; western: boolean; health: boolean };
+export type Mood = "low" | "meh" | "okay" | "good" | "great";
 export type ConsentPurpose = "core" | "journal" | "share_with_partner" | "usage_stats";
 
 /** One row per person: birth details, language and lenses picked during onboarding. */
@@ -36,6 +39,13 @@ export const profile = pgTable("profile", {
     .default({ vedic: true, western: false, health: true })
     .notNull(),
   onboardedAt: timestamp("onboarded_at", { withTimezone: true }),
+  /** Browser time zone, for the 3 AM day boundary. */
+  timezone: text("timezone"),
+  /** Where they live now, for sunrise and Rahu Kaal. Falls back to the birth place. */
+  homePlaceId: text("home_place_id"),
+  /** Off unless the person turns it on: a linked partner only sees "checked in". */
+  shareMood: boolean("share_mood").default(false).notNull(),
+  hideStreaks: boolean("hide_streaks").default(false).notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true })
     .defaultNow()
@@ -106,4 +116,38 @@ export const invite = pgTable(
     index("invite_inviter_idx").on(table.inviterUserId),
     index("invite_claimed_by_idx").on(table.claimedByUserId),
   ],
+);
+
+/** One person's four daily steps for one orbit day (which ends at 3 AM). */
+export const dailyEntry = pgTable(
+  "daily_entry",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    day: date("day").notNull(),
+    readAt: timestamp("read_at", { withTimezone: true }),
+    habitAt: timestamp("habit_at", { withTimezone: true }),
+    checkInAt: timestamp("check_in_at", { withTimezone: true }),
+    /** Step 4: Panchang, tarot or the shared question, by lens. */
+    cardAt: timestamp("card_at", { withTimezone: true }),
+    habitSwaps: integer("habit_swaps").default(0).notNull(),
+    mood: text("mood").$type<Mood>(),
+    tags: jsonb("tags").$type<string[]>().default([]).notNull(),
+    /** Private line. Never shown to the partner. */
+    note: text("note"),
+    /** The question as asked, with the answer; shown to a partner once both have answered. */
+    question: text("question"),
+    answer: text("answer"),
+    /** When a reminder email for today's habit is due. */
+    remindAt: timestamp("remind_at", { withTimezone: true }),
+    /** When this person nudged their partner (one a day). */
+    nudgedAt: timestamp("nudged_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .defaultNow()
+      .$onUpdate(() => new Date())
+      .notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.day] })],
 );

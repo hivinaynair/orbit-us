@@ -1,0 +1,37 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "8431aa5c-137f-4525-af44-131ea436ad18",
+  "prevIds": ["395c6911-b3c2-4edc-a047-312e1ee0b3b9"],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "daily_entry", "remind_at"],
+      "writes": [
+        "s|col|public.daily_entry.remind_at",
+        "n|col|public.daily_entry.remind_at",
+        "e|col|public.daily_entry.remind_at"
+      ],
+      "reads": ["n|tbl|public.daily_entry", "n|sch|public"]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "daily_entry",
+        "name": "remind_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}
